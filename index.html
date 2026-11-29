@@ -25020,6 +25020,7 @@ function route() {
   if (h === "progress") return { v: "progress" };
   if (h === "home" || h === "") return { v: "home" };
   if (h === "bank") return { v: "bank" };
+  if (h === "daily") return { v: "daily" };
   if ((m = h.match(/^s(\d+)$/))) { const id = +m[1]; if (STORIES[id - 1] && unlocked(id)) return { v: "read", id }; }
   if ((m = h.match(/^quiz-(\d+)$/))) { const id = +m[1]; if (STORIES[id - 1] && unlocked(id)) return { v: "quiz", id }; }
   return { v: "home" };
@@ -25130,9 +25131,24 @@ const NAVI = {
   progress: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
 function navHtml(r, dueN) {
-  const cur = r.v === "read" || r.v === "quiz" ? "story" : r.v;
+  const cur = r.v === "read" || r.v === "quiz" ? "story" : r.v === "daily" ? "home" : r.v;
   const items = [["home", "首頁", "home"], ["story", "故事", "s" + best()], ["bank", "詞庫", "bank"], ["review", "複習", "review"], ["notes", "生字本", "notes"], ["progress", "進度", "progress"]];
   return '<nav class="bnav" aria-label="主選單">' + items.map(a => '<button type="button" data-go="' + a[2] + '"' + (cur === a[0] ? ' aria-current="page"' : "") + ">" + NAVI[a[0]] + "<span>" + a[1] + "</span>" + (a[0] === "review" && dueN ? '<span class="badge">' + dueN + "</span>" : "") + "</button>").join("") + "</nav>";
+}
+/* ---------- 每日一文（資料在 daily.json，最新的排最前面） ---------- */
+let DAILY = [];
+fetch("daily.json?v=" + Date.now()).then(r => r.json()).then(d => { if (Array.isArray(d)) { DAILY = d; const v = route().v; if (v === "daily" || v === "home") render(false); } }).catch(() => {});
+function dailyHtml() {
+  if (!DAILY.length) return '<h3 class="sec">每日一文</h3><div class="card"><p>載入中，或目前離線沒有資料。</p></div>';
+  return '<h3 class="sec">每日一文</h3><p class="brand-sub">每天一篇英文短文（約 250 字）。先自己讀，再點開對照中文翻譯與單字。</p>' + DAILY.map(d => {
+    const en = d.en.map(p => "<p>" + esc(p) + "</p>").join("");
+    const zh = d.zh.map(p => "<p>" + esc(p) + "</p>").join("");
+    const vo = d.vocab.map(v => "<li><b>" + esc(v[0]) + "</b>　" + esc(v[2]) + "<br><small>字根：" + esc(v[1]) + "</small><br><small>例句：" + esc(v[3]) + "</small></li>").join("");
+    const ch = d.chunks.map(c => "<li><b>" + esc(c[0]) + "</b>　" + esc(c[1]) + "<br><small>" + esc(c[2]) + "</small></li>").join("");
+    return '<div class="card"><p class="eyebrow">' + esc(d.date) + " ・ " + esc(d.topic) + "</p><h3>" + esc(d.title) + "</h3>" + en +
+      '<details class="part"><summary>點開看中文翻譯<span></span></summary>' + zh + "</details>" +
+      '<details class="part"><summary>點開看重點單字與 chunk<span></span></summary><ul>' + vo + "</ul><p><b>IELTS chunk</b></p><ul>" + ch + "</ul></details></div>";
+  }).join("");
 }
 function homeHtml() {
   const id = best(), all = STORIES.every(x => S.passed[x.id]), st = STORIES[Math.min(id, TOTAL) - 1], ss = srsStats(), w = wordOfDay();
@@ -25141,6 +25157,7 @@ function homeHtml() {
     '<div class="row"><button type="button" class="btn" data-go="' + (all ? "review" : "s" + st.id) + '">' + (all ? "進入複習" : "現在就讀") + '</button>' + (ss.due ? '<button type="button" class="btn ghost" data-go="review">今日複習 ' + ss.due + " 張</button>" : "") + "</div></div>";
   h += '<div class="stats"><div><b>' + Math.max(streak(), S.days[todayN()] ? 1 : 0) + '</b><span>連續天數</span></div><div><b>' + STORIES.filter(x => S.passed[x.id]).length + '</b><span>已通過章</span></div><div><b>' + ss.learned + '</b><span>已學單字</span></div><div><b>' + ss.due + '</b><span>今日到期</span></div></div>';
   h += '<div class="card"><p class="eyebrow">今日單字</p><button type="button" class="wotd" data-wotd="' + w.id + '"><span class="w">' + w.w + '</span><span class="pos">' + w.p + '</span><span class="zh">' + w.z + "</span></button></div>";
+  if (DAILY.length) h += '<div class="card"><p class="eyebrow">每日一文 ・ ' + esc(DAILY[0].date) + '</p><h3>' + esc(DAILY[0].title) + '</h3><div class="row"><button type="button" class="btn" data-go="daily">點開閱讀</button></div></div>';
   h += '<h3 class="sec">課表</h3>' + PARTS.map(pt => {
     const list = STORIES.filter(s => s.id >= pt[0] && s.id <= pt[1]), done = list.filter(s => S.passed[s.id]).length, cur = Math.min(id, TOTAL);
     return '<details class="part"' + (cur >= pt[0] && cur <= pt[1] ? " open" : "") + '><summary>' + pt[2] + '<span>' + done + " / " + list.length + ' 章</span></summary><ul class="chl">' + list.map(s => { const c = S.passed[s.id] ? "done" : unlocked(s.id) ? "" : "lk"; return '<li class="' + c + '"><button type="button" data-go="s' + s.id + '"' + (c === "lk" ? " disabled" : "") + '><span class="n">' + (S.passed[s.id] ? ICON.check : c === "lk" ? ICON.lock : s.id) + '</span><span class="t"><b>' + s.title + '</b><span>' + s.zh + " ・ " + s.vocab.length + " 個單字 ・ 約 " + readMins(s) + " 分鐘</span></span></button></li>"; }).join("") + "</ul></details>";
@@ -25358,6 +25375,7 @@ function render(scroll) {
   else if (r.v === "quiz") main = quizHtml(st);
   else if (r.v === "bank") main = bankHtml();
   else if (r.v === "home") main = homeHtml();
+  else if (r.v === "daily") main = dailyHtml();
   else if (r.v === "notes") main = notesHtml();
   else if (r.v === "progress") main = progressHtml();
   else main = reviewHtml();
