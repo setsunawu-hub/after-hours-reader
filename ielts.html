@@ -242,6 +242,8 @@ a.go2{display:inline-block;text-decoration:none;background:var(--ink);color:var(
 .vcard .vk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer}
 .vcard .vk input{width:18px;height:18px;accent-color:var(--W)}
 @media (max-width:420px){.vcard .vrow{grid-template-columns:1fr;gap:2px}}
+
+.skills h3{margin:22px 0 8px;font-size:20px;border-bottom:2px solid var(--rule);padding-bottom:4px}.skills h3:first-child{margin-top:0}.skills h4{margin:16px 0 6px;font-size:16px;display:block}.skills h4::before{display:none}.skills p{margin:6px 0}.skills ul,.skills ol{margin:6px 0 10px;padding-left:22px}.skills li{margin:3px 0}.skills li p{margin:0}.skills .scroll{margin:8px 0 12px}.skills .tbl th{white-space:nowrap}
 footer{border-top:1px solid var(--rule);padding:16px 0 30px;color:var(--muted);font-size:13px}
 
 @media (max-width:820px){
@@ -306,6 +308,7 @@ footer{border-top:1px solid var(--rule);padding:16px 0 30px;color:var(--muted);f
       <a href="#bank" data-v="bank" style="--c:var(--S)"><i></i>口說題庫</a>
       <a href="#vocab" data-v="vocab" style="--c:var(--W)"><i></i>單字簿</a>
       <a href="#daily" data-v="daily" style="--c:var(--R)"><i></i>每日一文</a>
+      <a href="#skills" data-v="skills" style="--c:var(--ok)"><i></i>作答技巧</a>
       <a href="#lib" data-v="lib" style="--c:var(--ok)"><i></i>素材庫</a>
       <a href="#saved" data-v="saved" style="--c:var(--R)"><i></i>收藏文章</a>
       <a href="#idioms" data-v="idioms" style="--c:var(--S)"><i></i>慣用語</a>
@@ -1771,6 +1774,709 @@ const LIB=[
 /*LIB-END*/
 
 let LB={g:''};
+const SKILLS_HTML=`<p>整合版｜Listening、Reading、Writing、Speaking</p>
+<p>本文件整合 Flora 提供的 IELTS 策略截圖與後續補充內容。保留原始分類與核心建議，並整理成可編輯、可複製的版本。原始資料中的經驗法則不等同 IELTS 官方固定規則；題型比例、答案位置及分數推估仍須以實際題目為準。</p>
+<h3>一、四科共同作答原則</h3>
+<ul>
+<li><p>先看題目要求，再決定作答方式，不要只靠熟悉單字猜答案。</p></li>
+<li><p>辨認同義替換：題目與錄音、文章不一定使用相同字詞。</p></li>
+<li><p>時間有限時先繼續作答，不要在單一題目上停留過久。</p></li>
+<li><p>錯題要分析原因：詞彙、同義替換、語流、定位、理解、拼字或文法。</p></li>
+<li><p>句型可以學，整段範文不要死背；練習把自己的內容放進句型。</p></li>
+</ul>
+<h3>二、Listening 聽力</h3>
+<h4>整體作答流程</h4>
+<ol type="1">
+<li><p>音檔播放前：閱讀題目、圈關鍵字、預測答案類型。</p></li>
+<li><p>音檔播放中：聽取答案，留意同義替換、轉折與修正訊號。</p></li>
+<li><p>完成一組題目後：檢查拼字、文法、單複數及字數限制。</p></li>
+<li><p>有空檔時預覽下一組題目；不要因為錯過前一題而影響後續作答。</p></li>
+</ol>
+<h4>1. 審題圈關鍵字與預測答案</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>題目資訊</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>數字</td>
+<td>日期、價格、數量、時間；注意 thirteen/thirty、fifteen/fifty</td>
+</tr>
+<tr class="even">
+<td>人名</td>
+<td>留意拼字及說話者是否更正</td>
+</tr>
+<tr class="odd">
+<td>地點</td>
+<td>城市、街道、建築物、樓層</td>
+</tr>
+<tr class="even">
+<td>動詞</td>
+<td>留意時態及動作變化</td>
+</tr>
+<tr class="odd">
+<td>空格前後文</td>
+<td>預測需要名詞、動詞、形容詞、日期或數字</td>
+</tr>
+</tbody>
+</table></div>
+<p>例：The meeting will take place on ______. 預測空格需要日期或星期。</p>
+<h4>2. 同義替換</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>題目用語</th>
+<th>錄音可能出現</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cheap</td>
+<td>affordable / won’t break the bank</td>
+</tr>
+<tr class="even">
+<td>expensive</td>
+<td>costly</td>
+</tr>
+<tr class="odd">
+<td>increase</td>
+<td>rise / grow</td>
+</tr>
+<tr class="even">
+<td>decrease</td>
+<td>decline / drop</td>
+</tr>
+<tr class="odd">
+<td>difficult</td>
+<td>challenging</td>
+</tr>
+<tr class="even">
+<td>help</td>
+<td>assist / support</td>
+</tr>
+<tr class="odd">
+<td>postpone</td>
+<td>put off</td>
+</tr>
+<tr class="even">
+<td>start</td>
+<td>begin / commence / kick off</td>
+</tr>
+<tr class="odd">
+<td>near</td>
+<td>close to / nearby</td>
+</tr>
+<tr class="even">
+<td>beside</td>
+<td>next to / adjacent to</td>
+</tr>
+<tr class="odd">
+<td>entrance</td>
+<td>way in</td>
+</tr>
+<tr class="even">
+<td>free</td>
+<td>complimentary / at no cost</td>
+</tr>
+</tbody>
+</table></div>
+<p>同義替換包含單字、片語及整句意思的改寫。不要只等待題目原字出現。</p>
+<h4>3. 修正與轉折訊號</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>訊號</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I mean ...</td>
+<td>更正或補充前面的說法</td>
+</tr>
+<tr class="even">
+<td>Sorry, ...</td>
+<td>更正資訊</td>
+</tr>
+<tr class="odd">
+<td>Actually, ...</td>
+<td>修正或澄清</td>
+</tr>
+<tr class="even">
+<td>Let me correct that.</td>
+<td>明確更正</td>
+</tr>
+<tr class="odd">
+<td>rather than</td>
+<td>表示取代或對比</td>
+</tr>
+<tr class="even">
+<td>but / however</td>
+<td>轉折</td>
+</tr>
+<tr class="odd">
+<td>instead</td>
+<td>改採另一選項</td>
+</tr>
+<tr class="even">
+<td>in the end</td>
+<td>最後決定</td>
+</tr>
+</tbody>
+</table></div>
+<p>答案可能出現在修正或轉折之後，但不能機械式認定 but 或 however 後面永遠是答案，必須確認是否回應題目。</p>
+<h4>4. 重聽法與錯題分析</h4>
+<ol start="5" type="1">
+<li><p>第一次：不看逐字稿，正常聽完並完成題目。</p></li>
+<li><p>第二次：只重播錯題或不確定片段，嘗試自己辨認。</p></li>
+<li><p>仍聽不出來時，才查看逐字稿，找出聲音與文字的落差。</p></li>
+<li><p>最後關掉逐字稿再聽，確認能否把聲音與意思連結起來。</p></li>
+</ol>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>錯誤類型</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vocabulary</td>
+<td>單字不認識</td>
+</tr>
+<tr class="even">
+<td>Synonym</td>
+<td>聽到替換說法卻沒認出來</td>
+</tr>
+<tr class="odd">
+<td>Connected speech</td>
+<td>連音、弱讀造成辨識困難</td>
+</tr>
+<tr class="even">
+<td>Distraction</td>
+<td>被前面的錯誤資訊誤導</td>
+</tr>
+<tr class="odd">
+<td>Attention</td>
+<td>聽到答案時沒有及時記下</td>
+</tr>
+<tr class="even">
+<td>Spelling / Grammar</td>
+<td>拼字、單複數或詞形錯誤</td>
+</tr>
+</tbody>
+</table></div>
+<h4>5. Part 1–4 分題型攻略</h4>
+<h3>Part 1｜生活對話：訂房、報名、問路</h3>
+<p>常見題型：Form Completion、Note Completion 等填空題。原始資料將其定位為送分區，建議以 10 題至少答對 8 題作為練習目標；這是個人訓練目標，不是官方 Band 換算。</p>
+<ul>
+<li><p>抓姓名、電話、日期、價格、地址等具體資訊。</p></li>
+<li><p>注意 I mean、sorry、actually 等更正訊號。</p></li>
+<li><p>練習人名拼讀、地址、郵遞區號、電話號碼、日期及價格。</p></li>
+<li><p>專有名詞注意拼字；數字通常可用阿拉伯數字記錄。</p></li>
+</ul>
+<p>常見易混淆數字：thirteen / thirty、fifteen / fifty；日期與價格也要確認單位。</p>
+<h3>Part 2｜獨白與地圖：導覽、活動介紹</h3>
+<p>常見題型：Multiple Choice、Map Labelling、Matching。</p>
+<ul>
+<li><p>地圖先找到起點，確認東南西北及重要地標。</p></li>
+<li><p>聽到方向詞時沿路線移動視線或筆尖。</p></li>
+<li><p>熟悉 on the left、on the right、opposite、next to、between、behind、in front of、at the end of、turn left、go straight ahead、go past、across from。</p></li>
+<li><p>留意 start / begin / commence / kick off 等同義替換。</p></li>
+<li><p>選擇題要辨認先提出、後否定或更改的選項。</p></li>
+</ul>
+<p>例：Walk past the library and turn left. The café is opposite the main entrance. 路線是先經過圖書館，再左轉，咖啡廳位於主要入口對面。</p>
+<h3>Part 3｜學術討論：學生與教授</h3>
+<p>常見場景：兩位學生討論、學生與教授討論報告；常見題型為 Multiple Choice、Matching。</p>
+<ul>
+<li><p>先標示說話者角色，例如 A、B、Professor。</p></li>
+<li><p>辨認誰提出觀點、誰同意或反對、誰提出替代方案，以及最後採用哪個建議。</p></li>
+<li><p>留意 agree、doubt、suggest、recommend、support、prefer、accept、reject 等態度詞。</p></li>
+<li><p>留意 I see your point, but ...、I’m not entirely convinced、That sounds reasonable、I’d rather ...、What if we ...? 等語句。</p></li>
+<li><p>選擇題可排除錄音明確否定、只有部分符合或沒有回答題目的選項。</p></li>
+</ul>
+<h3>Part 4｜學術獨白：教授講課</h3>
+<p>常見場景：教授上課、學術講座；常見題型包括 Note Completion、Sentence Completion、Summary Completion、Form Completion。</p>
+<ul>
+<li><p>先看標題與小標題，把題目視為講座大綱。</p></li>
+<li><p>依空格前後文預測詞性，例如名詞、動詞或形容詞。</p></li>
+<li><p>跟著題目順序聽，避免一直回頭尋找前面的答案。</p></li>
+<li><p>嚴格遵守字數限制：ONE WORD ONLY、NO MORE THAN TWO WORDS、NO MORE THAN THREE WORDS、ONE WORD AND/OR A NUMBER。</p></li>
+<li><p>熟悉常見學術詞彙與拼字：environment、energy、development、government、research、evidence、resources、consumption、production、distribution、sustainability、efficiency、impact、approach、factor。</p></li>
+</ul>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>詞形變化</th>
+<th>名詞形式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>develop</td>
+<td>development</td>
+</tr>
+<tr class="even">
+<td>consume</td>
+<td>consumption</td>
+</tr>
+<tr class="odd">
+<td>produce</td>
+<td>production</td>
+</tr>
+<tr class="even">
+<td>distribute</td>
+<td>distribution</td>
+</tr>
+<tr class="odd">
+<td>efficient</td>
+<td>efficiency</td>
+</tr>
+<tr class="even">
+<td>sustainable</td>
+<td>sustainability</td>
+</tr>
+</tbody>
+</table></div>
+<h4>6. 每日 Listening 練習 SOP</h4>
+<ol start="9" type="1">
+<li><p>審題圈關鍵字：約 2 分鐘。</p></li>
+<li><p>第一次聽：不暫停、不看逐字稿，模擬正式考試。</p></li>
+<li><p>第二次聽：重播不確定片段，嘗試自己聽出答案。</p></li>
+<li><p>查看逐字稿：找出同義替換、弱讀、連音及沒聽懂的地方。</p></li>
+<li><p>Shadowing：依意群模仿語速、重音、停頓及語調。</p></li>
+<li><p>錯題紀錄：記下題型、錯誤原因及下次改進方式。</p></li>
+</ol>
+<h4>7. 四個 Part 的訓練重點</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>訓練定位</th>
+<th>優先練習</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Part 1</td>
+<td>生活對話、建立穩定度</td>
+<td>姓名、日期、電話、拼字、修正訊號</td>
+</tr>
+<tr class="even">
+<td>Part 2</td>
+<td>獨白、方向與資訊定位</td>
+<td>地圖、方向詞、位置關係、同義替換</td>
+</tr>
+<tr class="odd">
+<td>Part 3</td>
+<td>多人討論、辨認立場</td>
+<td>角色、態度、觀點轉折、配對與排除法</td>
+</tr>
+<tr class="even">
+<td>Part 4</td>
+<td>學術獨白、長篇資訊</td>
+<td>大綱、詞性預測、學術詞彙、字數限制</td>
+</tr>
+</tbody>
+</table></div>
+<p>練習優先順序可先從 Part 1、Part 4 開始，再加強 Part 2、Part 3；但四個 Part 都需要持續練習。各 Part 題型並非固定配額。</p>
+<h3>三、Reading 閱讀</h3>
+<h4>1. 平行閱讀法</h4>
+<ol start="15" type="1">
+<li><p>先看題目，理解問題在問什麼。</p></li>
+<li><p>圈出關鍵詞，預測文章可能使用的同義詞。</p></li>
+<li><p>回文章尋找相關段落。</p></li>
+<li><p>仔細閱讀定位句及上下文。</p></li>
+<li><p>根據文章證據選答案。</p></li>
+</ol>
+<p>Scanning 是快速尋找特定資訊；Skimming 是快速閱讀以掌握文章大意與段落結構。兩者都需要練習。</p>
+<h4>2. 定位詞</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>定位線索</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>人名</td>
+<td>Charles Darwin</td>
+</tr>
+<tr class="even">
+<td>年份</td>
+<td>1859</td>
+</tr>
+<tr class="odd">
+<td>地點</td>
+<td>London</td>
+</tr>
+<tr class="even">
+<td>大寫縮寫</td>
+<td>DNA、NASA</td>
+</tr>
+<tr class="odd">
+<td>引號</td>
+<td>“natural selection”</td>
+</tr>
+<tr class="even">
+<td>專有名詞</td>
+<td>Industrial Revolution</td>
+</tr>
+</tbody>
+</table></div>
+<h4>3. T/F/NG 判斷</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>答案</th>
+<th>判斷標準</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TRUE</td>
+<td>文章明確支持題目敘述</td>
+</tr>
+<tr class="even">
+<td>FALSE</td>
+<td>文章明確提供相反資訊</td>
+</tr>
+<tr class="odd">
+<td>NOT GIVEN</td>
+<td>文章沒有提供足夠資訊判斷</td>
+</tr>
+</tbody>
+</table></div>
+<p>all、only、every、always、never、completely、the most、the first 等絕對詞值得特別檢查，但不能看到就直接判 False 或 Not Given，必須回原文核對。</p>
+<h4>4. 時間分配</h4>
+<p>Reading 共 60 分鐘，包含填寫答案。可先用以下方式練習：Passage 1 約 17 分鐘、Passage 2 約 20 分鐘、Passage 3 約 23 分鐘。卡題時先標記並繼續，最後回頭檢查。</p>
+<h3>四、Writing 寫作</h3>
+<h4>1. Task 2 四段式架構</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>段落</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Introduction</td>
+<td>改寫題目、表明立場</td>
+</tr>
+<tr class="even">
+<td>Body 1</td>
+<td>主要觀點一、解釋、例子、連回題目</td>
+</tr>
+<tr class="odd">
+<td>Body 2</td>
+<td>主要觀點二、解釋、例子、連回題目</td>
+</tr>
+<tr class="even">
+<td>Conclusion</td>
+<td>總結主要論點、重申立場</td>
+</tr>
+</tbody>
+</table></div>
+<p>主體段可用 PEEL：Point（觀點）、Explanation（解釋）、Example（例子）、Link（連回題目）。每段發展一個主要觀點，避免提出太多觀點卻沒有深入說明。</p>
+<h4>2. Task 1 數據選取</h4>
+<ul>
+<li><p>描述整體趨勢。</p></li>
+<li><p>找出主要差異。</p></li>
+<li><p>比較重要數據。</p></li>
+<li><p>選擇有代表性的數字支持描述，不必逐一抄寫所有數字。</p></li>
+</ul>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>趨勢</th>
+<th>英文</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>大幅上升</td>
+<td>increase dramatically</td>
+</tr>
+<tr class="even">
+<td>穩定上升</td>
+<td>rise steadily</td>
+</tr>
+<tr class="odd">
+<td>小幅上升</td>
+<td>increase slightly</td>
+</tr>
+<tr class="even">
+<td>急劇下降</td>
+<td>fall sharply</td>
+</tr>
+<tr class="odd">
+<td>小幅下降</td>
+<td>decline slightly</td>
+</tr>
+<tr class="even">
+<td>維持穩定</td>
+<td>remain stable</td>
+</tr>
+<tr class="odd">
+<td>達到高峰</td>
+<td>reach a peak</td>
+</tr>
+<tr class="even">
+<td>先升後降</td>
+<td>rise before falling</td>
+</tr>
+<tr class="odd">
+<td>波動</td>
+<td>fluctuate</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p>The figure increased from 100 to 250.</p></li>
+<li><p>The number of participants rose steadily.</p></li>
+<li><p>Sales reached a peak of 1,100.</p></li>
+<li><p>By contrast, the figure for men declined slightly.</p></li>
+<li><p>The two categories reached the same level.</p></li>
+</ul>
+<h4>3. Task 1 基本架構</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>段落</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Introduction</td>
+<td>改寫題目</td>
+</tr>
+<tr class="even">
+<td>Overview</td>
+<td>描述最重要的整體趨勢</td>
+</tr>
+<tr class="odd">
+<td>Body 1</td>
+<td>比較第一組主要數據</td>
+</tr>
+<tr class="even">
+<td>Body 2</td>
+<td>比較第二組主要數據</td>
+</tr>
+</tbody>
+</table></div>
+<h4>4. 句型模板使用原則</h4>
+<p>學習 While ...、In contrast ...、Whereas ...、On the other hand ... 等句型，但不要背整段範文。練習替換主詞、動詞、原因及例子，建立可跨主題使用的 Sentence Bank。</p>
+<h3>五、Speaking 口說</h3>
+<h4>1. Part 2：PPF 方法</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>階段</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Past</td>
+<td>過去如何開始、當時發生什麼</td>
+</tr>
+<tr class="even">
+<td>Present</td>
+<td>現在的情況、感受或影響</td>
+</tr>
+<tr class="odd">
+<td>Future</td>
+<td>未來打算、期待或可能發展</td>
+</tr>
+</tbody>
+</table></div>
+<p>PPF 適合人物、經歷、興趣、目標、事件及計畫等題目，但不是每一題都必須硬套三個時態。</p>
+<h4>2. 不會單字時用解釋代替</h4>
+<ul>
+<li><p>I mean the thing that ...</p></li>
+<li><p>It’s something you use to ...</p></li>
+<li><p>It’s a kind of ...</p></li>
+<li><p>It’s a person who ...</p></li>
+<li><p>It’s similar to ...</p></li>
+</ul>
+<p>例如忘記 whisk，可以說：It’s a kitchen tool that we use to beat eggs or mix ingredients. 這種能力稱為 Paraphrasing。</p>
+<h4>3. Part 3：觀點、原因、例子</h4>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>步驟</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opinion</td>
+<td>表達自己的立場</td>
+</tr>
+<tr class="even">
+<td>Reason</td>
+<td>解釋為什麼這樣認為</td>
+</tr>
+<tr class="odd">
+<td>Example</td>
+<td>提供具體例子</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>英文句型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>表達立場</td>
+<td>From my perspective, ...</td>
+</tr>
+<tr class="even">
+<td>解釋原因</td>
+<td>One of the main reasons is that ...</td>
+</tr>
+<tr class="odd">
+<td>舉例</td>
+<td>A good example of this is ...</td>
+</tr>
+<tr class="even">
+<td>比較</td>
+<td>Compared with the past, ...</td>
+</tr>
+<tr class="odd">
+<td>讓步</td>
+<td>Although this may be true, ...</td>
+</tr>
+<tr class="even">
+<td>延伸</td>
+<td>This could eventually lead to ...</td>
+</tr>
+<tr class="odd">
+<td>保留意見</td>
+<td>It largely depends on ...</td>
+</tr>
+</tbody>
+</table></div>
+<h3>六、四科總整理與自我檢查</h3>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>科目</th>
+<th>核心能力</th>
+<th>作答流程</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Listening</td>
+<td>同義替換、語流辨識</td>
+<td>預測 → 聽取 → 重聽分析</td>
+</tr>
+<tr class="even">
+<td>Reading</td>
+<td>定位、同義替換、邏輯判斷</td>
+<td>題目 → 定位 → 上下文核對</td>
+</tr>
+<tr class="odd">
+<td>Writing</td>
+<td>結構、論述、資料比較</td>
+<td>組織 → 解釋 → 舉例</td>
+</tr>
+<tr class="even">
+<td>Speaking</td>
+<td>流暢度、延伸、改述</td>
+<td>觀點 → 原因 → 例子</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Listening｜練習後自我檢查</h4>
+<p>☐ 播放前預測答案類型</p>
+<p>☐ 辨認題目與錄音的同義替換</p>
+<p>☐ 留意轉折、修正與干擾資訊</p>
+<p>☐ 錯題重聽並分析原因</p>
+<h4>Reading｜練習後自我檢查</h4>
+<p>☐ 先看題目再定位文章</p>
+<p>☐ 使用人名、數字、專有名詞掃讀</p>
+<p>☐ 回到上下文判斷 T/F/NG</p>
+<p>☐ 控制時間，不在單題停留太久</p>
+<h4>Writing｜練習後自我檢查</h4>
+<p>☐ 確認題目要求及立場</p>
+<p>☐ 每個主體段只發展一個主要觀點</p>
+<p>☐ 使用解釋與例子支持論點</p>
+<p>☐ Task 1 選擇重要數據，不逐項抄寫</p>
+<h4>Speaking｜練習後自我檢查</h4>
+<p>☐ 避免背稿</p>
+<p>☐ Part 2 使用故事時間線組織內容</p>
+<p>☐ 不會的單字嘗試解釋</p>
+<p>☐ Part 3 加入原因與具體例子</p>
+<h3>七、訓練優先順序</h3>
+<div class="scroll"><table class="tbl">
+
+<thead>
+<tr class="header">
+<th>優先</th>
+<th>訓練內容</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Listening 同義替換＋重聽</td>
+<td>改善聽到卻辨識不出的問題</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Reading 定位＋T/F/NG</td>
+<td>提高正確率與速度</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Writing Task 1 趨勢描述</td>
+<td>建立圖表寫作基本功</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Writing Task 2 PEEL</td>
+<td>發展完整論點</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Speaking Part 2、3</td>
+<td>增加回答長度與流暢度</td>
+</tr>
+</tbody>
+</table></div>
+<p>策略只能提高答題效率，不能代替英文能力本身。Listening 仍需訓練連音、弱讀與語意轉折；Writing 需要真正具備比較資料及發展論點的能力；Speaking 則要能獨立組織和延伸回答。</p>
+`;
+function viewSkills(){
+  app.innerHTML=`<section class="skhead" style="--sk:var(--ok)"><h2>作答技巧手冊<span>Four-skill Strategy</span></h2><p class="lead">聽力、閱讀、寫作、口說的作答流程與自我檢查清單。</p></section><div class="panel skills">${SKILLS_HTML}</div>`;
+}
 function viewLib(){
   const VT={ok:['可用','var(--ok)'],fix:['修正後用','var(--R)'],no:['不用','var(--pen)']};
   const gs=['口說','寫作','單字','聽力','考試'];
@@ -1812,7 +2518,7 @@ function viewIdioms(){
 function route(){
   stopTimers();
   let h=(location.hash||'#home').slice(1);
-  const okv=['home','start','tasks','lib','saved','listening','reading','writing','speaking','bank','vocab','daily','idioms','study','diagnose','bands','all'];
+  const okv=['home','start','tasks','lib','saved','listening','reading','writing','speaking','bank','vocab','daily','idioms','study','diagnose','bands','skills','all'];
   if(okv.indexOf(h)<0)h='home';
   VIEW=h;
   document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -1823,6 +2529,7 @@ function route(){
   else if(h==='start')viewStart();
   else if(h==='saved')viewSaved();
   else if(h==='lib')viewLib();
+  else if(h==='skills')viewSkills();
   else if(h==='tasks')viewTasks();
   else if(h==='daily')viewDaily();
   else if(h==='idioms')viewIdioms();
@@ -1842,7 +2549,7 @@ function refreshList(){
 /* events */
 $('#q').addEventListener('input',e=>{
   S.q=e.target.value;
-  if(!KEY2SK[VIEW]&&VIEW!=='all'&&VIEW!=='bank'&&VIEW!=='study'&&VIEW!=='vocab'&&VIEW!=='daily'&&VIEW!=='idioms'&&VIEW!=='tasks'&&VIEW!=='start'&&VIEW!=='saved'&&VIEW!=='lib'){location.hash='#all';}
+  if(!KEY2SK[VIEW]&&VIEW!=='all'&&VIEW!=='bank'&&VIEW!=='study'&&VIEW!=='vocab'&&VIEW!=='daily'&&VIEW!=='idioms'&&VIEW!=='tasks'&&VIEW!=='start'&&VIEW!=='saved'&&VIEW!=='lib'&&VIEW!=='skills'){location.hash='#all';}
   else refreshList();
 });
 document.addEventListener('toggle',e=>{
