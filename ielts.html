@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思每日主動任務</title>
+<style>
+/* layout: 考官評分表。頂端跑馬燈，下方固定搜尋與分類鍵，內容是可展開的痛點卡，左側色條標示科目，紅筆色只用在重點標記。 */
+:root{
+  --paper:#f2f4f8; --card:#ffffff; --ink:#14213d; --muted:#56627a; --rule:#d8deea; --soft:#e8ecf5;
+  --pen:#c0261d; --ok:#2f7d4f;
+  --L:#0f766e; --R:#4357c4; --W:#7e3ab0; --S:#9a5b0b;
+  --shadow:0 1px 2px rgba(20,33,61,.06),0 6px 16px rgba(20,33,61,.05);
+  --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#161f33; --ink:#e8ecf5; --muted:#9aa7bf; --rule:#27324d; --soft:#1d2842;
+    --pen:#ff7a70; --ok:#58c785;
+    --L:#3cc2b8; --R:#8c9cf5; --W:#c58df2; --S:#e6a64f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#161f33; --ink:#e8ecf5; --muted:#9aa7bf; --rule:#27324d; --soft:#1d2842;
+  --pen:#ff7a70; --ok:#58c785;
+  --L:#3cc2b8; --R:#8c9cf5; --W:#c58df2; --S:#e6a64f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.65;font-size:16px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font-size:14px;padding:6px 0}
+.ticker .track{display:inline-block;padding:0 16px;animation:run 70s linear infinite}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker{white-space:normal}.ticker .track{animation:none}}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 0 6px}
+.brand h1{margin:0;font-size:22px;letter-spacing:.02em}
+.brand h1 a{text-decoration:none}
+.brand .sub{color:var(--muted);font-size:13px}
+.brand .prog{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.search{display:block;width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:thin}
+.nav a{flex:0 0 auto;text-decoration:none;padding:7px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--card);font-size:15px;white-space:nowrap}
+.nav a i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c,var(--muted))}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+main{padding:20px 0 48px;min-width:0}
+h2{margin:0 0 6px;font-size:24px;line-height:1.3;text-wrap:balance}
+h3{text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 14px}
+.note{font-size:13px;color:var(--muted)}
+
+/* hero + tiles */
+.hero{padding:6px 0 18px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:n}
+.how li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:14px;counter-increment:n}
+.how li::before{content:"Step " counter(n);display:block;color:var(--pen);font-weight:700;font-size:12px;letter-spacing:.06em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 24px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-top:5px solid var(--sk);border-radius:10px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.tile b{font-size:20px}
+.tile b small{font-weight:400;color:var(--muted);font-size:13px;margin-left:4px}
+.tile .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.bar2{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--sk)}
+.tile .top{font-size:13px;color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 24px}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px;text-align:left;cursor:pointer;min-width:0}
+.stage b{display:block;font-size:18px}
+.stage span{display:block;font-size:13px;color:var(--muted)}
+.stage:hover{border-color:var(--ink)}
+
+/* skill head */
+.skhead{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--sk);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.skhead h2 span{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0;font-size:14px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.skhead blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--pen);background:var(--soft);font-size:14px;border-radius:0 8px 8px 0}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 12px;border:1px solid var(--rule);background:var(--card);border-radius:999px;cursor:pointer;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sel{padding:5px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);font-size:14px}
+.count{font-size:13px;color:var(--muted);margin:0 0 10px;font-variant-numeric:tabular-nums}
+
+/* cards */
+.list{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--sk);border-radius:10px;box-shadow:var(--shadow);min-width:0}
+.card summary{list-style:none;cursor:pointer;padding:12px 14px}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"展開 ▾";float:right;font-size:12px;color:var(--muted);margin-top:4px}
+.card details[open] summary::after{content:"收合 ▴"}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px}
+.id{font-weight:700;font-variant-numeric:tabular-nums;color:var(--sk)}
+.tag{padding:1px 8px;border-radius:5px;font-size:12px;line-height:1.7}
+.tag.sk{color:var(--sk);border:1px solid currentColor}
+.tag.st{background:var(--ink);color:var(--paper)}
+.dots{color:var(--muted)}
+.dots b{color:var(--pen);letter-spacing:1px;font-weight:400}
+.pill{padding:1px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.pill.s1{border-color:var(--ink);color:var(--ink)}
+.pill.s2{background:var(--ok);border-color:var(--ok);color:#fff}
+.card h3{margin:6px 0 2px;font-size:18px;line-height:1.4}
+.card .t{margin:0;color:var(--muted);font-size:14px}
+.body{padding:2px 14px 14px;border-top:1px dashed var(--rule)}
+.body section{margin-top:14px}
+.body h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:8px}
+.body h4::before{content:"";width:14px;height:3px;background:var(--pen);border-radius:2px}
+.body p{margin:0}
+.body ul{margin:0;padding-left:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.stp{background:var(--sk);color:var(--card);font-size:12px;font-weight:700;padding:1px 9px;border-radius:5px;white-space:nowrap;margin-top:3px}
+.ex{display:grid;gap:6px}
+.ex div{display:grid;grid-template-columns:76px 1fr;gap:10px;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.ex b{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.ex b.bad{color:var(--pen)}
+.ex b.good{color:var(--ok)}
+.ex span{min-width:0;overflow-wrap:anywhere}
+.drill{background:var(--soft);border-radius:8px;padding:10px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.seg button{padding:5px 12px;border:1px solid var(--rule);background:var(--card);border-radius:8px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg button.on[data-v="2"]{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea.nt{width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);resize:vertical}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;padding:1px 8px;border-radius:5px;background:var(--soft);color:var(--muted)}
+
+/* bank */
+.newbar{display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--S);border-radius:10px;padding:12px 14px;margin:0 0 20px;box-shadow:var(--shadow)}
+.newbar b{color:var(--pen);font-size:12px;letter-spacing:.06em;margin-right:8px}
+.ex.wide div{grid-template-columns:1fr;gap:2px}
+.ex.wide b{font-size:14px;letter-spacing:0;color:var(--ink)}
+.model .txt{font-size:16px;line-height:1.75;background:var(--soft);border-radius:8px;padding:10px 12px}
+.cover .model .txt:not(.show){filter:blur(7px);cursor:pointer;user-select:none}
+.cover .model h4::after{content:"點一下顯示";font-size:12px;font-weight:400;letter-spacing:0}
+.btnrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.btn{padding:6px 14px;border:1px solid var(--ink);background:var(--card);border-radius:8px;cursor:pointer;font-size:14px}
+.tm{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700;min-width:64px}
+.chkline{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.chkline input{width:18px;height:18px;accent-color:var(--S)}
+
+/* study */
+.st{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--ok);border-radius:10px;padding:14px 16px;margin:0 0 16px;box-shadow:var(--shadow)}
+.st h3{margin:0 0 4px;font-size:18px}
+.st .ev{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);margin-left:8px;font-weight:400;vertical-align:middle}
+.st .why{color:var(--muted);font-size:14px;margin:0 0 10px}
+.clock{font-variant-numeric:tabular-nums;font-size:44px;font-weight:700;letter-spacing:.02em;line-height:1.1}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;margin-bottom:6px}
+.dotsrow{display:flex;gap:6px;margin:8px 0}
+.dotsrow i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ok);display:inline-block}
+.dotsrow i.on{background:var(--ok)}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;margin:10px 0}
+.sgrid button{aspect-ratio:1;font-size:22px;font-weight:700;border:1px solid var(--rule);background:var(--soft);color:var(--ink);border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.sgrid button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sgrid button.bad{animation:shk .25s}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.breath{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0}
+.orb{width:150px;height:150px;border-radius:50%;background:var(--soft);border:3px solid var(--ok);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;transition:transform 1s linear}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.rollbox{background:var(--soft);border-radius:8px;padding:10px 12px;margin:8px 0}
+.rollbox h5{margin:0 0 4px;font-size:12px;letter-spacing:.06em;color:var(--pen)}
+.rollbox ol{margin:0;padding-left:20px}
+.rollbox .hid{filter:blur(7px);cursor:pointer;user-select:none}
+.ta{width:100%;min-height:96px;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.warn{font-size:13px;color:var(--muted);border-left:3px solid var(--pen);padding-left:10px;margin:8px 0}
+@media(prefers-reduced-motion:reduce){.orb{transition:none}.sgrid button.bad{animation:none}}
+
+/* review + listening */
+.mybox{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--W);border-radius:10px;padding:14px 16px;margin:0 0 18px;box-shadow:var(--shadow)}
+.mybox h3{margin:0 0 6px;font-size:18px}
+.fc{background:var(--soft);border-radius:12px;padding:20px 16px;text-align:center;margin:10px 0;min-height:120px}
+.fc .w{font-size:26px;font-weight:700}.fc .bk{margin-top:10px;text-align:left}
+.inp{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box;margin:0 0 8px}
+.btn2{padding:6px 14px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;font-size:14px;margin:0 8px 6px 0}
+.btn2[disabled]{opacity:.5;cursor:default}
+.myrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--rule)}
+.myrow small{color:var(--muted);display:block}
+a.go2{display:inline-block;text-decoration:none;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:8px;font-weight:600}
+
+/* diagnose */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.dgroup{background:var(--card);border:1px solid var(--rule);border-top:5px solid var(--sk);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.dgroup h3{margin:0 0 6px;font-size:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--rule);cursor:pointer;font-size:15px}
+.chk:first-of-type{border-top:0}
+.chk input{margin-top:5px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--sk)}
+.chk small{display:block;color:var(--muted);font-size:12px}
+.result{position:sticky;top:140px;min-width:0}
+.summ{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--pen);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.summ b{color:var(--pen)}
+.empty{padding:20px;border:1px dashed var(--rule);border-radius:10px;color:var(--muted);text-align:center}
+
+/* bands */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;background:var(--card)}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto;border-radius:8px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.calc input,.calc select{padding:7px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-size:16px;color:var(--ink);min-width:0}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.out div{border:1px solid var(--rule);border-radius:10px;padding:10px;text-align:center}
+.out b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.out span{font-size:12px;color:var(--muted)}
+.out .ok b{color:var(--ok)}
+.out .no b{color:var(--pen)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* vocab */
+.vcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--W);border-radius:10px;padding:14px 16px;margin:0 0 18px;box-shadow:var(--shadow)}
+.vcta a.go{display:inline-block;text-decoration:none;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:8px;font-weight:600}
+.vday{margin:22px 0 8px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.vday b{color:var(--W);font-size:17px}
+.vcard{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--W);border-radius:10px;padding:14px 16px;margin:0 0 12px;box-shadow:var(--shadow);min-width:0}
+.vcard.known{border-style:dashed;opacity:.8}
+.vcard .vh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.vcard .vw{font-size:22px;font-weight:700;letter-spacing:.01em}
+.vcard .vp{font-size:13px;color:var(--W);font-variant-numeric:tabular-nums}
+.vcard .vz{font-weight:600}
+.vcard .vrow{display:grid;grid-template-columns:58px 1fr;gap:8px;margin-top:8px;font-size:14px}
+.vcard .vrow>b{font-size:12px;letter-spacing:.04em;color:var(--muted);padding-top:2px}
+.vcard .vrow span{min-width:0;overflow-wrap:anywhere}
+.vcard .vrow em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+.vcard .vrow strong{color:var(--pen)}
+.vcard .vk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer}
+.vcard .vk input{width:18px;height:18px;accent-color:var(--W)}
+@media (max-width:420px){.vcard .vrow{grid-template-columns:1fr;gap:2px}}
+footer{border-top:1px solid var(--rule);padding:16px 0 30px;color:var(--muted);font-size:13px}
+
+@media (max-width:820px){
+  .tiles,.stages{grid-template-columns:repeat(2,1fr)}
+  .dgrid,.grid2{grid-template-columns:1fr}
+  .result{position:static}
+  .how{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  h2{font-size:21px}
+  .facts{grid-template-columns:1fr}
+  .facts dt{margin-top:6px}
+  .ex div{grid-template-columns:1fr;gap:2px}
+}
+.dly .art{font-size:17px;line-height:1.85;margin:0 0 12px}
+.dly .sn{cursor:pointer;border-bottom:1px dotted #999}
+.dly .sn.on{background:rgba(127,127,127,.15)}
+.dly .sz{display:none;font-size:14px;line-height:1.6;color:#888;margin:2px 0 8px}
+.dly .sn.on+.sz{display:block}
+.dly details{border-top:1px dashed var(--rule);margin-top:10px}
+.dly details summary{padding:10px 0}
+.dly details p{margin:0 0 10px}
+.dly details ul{margin:0 0 10px;padding-left:20px}
+.dly details li{margin-bottom:8px}
+.ticker .track{min-width:100%;animation-duration:26s}
+.ticker .track span{display:inline-block;margin-right:5em}
+@media (prefers-reduced-motion:reduce){.ticker .track span+span{display:none}}
+.sv-form .inp,.sv-form textarea{margin:0 0 8px}
+.sv-form textarea{min-height:70px;resize:vertical}
+.sv-item h3{margin:6px 0 4px;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.sv-item .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sv-item .acts .btn2{margin:0}
+.sv-item .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75}
+.ticker:hover .track{animation-play-state:paused}
+.stt a{text-decoration:underline;text-underline-offset:3px}
+.stt .panel{margin-bottom:14px}
+.stt h3{margin:0 0 8px;font-size:18px}
+.stt .res li{margin-bottom:10px}
+.stt .res small{display:block;color:var(--muted)}
+.stt .tag2{display:inline-block;font-size:12px;padding:0 7px;border-radius:5px;background:var(--soft);color:var(--muted);margin-left:6px}
+.stt .logrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.stt .logrow label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="ticker" aria-label="每日英文諺語"><div class="track" id="tk">12/01 每日一文：Living on Autopilot｜12/01 單字：今日 5 字｜12/01 慣用語：今日 15 個 Band 7.0 慣用語｜12/01 每日任務：第 11 天 寫作 Task 2｜11/30 慣用語：今日 15 個 Band 7.0 慣用語｜11/30 單字：今日 5 字｜11/30 每日一文：Taking Back Your Attention｜11/30 每日任務：第 10 天 閱讀 T/F/NG｜</div></div>
+<div class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <h1><a href="#home">雅思每日主動任務</a></h1>
+      <span class="sub">聽力・閱讀・寫作・口說 × Band 5–8+｜考官視角整理</span>
+      <span class="prog" id="prog"></span>
+    </div>
+    <input class="search" id="q" type="search" placeholder="搜尋痛點、題型或關鍵字，例如：T/F/NG、逗號、Part 2、拼寫" aria-label="搜尋痛點">
+    <nav class="nav" id="nav" aria-label="分類">
+      <a href="#start" data-v="start" style="--c:var(--ok)"><i></i>新手起點</a>
+      <a href="#tasks" data-v="tasks" style="--c:var(--pen)"><i></i>每日任務</a>
+      <a href="#listening" data-v="listening" style="--c:var(--L)"><i></i>聽力</a>
+      <a href="#reading" data-v="reading" style="--c:var(--R)"><i></i>閱讀</a>
+      <a href="#writing" data-v="writing" style="--c:var(--W)"><i></i>寫作</a>
+      <a href="#speaking" data-v="speaking" style="--c:var(--S)"><i></i>口說</a>
+      <a href="#bank" data-v="bank" style="--c:var(--S)"><i></i>口說題庫</a>
+      <a href="#vocab" data-v="vocab" style="--c:var(--W)"><i></i>單字簿</a>
+      <a href="#daily" data-v="daily" style="--c:var(--R)"><i></i>每日一文</a>
+      <a href="#lib" data-v="lib" style="--c:var(--ok)"><i></i>素材庫</a>
+      <a href="#saved" data-v="saved" style="--c:var(--R)"><i></i>收藏文章</a>
+      <a href="#idioms" data-v="idioms" style="--c:var(--S)"><i></i>慣用語</a>
+      <a href="#study" data-v="study" style="--c:var(--ok)"><i></i>讀書方法</a>
+      <a href="#diagnose" data-v="diagnose"><i></i>痛點診斷</a>
+      <a href="#bands" data-v="bands"><i></i>Band 工具</a>
+      <a href="#all" data-v="all"><i></i>全部痛點</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
+  <main id="app"></main>
+  <footer>
+    這是依備考經驗整理的學習資料，不是 IELTS 官方資料，也不是正式評分。分數換算與評分描述請以 IELTS 官方公布為準。「分數影響」與「發生頻率」是整理者的判斷，不是考試統計。進度與筆記只存在這個瀏覽器裡。
+  </footer>
+</div>
+
+<script>
+const DATA=[];
+DATA.push(
+{id:"L01",s:"L",st:5,sev:3,freq:3,min:10,
+ q:"漏聽一題，後面幾題全跟著亂掉",t:"掉隊後追不回來",
+ why:"聽力只播一次，而且題號順序和錄音出現的順序一致。你停在漏掉的那題，等於連下一題的答案也一起丟掉。",
+ sig:["聽到一半才發現答案早就過去了","動筆寫答案時，錄音已經講到後面","每個 Section 後半段的錯題比前半段多"],
+ fix:["漏掉就立刻放棄那題，在題號旁畫 ? 並隨手填一個字（答錯不倒扣）","眼睛馬上跳到下一題的關鍵詞，把它當路標接回錄音","每個 Section 開始前約 30 秒的讀題時間，只劃每題的關鍵詞，不要預讀整頁","Section 結束後的檢查時間，再回頭補畫 ? 的題目"],
+ drill:"拿一個 Section 1 或 2 練 10 分鐘：每次故意漏掉一題，練習 3 秒內跳到下一題關鍵詞。",
+ tags:["全題型","專注力"]},
+
+{id:"L02",s:"L",st:5,sev:3,freq:3,min:10,
+ q:"聽懂了，拼寫或單複數卻被扣分",t:"拼寫與格式失分",
+ why:"聽力答案必須拼寫正確；單複數、字數限制、數字寫法有錯都會整題判錯，聽懂了也不給分。",
+ sig:["environment 少一個 n、accommodation 少一個 m","聽到 -s 結尾卻沒寫","超過題目規定的字數"],
+ fix:["看空格前後：前面有 a / an / one 通常是單數，後面接 are / were 多半是複數","數字數限制：NO MORE THAN TWO WORDS AND/OR A NUMBER 就是最多兩個字加一個數字，多寫一個字整題判錯","建立自己的『聽力易拼錯字』清單，每週複習一次","英式、美式拼法都接受，但寫的時候要確定自己拼對"],
+ drill:"每天聽寫 5 個日常或學術名詞，把拼錯的字記進清單，一週後再默寫。",
+ tags:["填空題","拼寫"]},
+
+{id:"L03",s:"L",st:5,sev:3,freq:3,min:10,
+ q:"電話、字母、日期、金額一念過就混",t:"數字與字母聽辨",
+ why:"Section 1 常考個人資料：拼名字、電話、郵遞區號、日期、價格。這些沒有上下文可以猜，聽錯就是零分。",
+ sig:["15 和 50、13 和 30 分不清","A / E / I、G / J、M / N 混淆","聽到 double 或 triple 反應不過來"],
+ fix:["練重音：-teen 重音在後（thirTEEN），-ty 重音在前（THIRty）","字母依發音分組練習：A H J K ／ B C D E G P T V ／ F L M N S X Z ／ Q U W","double five 要寫成 55；triple 是連寫三次","對話裡常有人複誦確認，用複誦校對自己寫下的內容"],
+ drill:"每天用地址或電話朗讀音檔聽寫 5 分鐘，連續一週。",
+ tags:["Section 1","表格填空"]},
+
+{id:"L04",s:"L",st:6,sev:3,freq:3,min:10,
+ q:"以為答案出現了，說話的人馬上改口",t:"改口陷阱",
+ why:"出題者常讓說話者先講一個答案，再更正或補充。要看的是雙方最後確認的那個版本。",
+ sig:["聽到第一個數字或日期就寫了","聽到 actually、sorry、I mean 才發現前面錯了"],
+ fix:["看到答案先用鉛筆輕輕寫，不要馬上定案","留意改口訊號：Actually…、Sorry, I meant…、On second thought…、No, that's…","答案以對話中最後被確認的為準","數字、日期、價格、地點最常出現改口，這些題要特別專心"],
+ ex:[["音檔","The meeting is on Tuesday… sorry, I mean Thursday, the fourteenth."],["答案","Thursday（不是 Tuesday）"]],
+ drill:"找 Section 1 或 3 的對話，專門圈出所有改口訊號與最後答案，累積 10 個改口句型。",
+ tags:["Section 1","Section 3","陷阱"]},
+
+{id:"L05",s:"L",st:6,sev:2,freq:3,min:10,
+ q:"選擇題三個選項都被提到，不知道選哪個",t:"選項全部出現",
+ why:"選擇題的錯誤選項常常也出現在錄音裡，但被否定、被修正，或是別人的意見。",
+ sig:["聽到哪個選項就選哪個","最後常在兩個選項之間猶豫"],
+ fix:["讀題時把每個選項濃縮成 2–3 個關鍵詞","聽的時候替每個選項記 ✓ / ✗ / ?，不要一聽到就選","答案通常在說話者的『結論』或『態度』，常出現在 but、however 之後","注意是誰說的：Section 3 常問『某位學生同意或反對什麼』"],
+ drill:"做 3 組選擇題，每題寫下三個選項各自被排除的理由。",
+ tags:["選擇題","Section 3"]},
+
+{id:"L06",s:"L",st:6,sev:2,freq:2,min:10,
+ q:"地圖或平面圖題一直迷路",t:"地圖與平面圖定位",
+ why:"這類題要把方向描述轉成畫面，題目順序通常就是錄音裡走的路線。",
+ sig:["聽到 opposite、adjacent 就想不出位置","一個地方聽漏，後面全部錯位"],
+ fix:["先在圖上找入口或起點，確認錄音從哪裡出發","背熟方向詞：opposite、next to、adjacent to、beside、to the left of、in the corner、at the end of、between","題目順序就是路線順序，每聽到一個地點就在圖上移動一步","遇到沒聽懂的地點先放掉，用已定位的地點縮小剩下的範圍"],
+ drill:"挑一張地圖，先用英文口頭描述每個建築的相對位置，再聽音檔對答案，共 10 分鐘。",
+ tags:["地圖題","方向詞"]},
+
+{id:"L07",s:"L",st:6,sev:2,freq:2,min:10,
+ q:"Section 3 多人討論，分不清誰說了什麼",t:"多人討論歸屬",
+ why:"Section 3 通常是教育情境中最多四位說話者的討論，常有人附和、轉折、重新表述。",
+ sig:["聽到某個觀點，不確定是誰講的","第一句贊成，後面卻是反對"],
+ fix:["開始前先寫下各人名字的首字母","配對題先劃出人名與觀點的關鍵詞","留意立場轉換：That's true, but…、Actually, I'd rather…","聽到結論再選答案，不要被第一句帶走"],
+ drill:"挑一段三人討論，邊聽邊做『誰－贊成／反對－原因』的三欄筆記。",
+ tags:["Section 3","配對題"]},
+
+{id:"L08",s:"L",st:7,sev:2,freq:2,min:15,
+ q:"Section 4 一整段講座，筆記跟不上",t:"長講座抓脈絡",
+ why:"Section 4 是單人學術講座，沒有停頓，內容密度高，而且是全卷最後一段，專注力最容易下降。",
+ sig:["前面還在寫，後面的資訊已經過了","只記得單字，記不得它們的關係"],
+ fix:["利用題目的標題與子標題預測講座結構","聽訊號詞：firstly、another factor、by contrast、in conclusion","筆記只記名詞片語與數字，不記整句","答案通常是名詞片語，先判斷空格詞性再聽"],
+ drill:"挑一段 5 分鐘的學術講座，只記關鍵詞，聽完 2 分鐘內用英文複述大綱。",
+ tags:["Section 4","摘要填空"]},
+
+{id:"L09",s:"L",st:7,sev:3,freq:3,min:10,
+ q:"題目和錄音用詞不同，我就聽不出來",t:"同義替換",
+ why:"出題一定改寫，不會直接念出題目上的原字。聽不出同義替換，就會一直等不到你預期的那個字。",
+ ex:[["題目","The cost of the course"],["錄音","how much you'll have to pay"]],
+ sig:["看到題目的字沒出現，就以為這題聽不到","對完答案才發現『原來是同義詞』"],
+ fix:["把題目關鍵詞先轉成 2–3 個可能的說法，再去聽","每次對完答案，把『題目詞 ↔ 錄音詞』抄進筆記本","特別整理數量、時間、原因、比較的替換說法"],
+ drill:"每天挑 5 題，整理『題目詞 ↔ 錄音詞』配對，累積 50 組。",
+ tags:["同義替換","全題型"]},
+
+{id:"L10",s:"L",st:7,sev:2,freq:2,min:10,
+ q:"答案抄到答案紙時漏字、不合文法",t:"謄寫與驗證",
+ why:"紙筆版錄音結束後有 10 分鐘謄寫時間，電腦版約 2 分鐘檢查。這段時間最適合補救，但很多人只是在抄。",
+ sig:["抄寫時把單數寫成複數","答案放進句子讀不通"],
+ fix:["紙筆版：先寫在題本，最後 10 分鐘謄寫並檢查","每個空格填入後從頭讀一遍：詞性、單複數、字數","電腦版只有約 2 分鐘檢查，要邊聽邊直接輸入並注意拼寫","對於拿不準的題，優先檢查拼寫與字數限制"],
+ drill:"做完一份卷子後，只用 10 分鐘檢查，統計能抓到幾個錯。",
+ tags:["紙筆與電腦","檢查"]},
+
+{id:"L11",s:"L",st:8,sev:2,freq:1,min:20,
+ q:"想上 8 分，Section 4 後半總丟 1–2 題",t:"8 分以上的最後幾題",
+ why:"聽力換算上 8.0 約需答對 35 題以上，也就是只能錯約 5 題。剩下的失分多半來自專注力下降、口音差異與細節陷阱。",
+ sig:["前三個 Section 幾乎全對，最後一段開始漏","遇到沒聽慣的口音就慌"],
+ fix:["用 Section 3 加 4 連續做，練 20 分鐘的持續專注","接觸不同口音：英國、澳洲、紐西蘭、北美等","錯題分類：沒聽到、聽到沒寫、寫了拼錯，各自對症","考前一週把錯題清單過一遍，優先處理反覆出現的類型"],
+ drill:"每週一次 Section 3 + 4 連做，完成後只檢討錯題類型。",
+ tags:["Section 4","持續專注","口音"]}
+);
+
+DATA.push(
+{id:"R01",s:"R",st:5,sev:3,freq:3,min:20,
+ q:"第三篇根本沒時間讀完",t:"時間分配",
+ why:"閱讀 60 分鐘要讀三篇、答 40 題，而且沒有額外的謄寫時間。時間不夠是低分段最普遍的原因。",
+ sig:["前兩篇花了 45 分鐘","最後幾題亂猜或留白"],
+ fix:["單篇上限約 20 分鐘，超過就猜答案進下一題","先讀題目再掃全文，不要逐句精讀","填空題與配對題先做，花時間的選擇題留到最後","答錯不倒扣，每題都要填，不留空白"],
+ drill:"用計時器做單篇，標記每 5 題花了幾分鐘，找出最耗時的題型。",
+ tags:["時間管理","全題型"]},
+
+{id:"R02",s:"R",st:5,sev:2,freq:3,min:15,
+ q:"每個生字都要查懂才敢往下讀",t:"逐字翻譯",
+ why:"考試考的是定位與理解，不是翻譯能力。題目也不會問你看不懂的次要細節。",
+ sig:["看到生字就停下來","一篇文章讀超過 10 分鐘還在第一段"],
+ fix:["先讀標題和每段第一句，建立文章地圖","遇到生字先猜：詞性、前後句、字根字首","只在題目關鍵詞出現時才精讀那一句","練習用英文釋義理解生字，不要每個都翻成中文"],
+ drill:"挑一篇文章，限時 3 分鐘只讀標題與每段首句，寫出整篇大意。",
+ tags:["略讀","詞彙推測"]},
+
+{id:"R03",s:"R",st:5,sev:3,freq:3,min:10,
+ q:"找到答案了，填空還是被判錯",t:"填空格式",
+ why:"填空題要照原文抄寫，字數限制、拼寫、文法都必須符合，找到了但格式不對仍是零分。",
+ sig:["多寫一個字","單複數與原文不同","答案放進句子文法不通"],
+ fix:["看題目規定：NO MORE THAN TWO WORDS 就不能寫三個字","答案詞性要能放進題目句子","照原文拼寫，單複數也照原文","數字與單位依原文與題目要求，不要自己改寫"],
+ drill:"做 10 題填空，每題寫完用檢查清單核對：字數、詞性、拼寫、原文一致。",
+ tags:["填空題","拼寫"]},
+
+{id:"R04",s:"R",st:6,sev:3,freq:3,min:15,
+ q:"T/F/NG 老是把 NOT GIVEN 選成 FALSE",t:"FALSE 與 NOT GIVEN",
+ why:"FALSE 需要原文明確矛盾；原文沒有講到、也沒有反駁，就是 NOT GIVEN。很多人因為『感覺不對』就選 FALSE。",
+ sig:["原文找不到對應句，但直覺覺得題目不對","在 FALSE 與 NOT GIVEN 之間來回猶豫"],
+ fix:["Step 1 找出原文講同一件事的句子","Step 2 比較『誰、多少、多肯定』三項","Step 3 一致 → TRUE；明確相反 → FALSE；原文沒有提這個說法 → NOT GIVEN","口訣：沒被反駁、只是沒說到，就是 NOT GIVEN"],
+ ex:[["原文","This review looked at adults aged 55–75 with elevated cardiovascular risk."],["題目","The diet helps all adults."],["答案","NOT GIVEN（原文沒談到其他人，也沒有否定）"]],
+ drill:"做 6 題 T/F/NG，每題寫下『原文哪一句』，找不到對應句就寫 NG。",
+ tags:["T/F/NG","NOT GIVEN"]},
+
+{id:"R05",s:"R",st:6,sev:3,freq:2,min:15,
+ q:"讓步句被我讀成作者主張，全部判斷錯",t:"讓步句與歸屬",
+ why:"although、despite、accepts… yet maintains… 的句型，前半是讓步或他人的看法，後半才是真正的主張。人名配對題尤其容易在這裡失分。",
+ sig:["看到 praised、accepts 就以為是作者立場","人名配對題把引述的看法配給作者"],
+ fix:["圈出 although、despite、yet、but、however、by contrast","轉折後面的半句才是主張","人名配對題：先分清每個人的『最終立場』，再去配","Y/N/NG 問的是作者的觀點，不是作者引用的別人看法"],
+ ex:[["原文","Although early adopters praised the ferry's running costs, the operator's data tells a different story."],["題目","Operating data confirmed it was cheaper to run."],["答案","FALSE（主張在 although 之後）"]],
+ drill:"找 5 個含 although、yet、but 的句子，只拿轉折後的主張去對照題目。",
+ tags:["Y/N/NG","讓步","配對題"]},
+
+{id:"R06",s:"R",st:6,sev:3,freq:3,min:15,
+ q:"原文只講一部分，題目說成全部，我選了 TRUE",t:"範圍與肯定程度",
+ why:"題目常把原文的子集擴大、把『可能』改成『一定』、把『一些』改成『全部』，比較時維度也可能不同。",
+ sig:["看到數字相同就選 TRUE","忽略 some / most / all、may / will、only"],
+ fix:["圈題目中的範圍詞：all、most、only、every、always、never","圈程度詞：may、suggests、proves、causes、associated with","題目比原文說得更大或更肯定，原文又沒否定，通常是 NOT GIVEN","比較維度要一致：母語人數不等於總使用人數；絕對數量不等於比例"],
+ ex:[["原文","Participants aged 55–75 showed a 19% reduction in cardiac events."],["題目","The diet reduces cardiac events by 19% in adults who follow it."],["答案","NOT GIVEN（範圍從 55–75 歲擴大成所有成人）"]],
+ drill:"做 6 題 T/F/NG，每題先圈出範圍詞與程度詞，再比對。",
+ tags:["T/F/NG","範圍","修飾詞"]},
+
+{id:"R07",s:"R",st:6,sev:2,freq:3,min:15,
+ q:"標題配對每個都像，不知道選哪個",t:"段落標題配對",
+ why:"Matching headings 考的是整段的主旨，不是某個細節；而且標題通常比段落多，多出的是陷阱。",
+ sig:["看到標題的關鍵字出現在段落就選","最後兩個標題猶豫不決"],
+ fix:["先讀每段第一句與最後一句","用一句話寫出整段在講什麼，再去找標題","標題只對應段落中的一個細節，通常是陷阱","已用的標題劃掉，剩下的更容易判斷"],
+ drill:"做一組標題配對，每段先用一句中文寫主旨，再配標題。",
+ tags:["標題配對","主旨"]},
+
+{id:"R08",s:"R",st:7,sev:2,freq:3,min:15,
+ q:"長難句讀不懂，題目剛好就考那句",t:"長難句與同義替換",
+ why:"7 分以上的題目需要在多重修飾下找出同義改寫；題目的詞和原文的詞幾乎不會相同。",
+ sig:["看得出單字但看不出句子在說什麼","題目詞在原文找不到，就以為沒有答案"],
+ fix:["拆句：先找主詞、動詞，再看修飾","整理題目詞與原文詞的同義替換","特別注意名詞化：increase ↔ a rise in","比較、因果、讓步的連接詞要對應題目的判斷"],
+ drill:"每天拆 3 個長句，寫出主幹與每個修飾成分。",
+ tags:["長難句","同義替換"]},
+
+{id:"R09",s:"R",st:7,sev:2,freq:2,min:15,
+ q:"配對題（資訊或人物）花太多時間",t:"配對題速度",
+ why:"Matching information 沒有順序，答案可重複或不用，每題都要掃全文，是最耗時的題型之一。",
+ sig:["一題配對花超過 3 分鐘","重複掃同一段"],
+ fix:["先做有順序的題，配對題留到後面","先列出所有題目的關鍵詞，一次掃全文","專有名詞、數字、日期先找，容易定位","沒把握的先跳過，不要一題耗在那裡"],
+ drill:"做一組配對題，限時 8 分鐘，統計花在每題的時間。",
+ tags:["配對題","掃讀"]},
+
+{id:"R10",s:"R",st:7,sev:2,freq:2,min:10,
+ q:"選擇題有兩個選項看起來都對",t:"MCQ 細節比對",
+ why:"錯誤選項常常只對一半，或把原文的關鍵字換掉，看起來合理但原文沒有支持。",
+ sig:["最後在兩個選項之間隨便選","憑常識選，沒回頭找原文"],
+ fix:["先不看選項，自己回答題幹","用刪去法，標出每個選項錯在哪（範圍、方向、因果）","警惕絕對詞：all、never、only","答案要被原文直接支持，不是你覺得合理"],
+ drill:"做 5 題 MCQ，每題寫下三個錯誤選項的錯誤原因。",
+ tags:["選擇題","刪去法"]},
+
+{id:"R11",s:"R",st:8,sev:2,freq:1,min:20,
+ q:"第三篇抽象論證，最後幾題總是錯",t:"8 分以上的抽象論證",
+ why:"學術組閱讀換算上 8.0 約需答對 35 題以上；第三篇多半是論證層次較高、立場較隱晦的文章。",
+ sig:["讀得懂每一句，卻看不出作者想表達什麼","Y/N/NG 與摘要填空錯最多"],
+ fix:["讀學術文章時追蹤作者的論證結構：主張、反駁、讓步、結論","辨別語氣：hedging（may、appears to）與斷言","專練 Y/N/NG 與 summary completion","每週讀一篇學術評論，用兩句話寫摘要"],
+ drill:"每週一篇學術評論文章，寫出作者的主張與最強的反方論點各一句。",
+ tags:["學術論證","作者觀點"]}
+);
+
+DATA.push(
+{id:"W01",s:"W",st:5,sev:3,freq:3,min:20,
+ q:"Task 1 只把數字一個一個念出來",t:"缺少總覽 Overview",
+ why:"Task 1 看你能不能選出重點並給出清楚的總覽。只羅列數字、沒有總覽，很難越過 5 分區間。",
+ sig:["每一句都是『In 年份 + 數字』","整篇沒有 overall、in general 這類總結句"],
+ fix:["第一段：改寫題目，說明圖在呈現什麼、哪裡、何時","第二段：Overview，寫 2 個最顯著的特徵（最高、最低、整體趨勢、最大差異）","第三、四段：把資料分組比較，不逐項念","總覽段不放具體數字"],
+ ex:[["流水帳","In 2010, A was 20%. In 2011, A was 22%. In 2012, A was 25%."],["有總覽","Overall, A rose steadily, while B remained the lowest throughout the period."]],
+ drill:"挑一張圖，只寫 Overview 兩句，限時 5 分鐘，重複做 5 張不同類型的圖。",
+ tags:["Task 1","Overview"]},
+
+{id:"W02",s:"W",st:5,sev:3,freq:2,min:25,
+ q:"Task 2 寫不滿 250 字，或時間不夠寫完",t:"字數與時間",
+ why:"字數不足會被扣分；Task 2 的權重是 Task 1 的兩倍，應該優先投入時間。",
+ sig:["Task 1 寫了 30 分鐘","結論沒寫完或直接缺席"],
+ fix:["時間分配：Task 1 約 20 分鐘，Task 2 約 40 分鐘","Task 2 先花 5 分鐘列大綱：立場、兩個論點、各一個例子","四段式：引言、主體一、主體二、結論","平常練習要計時、也要自己數字數"],
+ drill:"限時 40 分鐘寫一篇 Task 2，標出每一階段實際花的分鐘數。",
+ tags:["Task 2","時間管理"]},
+
+{id:"W03",s:"W",st:5,sev:2,freq:3,min:15,
+ q:"句子都很短，或一寫就寫成超長句",t:"句型單調或失控",
+ why:"低分段多以簡單句為主，複雜句錯誤很多；另一種情況是句子過長沒有控制，變成 run-on。",
+ sig:["一段裡連續好幾句都是主詞＋動詞＋受詞","超過 35 字的句子文法開始亂"],
+ fix:["先確保每句都有主詞與動詞","練 3 種基本複合句：although、because、which","一句只放一個主要想法","寫完檢查：有沒有超過 35 字的句子，能不能拆開"],
+ ex:[["簡單句堆疊","Cities are growing. Traffic is increasing. Pollution is worse."],["合併","As cities grow, traffic increases and pollution worsens."]],
+ drill:"把 5 組短句合併成一個複合句，再朗讀確認讀起來順不順。",
+ tags:["句型","GRA"]},
+
+{id:"W04",s:"W",st:6,sev:3,freq:3,min:15,
+ q:"however、in contrast 前後的標點老是錯",t:"逗號黏連",
+ why:"兩個完整句子不能只用逗號連接，這是很常見的文法錯誤，會讓文法分數停在 6 分附近。",
+ sig:["逗號後面直接接另一個完整句","把 however、therefore 當成 but 用"],
+ fix:["Step 1 看逗號兩邊是不是各有主詞和動詞","Step 2 兩邊都完整，就用連接詞（and、but、so、whereas、while、although），或改成分號、句號","Step 3 however、therefore、in contrast、on the other hand 是副詞，前面要用句號或分號","Step 4 句首的 However 後面要加逗號"],
+ ex:[["錯","Tuition has risen, however salaries have not."],["對","Tuition has risen; however, salaries have not."],["對","Tuition has risen, whereas salaries have not."]],
+ drill:"找 10 個含 however、in contrast 的句子，逐句檢查標點並改寫。",
+ tags:["標點","連接詞"]},
+
+{id:"W05",s:"W",st:6,sev:3,freq:3,min:20,
+ q:"寫得很多，卻被說沒有回答題目",t:"沒回答所有部分",
+ why:"Task Response 看你是否回答題目的每個部分，並維持清楚的立場。寫很多但偏題，分數仍然很低。",
+ sig:["題目有兩個問題，只寫了一個","立場在結論才出現或前後不一致"],
+ fix:["辨認題型：同意與否、討論雙方並給意見、優缺點、問題與解法、雙問題","把題目拆成要回答的小問題，逐一寫進大綱","立場在引言就說，結論再重申","不要把背好的主題文章硬套上去"],
+ drill:"拿 5 個題目，只做『題型判斷＋大綱』，每題 5 分鐘。",
+ tags:["Task 2","題型","TR"]},
+
+{id:"W06",s:"W",st:6,sev:3,freq:3,min:25,
+ q:"論點很多，但每個都只有一句話",t:"論點沒有發展",
+ why:"6.5 與 7 的差別，常在於論點是否被解釋並舉例，而不是想法的數量。",
+ sig:["一個主體段塞三個論點","整篇都是 important、good、bad 這類泛稱"],
+ fix:["用『論點 → 解釋 → 例子 → 小結』的結構","一個主體段只談一個核心想法","例子要具體，可以是人、地、現象，不必是真實統計","砍掉第三個弱論點，把前兩個寫深"],
+ ex:[["空泛","Technology is important for education."],["發展後","Technology widens access to education. For instance, online courses allow rural students to follow lessons they could not otherwise attend."]],
+ drill:"挑 3 個論點，每個用『解釋＋例子』擴寫成 60–80 字的段落。",
+ tags:["論點發展","TR"]},
+
+{id:"W07",s:"W",st:6,sev:2,freq:3,min:15,
+ q:"連接詞一堆，但文章還是不順",t:"銜接與段落邏輯",
+ why:"Coherence & Cohesion 看的是邏輯推進與指代，不是連接詞的數量；每段開頭都堆 Firstly、Moreover 會顯得機械。",
+ sig:["每句開頭都有連接詞","段落中間的想法跳躍"],
+ fix:["段落用主題句開頭，後面圍繞同一個想法","用指代增強連貫：this trend、such measures、these figures","連接詞只用在關係真的需要說明的地方","寫完朗讀一次，找句子之間的跳躍"],
+ drill:"把一篇舊作文的連接詞刪掉一半，看有沒有一樣順。",
+ tags:["CC","銜接"]},
+
+{id:"W08",s:"W",st:7,sev:2,freq:2,min:15,
+ q:"詞彙一直重複，或硬塞進不自然的字",t:"詞彙精準度",
+ why:"Lexical Resource 看的是準確、靈活與自然的搭配，不是越罕見越好。",
+ sig:["important、good、many 重複出現","硬用背來的片語，放進去不合語境"],
+ fix:["學搭配詞，不要只背單字：implement a policy、ease congestion","為常用概念建立改寫三件組","避免強塞慣用語與背來的句子","拼寫要穩定，常錯的字另外建立清單"],
+ ex:[["重複","This is important. It is also important for health."],["改寫","This matters for the economy and plays a key role in public health."]],
+ drill:"挑本週文章的 10 個搭配詞，各造一個寫作用句。",
+ tags:["LR","搭配詞"]},
+
+{id:"W09",s:"W",st:7,sev:3,freq:2,min:20,
+ q:"複雜句很多，錯誤也很多",t:"準確度與變化的平衡",
+ why:"7 分需要經常出現沒有錯誤的句子；只增加句型而沒有控制錯誤，文法分數不會上升。",
+ sig:["用了倒裝或虛擬語氣，但主謂一致錯了","同一類錯誤每篇都出現"],
+ fix:["寫完用固定清單檢查：主謂一致、時態、冠詞、單複數、標點","每週統計自己最常犯的 3 種錯誤","複雜句只用你有把握的結構","練習不看範例，自己改錯"],
+ drill:"收集自己最近 3 篇作文，列出重複的錯誤類型並各寫一條對策。",
+ tags:["GRA","自我檢查"]},
+
+{id:"W10",s:"W",st:7,sev:2,freq:2,min:20,
+ q:"Task 1 什麼都寫，沒有重點",t:"選擇關鍵特徵",
+ why:"Band 7 的 Task 1 要選出關鍵特徵並加以比較，而不是涵蓋所有細節。",
+ sig:["每個數字都提到，卻沒有比較","加入圖上沒有的原因或預測"],
+ fix:["先圈出最高、最低、劇烈變化與交叉點","圖表類資料分群比較","地圖與流程圖各有專用句型：前後變化、步驟順序與被動語態","不加入圖中沒有的原因或預測"],
+ drill:"同一張圖用 15 分鐘寫兩次，第二次只留下最重要的 4 個特徵。",
+ tags:["Task 1","比較"]},
+
+{id:"W11",s:"W",st:8,sev:2,freq:1,min:30,
+ q:"立場與結構都沒問題，卻上不了 8",t:"8 分以上的深度與細膩度",
+ why:"8 分需要充分發展的論點、對反方的細緻處理，以及自然、準確的語言。差距常在『想得多深』。",
+ sig:["論點成立但沒有層次","反方論點只是一句帶過"],
+ fix:["加入有限度的讓步：Although X holds in some cases, …","論點之間有層次，不只並列","用精準詞替代泛稱：a sharp decline，而不是 a big drop","避免模板痕跡，開頭與結尾要貼合題目"],
+ drill:"挑一個舊題目，重寫一次主體段，加入反方論點與限定條件。",
+ tags:["TR","LR","8+"]}
+);
+
+DATA.push(
+{id:"S01",s:"S",st:5,sev:3,freq:3,min:10,
+ q:"Part 1 只回答一兩個字就停",t:"回答太短",
+ why:"流暢與連貫需要你能延伸回答；一個字的回答讓考官無從評估你的流暢度與詞彙。",
+ sig:["Yes / No 之後就沉默","回答之前一直重複題目"],
+ fix:["答案＋原因＋例子，至少 2–3 句","用 because、so、for example 把想法接起來","不要重複題目整句，直接回答","準備十個常見 Part 1 主題：家鄉、工作、食物、興趣等"],
+ ex:[["太短","Q: Do you like cooking? A: Yes."],["延伸","Yes, quite a lot. It helps me relax after work, and I especially enjoy baking because I can see the result."]],
+ drill:"每天用 3 個 Part 1 題目錄音，每題講 15–20 秒。",
+ tags:["Part 1","延伸"]},
+
+{id:"S02",s:"S",st:5,sev:2,freq:3,min:10,
+ q:"一緊張就停頓、嗯啊、重新開始",t:"流暢度卡關",
+ why:"頻繁停下來找字、重新組句，會直接拉低流暢與連貫。",
+ sig:["句子講一半就放棄重來","um、uh 次數多到影響理解"],
+ fix:["準備緩衝語：Well, it depends…、That's a good question…、Let me think…","卡字時改用簡單詞繼續說，不要停","每天錄音 3 分鐘，統計 um、uh 的次數","練習講『完整想法』，不追求每個字都完美"],
+ drill:"每天錄 3 分鐘自由說話，隔天數停頓與重來的次數，目標每週減少 20%。",
+ tags:["流暢度","緩衝語"]},
+
+{id:"S03",s:"S",st:5,sev:3,freq:3,min:15,
+ q:"Part 2 說不滿一分鐘就沒話了",t:"Part 2 發展不足",
+ why:"Part 2 有 1 分鐘準備，要連續說 1–2 分鐘，考官會讓你說到時間到。說不夠就等於少了一大段可評分的語料。",
+ sig:["卡片四個提示三句話就講完","準備時間把句子寫完整，卻沒有時間說"],
+ fix:["1 分鐘準備只寫關鍵字，不寫完整句","照卡片上的提示順序說","每個提示補 2 句：細節與感受","時間不夠時加入：過去經驗、為什麼重要、之後的想法"],
+ drill:"每天選一張 Part 2 卡片，準備 1 分鐘、錄音 2 分鐘，隔天再聽一次找可以補的內容。",
+ tags:["Part 2","結構"]},
+
+{id:"S04",s:"S",st:6,sev:3,freq:3,min:15,
+ q:"我的文法都是簡單現在式",t:"文法範圍太窄",
+ why:"文法分數看你能否使用多種結構；Part 3 的假設、比較與推測，自然需要更多時態與句型。",
+ sig:["沒有用過過去式、現在完成式或條件句","遇到不確定就退回最簡單的句子"],
+ fix:["Part 1 練過去式與現在完成式","Part 3 練條件句：If more people…, it would…","練比較句型：more … than、not as … as、the more …, the more …","口說偶有錯誤沒關係，不要因為怕錯而不用"],
+ drill:"同一題用三種時態各答一次：現在、過去、假設。",
+ tags:["GRA","時態","條件句"]},
+
+{id:"S05",s:"S",st:6,sev:3,freq:3,min:15,
+ q:"Part 3 抽象題，我只想得到 I think it's good",t:"Part 3 抽象論述",
+ why:"Part 3 把話題延伸到社會議題，要求比較、推測與評估；回答太淺會限制詞彙與文法的展現。",
+ sig:["答案只有一句觀點，沒有原因","被問為什麼就沉默"],
+ fix:["Step 1 先給立場或判斷：It depends on…、Generally speaking…","Step 2 給原因：because、one reason is that","Step 3 加對比：年輕人與年長者、過去與現在、城市與鄉村","Step 4 用 might、could、probably 做推測"],
+ ex:[["太淺","I think technology is good for education."],["延伸","Generally, yes, because it widens access. For example, students in remote areas can join online classes, although it may also reduce face-to-face interaction."]],
+ drill:"每天挑 2 個 Part 3 題，用『立場＋原因＋對比＋推測』各答 40 秒。",
+ tags:["Part 3","推測","比較"]},
+
+{id:"S06",s:"S",st:6,sev:2,freq:3,min:10,
+ q:"考官好像聽不太清楚我在說什麼",t:"發音清晰度",
+ why:"發音看的是可理解度，而不是口音。考官在意的是重音、語調與字尾有沒有被唸出來。",
+ sig:["字尾的 -s、-ed、-t、-d 常被省略（常見於華語使用者）","每個音節重音一樣重，聽起來像在念字"],
+ fix:["錄音 → 對照原音 → 標出不清楚的字","練字尾子音：-s、-ed、-t、-d","練句子重音：內容字讀重，功能字讀輕","每天 shadowing 3 分鐘，跟著 BBC 6 Minute English 這類音檔"],
+ drill:"每天選 30 秒音檔 shadowing 3 次，錄下來與原音比較。",
+ tags:["發音","重音","shadowing"]},
+
+{id:"S07",s:"S",st:6,sev:3,freq:2,min:10,
+ q:"背好的答案，怕考官一聽就知道",t:"背稿問題",
+ why:"背稿會讓語氣不自然、答案也不貼合題目；考官依評分標準評估自然的語言使用，背稿可能拉低流暢與詞彙的評價。",
+ sig:["不管題目是什麼都用同一段開頭","語速突然變快、語調像在朗讀"],
+ fix:["背框架與搭配詞，不背整段","每個主題準備 3–5 個可重複使用的搭配詞與例子","同一個題目練 3 種不同開頭","聽到題目先連結自己的經驗，再回答"],
+ drill:"同一個 Part 2 主題，用三種開頭各說一次，看哪一種最自然。",
+ tags:["背稿","自然度"]},
+
+{id:"S08",s:"S",st:7,sev:2,freq:2,min:10,
+ q:"想用高級詞，卻搭配不自然",t:"詞彙準確度",
+ why:"詞彙分數看準確的搭配與靈活運用，慣用語不是必要條件。用錯的高級詞比自然的普通詞更吃虧。",
+ sig:["把書面語放進日常對話","同一個形容詞用了三次以上"],
+ fix:["學搭配，不只學單字：raise awareness、a heavy workload","自己熟的詞比不熟的高級詞更安全","用同義改寫避免重複：important → crucial / plays a key role","錄音後檢查有沒有同一個詞重複 3 次以上"],
+ drill:"錄一段 2 分鐘的回答，標出重複的詞並各想兩種替代說法。",
+ tags:["LR","搭配詞"]},
+
+{id:"S09",s:"S",st:7,sev:2,freq:2,min:10,
+ q:"自我修正太多，講到一半就重來",t:"過度自我修正",
+ why:"偶爾自我修正是自然的；頻繁中斷重來會影響流暢，也讓考官難以跟上你的想法。",
+ sig:["同一句話重講兩三次","為了避免小錯而放慢整段速度"],
+ fix:["小錯誤直接繼續說，下一句再說對","句子縮短成 10–15 字的意群","練『先說結論、再補理由』的結構","每週挑一段錄音，數出自我修正的次數"],
+ drill:"錄 2 分鐘回答，只允許修正一次，其餘錯誤全部繼續說下去。",
+ tags:["流暢度","自我修正"]},
+
+{id:"S10",s:"S",st:7,sev:2,freq:2,min:10,
+ q:"Part 2 講到後半掉速，收尾很突然",t:"Part 2 收尾與時間感",
+ why:"Part 2 要說到考官喊停，之後可能還有 1–2 個收尾問題。收尾自然、不急停，也是流暢度的一部分。",
+ sig:["到一分半就沒話了","突然說 That's all"],
+ fix:["準備一個收尾句：總之這件事對我的意義是…","練到能穩定說 1.5–2 分鐘","卡住時回到『感受』或『為什麼』，通常還有內容可說","考官喊停就停，不要硬補一句"],
+ drill:"用計時器練 5 張 Part 2 卡片，目標每次都說到 1 分 50 秒以上。",
+ tags:["Part 2","收尾"]},
+
+{id:"S11",s:"S",st:8,sev:2,freq:1,min:15,
+ q:"流暢又清楚，但分數卡在 7",t:"8 分以上的自然度與細膩度",
+ why:"8 分需要自然、精準地運用語言，能表達細微的立場差異，偶有口誤也能順暢修正。差距多在語調與論述的細膩度。",
+ sig:["語調偏平","立場只有『同意』或『不同意』兩種"],
+ fix:["語氣與語調有變化，不是平板朗讀","多用立場詞與保留語：to some extent、arguably、in many cases","Part 3 提出對立觀點並做出評估","多種話語標記輪替，避免一直 well、actually"],
+ drill:"每天挑一個 Part 3 題，錄 60 秒，標出立場詞與轉折詞各出現幾次。",
+ tags:["FC","語調","立場細膩度"]}
+);
+
+const BANK=[
+{id:"P01",topic:"工作與學習",q:"Do you work or are you a student?",zh:"你有工作，還是還在念書？",
+ steps:["先用一句話直接回答","補充你具體做什麼","再說做了多久，或讀了多久"],
+ st:[["I work as…","I work as a nurse in a local hospital."],["I work for…","I work for a software company in the city centre."],["I've been working there for…","I've been working there for about four years."],["I'm studying…","I'm studying economics at a university in Taipei."]],
+ model:"I work as an accountant for a medium-sized firm. I've been working there for about four years, mainly preparing reports for clients.",
+ up:"想上 7 分：不只說職稱，再補一句你實際做的事和成果。",
+ focus:"現在完成進行式：for + 一段時間"},
+{id:"P02",topic:"工作與學習",q:"Why did you choose that job?",zh:"你為什麼選這份工作？",
+ steps:["說明是什麼吸引你","提一個興趣、技能或現實原因","說明為什麼適合你"],
+ st:[["I've always been interested in…","I've always been interested in how people learn."],["I wanted to do something that would allow me to…","I wanted to do something that would allow me to help others."],["… seemed like a good fit","Teaching seemed like a good fit for my personality."],["One of the main reasons was…","One of the main reasons was the flexible schedule."]],
+ model:"To be honest, I've always been interested in numbers, and I wanted a job that would allow me to solve problems every day. Accounting seemed like a good fit, and one of the main reasons was the stable career path.",
+ up:"想上 7 分：把原因分成兩層，個人興趣加一個現實考量。",
+ focus:"現在完成式表達長期興趣；would 表達目的"},
+{id:"P03",topic:"工作與學習",q:"What do you enjoy most about your work?",zh:"你最喜歡工作的哪一點？",
+ steps:["選一件具體的事","說明為什麼喜歡","補一點細節"],
+ st:[["What I particularly enjoy is…","What I particularly enjoy is the variety of tasks."],["I get to…","I get to try out new ideas every week."],["put what I've learnt into practice","It's great to put what I've learnt into practice."],["really rewarding","It feels really rewarding when a project goes well."]],
+ model:"I'd say what I particularly enjoy is solving problems with a team. I get to hear different opinions, which keeps things interesting, and it's really rewarding when we finish a difficult project on time.",
+ up:"想上 7 分：開頭句之後補一個具體例子，而不是只講感受。",
+ focus:"名詞子句：What I enjoy is…"},
+{id:"P04",topic:"工作與學習",q:"Is there anything you dislike about your work?",zh:"你的工作有沒有什麼你不喜歡的地方？",
+ steps:["先給整體正面的評價，讓回答平衡","只提一個困難","簡短說明它對你的影響"],
+ st:[["On the whole, I enjoy it, although…","On the whole, I enjoy it, although the commute is tiring."],["The only thing I'm not so keen on is…","The only thing I'm not so keen on is working at weekends."],["meet deadlines","It can be stressful to meet tight deadlines."],["workload","My workload tends to grow at the end of the month."]],
+ model:"On the whole, I enjoy my job, although the workload can be heavy at the end of the month. It's tiring when I have to meet tight deadlines, but I've learnt to plan ahead.",
+ up:"想上 7 分：用 although 這類讓步連接詞做平衡，不要只抱怨。",
+ focus:"讓步句：although + 完整句"},
+{id:"P05",topic:"居住",q:"Do you live in a house or a flat?",zh:"你住在獨棟房子，還是公寓？",
+ steps:["直接回答","補充和誰住、住在哪裡","提一個優點"],
+ st:[["I live in… with…","I live in an apartment with my family."],["on the outskirts","Our house is on the outskirts of the city."],["It's not particularly…, but…","It's not particularly big, but it's well located."],["cosy","My room is small but cosy."]],
+ model:"I live in a flat with my parents, close to the city centre. It's not particularly big, but it's well located and very convenient.",
+ up:"想上 7 分：用 not particularly…, but… 這類對比句，展現句型彈性。",
+ focus:"but 對比；介系詞片語表示位置"},
+{id:"P06",topic:"居住",q:"What is your favourite room in your home?",zh:"你家裡最喜歡哪個房間？",
+ steps:["說出房間名稱","說你在那裡做什麼","提一個你喜歡的特色"],
+ st:[["I'd probably say…","I'd probably say the kitchen."],["It's where I…","It's where I cook and chat with my family."],["unwind","Reading helps me unwind after a long day."],["What I like most about it is…","What I like most about it is the natural light."]],
+ model:"I'd probably say my bedroom. It's where I go to unwind in the evening, usually by listening to music. What I like most about it is the warm lighting, which makes it feel peaceful.",
+ up:"想上 7 分：描述用途時加感官細節，例如光線、聲音，詞彙會更具體。",
+ focus:"關係副詞：It's where I…"},
+{id:"P07",topic:"居住",q:"How long have you been living in your current home?",zh:"你住在現在的家多久了？",
+ steps:["說住了多久","解釋為什麼搬來","說現在的感受"],
+ st:[["I've been living here for…","I've been living here for around six years."],["I moved here to…","I moved here to start my new job."],["settle in","It took a few weeks to settle in."],["feel at home","I finally feel at home in this neighbourhood."]],
+ model:"I've been living here for about five years. We moved here to be closer to my parents, and the neighbours were friendly, so we settled in quickly. I definitely feel at home now.",
+ up:"想上 7 分：同一段回答裡混用現在完成式與過去式，展示時態控制。",
+ focus:"現在完成進行式與過去式並用"},
+{id:"P08",topic:"家鄉與社區",q:"What is your hometown like?",zh:"你的家鄉是什麼樣子？",
+ steps:["給整體印象","提一個主要特色","說明這個地方的變化"],
+ st:[["It's a fairly…","It's a fairly large industrial city."],["laid-back","People are laid-back and friendly there."],["It's known for…","It's known for its night markets."],["It used to be…, but now…","It used to be a small fishing village, but now it's a popular destination."]],
+ model:"It's a fairly large city in the south, known for its street food. It used to be quite quiet, but now there are lots of cafés and visitors, especially at weekends.",
+ up:"想上 7 分：用 used to be…, but now… 呈現過去與現在的對比。",
+ focus:"used to + 原形；過去與現在對比"},
+{id:"P09",topic:"家鄉與社區",q:"What do you like about the area where you live?",zh:"你喜歡你居住的地區的哪一點？",
+ steps:["聚焦在你住的社區","提便利性或設施","補充交通，或另一個優點"],
+ st:[["What I like most about the area is…","What I like most about the area is how peaceful it is."],["within walking distance","Everything I need is within walking distance."],["There are plenty of…","There are plenty of parks nearby."],["well connected","The area is well connected by bus and metro."]],
+ model:"What I like most about the area is the sense of community. There's a market within walking distance, and the metro station is close by, so it's well connected to the rest of the city.",
+ up:"想上 7 分：用具體形容詞取代 good、nice，例如 convenient、peaceful、well connected。",
+ focus:"There is / There are；how + 形容詞 + it is"},
+{id:"P10",topic:"居住",q:"Would you like to continue living there in the future?",zh:"你以後還想繼續住在那裡嗎？",
+ steps:["說現在的想法","對比長期的計畫","說明決定取決於什麼"],
+ st:[["For the time being…","For the time being, I'm happy with my current place."],["I can see myself…","I can see myself living here for a few more years."],["In the long term…","In the long term, I'd like to buy my own home."],["It depends on…","It depends on whether I find a job abroad."]],
+ model:"For the time being, yes, because it suits my lifestyle. I can see myself staying for a couple of years, but in the long term I'd like to live closer to the sea, although it depends on my career plans.",
+ up:"想上 7 分：用 it depends on whether… 表達條件，展現推測與假設的能力。",
+ focus:"未來意願：would like to；條件：depends on whether"}
+];
+
+
+const SK={L:{name:'聽力',en:'Listening',key:'listening'},R:{name:'閱讀',en:'Reading',key:'reading'},W:{name:'寫作',en:'Writing',key:'writing'},S:{name:'口說',en:'Speaking',key:'speaking'}};
+const KEY2SK={listening:'L',reading:'R',writing:'W',speaking:'S'};
+const ST={5:{label:'B5',name:'起步',range:'5.0–5.5',desc:'基本能力在，分數多半丟在習慣與格式'},6:{label:'B6',name:'衝刺前',range:'6.0–6.5',desc:'卡在題型判斷與文法精確度，是通往 7.0 的最後一關'},7:{label:'B7',name:'目標關',range:'7.0–7.5',desc:'卡在細節控制、準確度與時間'},8:{label:'B8+',name:'頂尖',range:'8.0 以上',desc:'卡在專注力、論述深度與自然度'}};
+const STAT=['未開始','練習中','已掌握'];
+const FACTS={
+ L:{lead:'四個 Section、40 題，錄音只播一次。',rows:[['結構','Section 1–2 是社交情境，Section 3–4 偏學術'],['題數與時間','40 題；錄音約 30 分鐘，只播一次'],['謄寫','紙筆版另有 10 分鐘謄寫；電腦版約 2 分鐘檢查'],['常見題型','表格、筆記、摘要填空，選擇題，配對，地圖與平面圖，簡答'],['計分','答對題數換算成 Band；拼寫與字數限制都算']],tip:'聽力沒有第二次機會，策略是「放掉」而不是「追回」。'},
+ R:{lead:'三篇文章、40 題，60 分鐘內做完，沒有額外謄寫時間。',rows:[['結構','3 篇文章、40 題；學術組是學術風格的文章'],['時間','60 分鐘，沒有額外謄寫時間'],['常見題型','T/F/NG、Y/N/NG，標題配對，資訊與人物配對，填空，選擇題，簡答'],['計分','答對題數換算 Band；學術組與一般訓練組的換算表不同']],tip:'閱讀考的是定位與判斷，不是翻譯。'},
+ W:{lead:'兩個 Task，一小時，Task 2 的比重是 Task 1 的兩倍。',rows:[['Task 1','學術組：描述圖表、地圖或流程；至少 150 字，約 20 分鐘'],['Task 2','議論文；至少 250 字，約 40 分鐘'],['權重','Task 2 占的比重是 Task 1 的兩倍'],['評分項','任務回應 TA/TR、銜接 CC、詞彙 LR、文法 GRA，各占四分之一']],tip:'四項評分各占四分之一，最弱的一項最值得先補。'},
+ S:{lead:'約 11–14 分鐘，與真人考官面對面或視訊，三個 Part。',rows:[['時間','約 11–14 分鐘'],['結構','Part 1 問答；Part 2 個人陳述（1 分鐘準備，說 1–2 分鐘）；Part 3 延伸討論'],['評分項','流暢與連貫 FC、詞彙 LR、文法 GRA、發音 Pron，各占四分之一'],['特色','主題導向，主題相關詞彙很重要']],tip:'考官評的是你「怎麼說」，不是你說了什麼聰明的內容。'}
+};
+const WR={'任務回應 TA/TR':{5:'有回應但細節機械、重點不清；Task 1 缺少總覽',6:'回應主要部分，有總覽或立場，但發展不均',7:'完整回應、立場清楚、重點突出',8:'充分回應並深入發展，處理細膩'},
+ '銜接 CC':{5:'有組織，但連接詞不足或機械重複',6:'整體連貫，銜接與段落安排有時機械',7:'邏輯清楚，段落安排合理，銜接多樣',8:'推進自然，段落管理巧妙'},
+ '詞彙 LR':{5:'詞彙有限，拼寫錯誤妨礙閱讀',6:'詞彙足夠，嘗試少見詞但有誤',7:'詞彙靈活，少見詞用得相當準確',8:'詞彙廣泛且精準，偶有小失誤'},
+ '文法 GRA':{5:'以簡單句為主，複雜句錯誤多',6:'簡單與複雜句混用，有錯但多半不妨礙理解',7:'結構多樣，經常有無錯句子',8:'多數句子無錯，偶有疏漏'}};
+const SP={'流暢與連貫 FC':{5:'常停頓、重複或自我修正，回答偏短',6:'願意持續說，但有時因找字而停頓',7:'能長段發言，停頓多半因為思考內容',8:'流暢自然，偶有重複或自我修正'},
+ '詞彙 LR':{5:'能談熟悉話題，詞彙有限',6:'詞彙足夠談多數話題，會嘗試改寫',7:'靈活運用詞彙，能用較少見搭配',8:'詞彙廣泛，能精準表達細微差異'},
+ '文法 GRA':{5:'以簡單句為主，複雜句常有錯',6:'混用簡單與複雜句，錯誤不致阻礙溝通',7:'多種結構，經常說出無錯句子',8:'多數句子無錯，偶有不當'},
+ '發音 Pron':{5:'有些發音特徵，部分詞聽不清',6:'整體能理解，偶有發音問題',7:'多數特徵運用得當，容易理解',8:'多樣的發音特徵，容易理解'}};
+const LT=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const RT=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const CONV=[[9,'39–40','39–40'],[8.5,'37–38','37–38'],[8,'35–36','35–36'],[7.5,'32–34','33–34'],[7,'30–31','30–32'],[6.5,'26–29','27–29'],[6,'23–25','23–26'],[5.5,'18–22','19–22'],[5,'16–17','15–18'],[4.5,'13–15','13–14']];
+
+/* 每日任務：每天 08:30 的雅思任務存檔。新的一天加在 const TASKS=[ 的後面（最新的排最前面），條目之間用逗號分隔。
+   條目：{date,wd,n,skill,topic,tip,steps:[{h,b:[[型別,內容],...]}],chunks:[[英文語塊,中文,例句]],listen:{name,url,steps:[]},ans:[{h,items:[]}]}
+   b 的型別：p 段落（可用 **粗體**）、q 英文短文、ql 題目清單（自帶編號）、ul 條列、ol 編號清單 */
+/*TASKS-START*/const TASKS=[
+{date:"2026-12-01",wd:"週二",n:11,skill:"寫作 Task 2（討論雙方並給意見）",topic:"健康",
+ tip:"討論雙方題要兩邊都寫到，並在引言與結論給出一致的個人立場；however、therefore 是副詞，兩個完整句之間不能只用逗號。",
+ steps:[
+ {h:"Step 1｜Band 7 段落示範（8 分鐘）",b:[
+  ["q","Advocates of prevention argue that public health campaigns promote healthier lifestyles at a fraction of the cost of hospital care. Chronic conditions such as type 2 diabetes develop over many years, so early intervention can avert costly complications and tackle the root causes of illness rather than merely its symptoms. For instance, a national programme encouraging daily exercise may ease the burden on the healthcare system by reducing the number of long-term patients. However, prevention is not a complete answer, since even the most effective campaign cannot help someone who is already seriously ill. This is why treatment remains indispensable, although it should not absorb a disproportionate share of the budget."],
+  ["p","**今日語塊**（下方「語塊與複習」可加入複習）"],
+  ["ul",["promote healthier lifestyles：推廣更健康的生活方式","avert costly complications：避免昂貴的併發症","tackle the root causes of illness：處理疾病的根源","ease the burden on the healthcare system：減輕醫療體系的負擔","a disproportionate share of the budget：不成比例的預算份額"]],
+  ["p","**連接手法：**"],
+  ["ul",["so：由原因帶出結果（developing over many years → early intervention）","For instance：舉例，後面接具體做法","However（句首加逗號）：讓步轉折，前一句已用句號結束，沒有逗號黏連","since：補充原因；This is why：承接上文並導出結論","although：用連接詞連兩個完整句，替代 however 的錯誤用法"]],
+  ["p","**詞族：** prevent（v.）→ prevention（n.）→ preventive（adj.）；complicate（v.）→ complication（n.）"]]},
+ {h:"Step 2｜Task 2 寫作練習（7 分鐘）",b:[
+  ["p","**題型：討論雙方並給意見。口訣：** 兩邊都寫、立場一致。引言說出立場，每個主體段只談一方，結論重申立場。"],
+  ["p","**題目：** Some people believe that governments should spend more on preventing illness through public health campaigns. Others think that treating patients in hospitals should be the priority. Discuss both views and give your own opinion."],
+  ["p","**我的立場（建議）：** 預防優先，但治療不可缺少。"],
+  ["p","**今天請寫：** 主體段「主張優先治療的一方」，80–100 字（Step 1 示範是預防那一方，請勿照抄）。"],
+  ["ul",["主題句：Supporters of treatment argue that…","解釋：為什麼病人不能等待長期效果","例子：急診、重症或無法預防的疾病","收尾：用 Nevertheless 或 although 帶出你的保留，並注意標點"]],
+  ["p","**自我檢查：**"],
+  ["ul",["字數 80–100？","有主題句、解釋、例子三層嗎？","有沒有用逗號連接兩個完整句（however、therefore、in contrast）？","連接詞方向對嗎（補充、對比、否定）？","至少用了一個今天的語塊嗎？"]]]},
+ {h:"Step 3｜造句與改寫（8 分鐘）",b:[
+  ["ql",["1. 修正逗號黏連：Vaccination programmes are inexpensive, however they require high participation to be effective.","2. 選連接詞：Many people assume that a healthy diet is always more expensive. ___, a diet based on beans and seasonal vegetables can cost less than processed food.（In addition / On the contrary / Therefore）","3. 整句改寫，不可只換同義詞：Governments should invest more in preventing disease. → 以 There is a strong case for… 開頭","4. 用 ease the burden on the healthcare system 造句。","5. 用 tackle the root causes of illness 造句。"]],
+  ["p","**本週改寫三件組：**「運動有益健康」"],
+  ["ul",["Regular exercise is good for health.","Physical activity contributes significantly to overall well-being.","Staying active lowers the risk of many chronic conditions."]]]},
+ {h:"Step 4｜回想（5 分鐘）",b:[
+  ["p","遮住英文，只看中文提示，講出完整搭配（昨天的語塊）："],
+  ["ol",["縮短送貨時間","充分的諮詢","引發對工作保障的疑慮","跟上科技變遷的腳步","下確切的結論"]]]},
+ {h:"Step 5｜錯題本（2 分鐘）",b:[["p","每錯一題，用一行寫：**錯因＋下次怎麼做**。例：Q1 用逗號連接 however → 下次先看逗號兩邊是不是兩個完整句，是就改分號或加連接詞。"]]}
+ ],
+ chunks:[["promote healthier lifestyles","推廣更健康的生活方式","Free community sports facilities can promote healthier lifestyles among older residents."],["avert costly complications","避免昂貴的併發症","Regular screening can avert costly complications in patients with diabetes."],["tackle the root causes of illness","處理疾病的根源","Effective policy should tackle the root causes of illness, not only treat its symptoms."],["ease the burden on the healthcare system","減輕醫療體系的負擔","Vaccination campaigns ease the burden on the healthcare system during winter."],["a disproportionate share of the budget","不成比例的預算份額","Emergency care should not absorb a disproportionate share of the budget."]],
+ listen:{name:"BBC 6 Minute English（平日）",url:"https://www.bbc.co.uk/learningenglish/features/6-minute-english",steps:["盲聽一遍，不看文稿，抓主旨和 2 個細節。","看文稿對照，標出聽不出來的地方。","挑 30 秒做 shadowing，延遲約 1 秒跟述 3 次，錄音比對。","挑 2–3 個語塊，收進「我的複習單字」。"]},
+ ans:[
+ {h:"Step 2 參考範例（治療方）",items:["Supporters of treatment contend that hospitals must remain the priority because illness cannot wait. Patients suffering from heart attacks or serious infections require immediate care, and delays can be fatal. For example, a well-equipped emergency department can save lives within minutes, whereas the benefits of a prevention campaign may take decades to materialise. Moreover, some conditions, such as genetic disorders, cannot be prevented through lifestyle changes alone. Nevertheless, this argument overlooks the long-term savings that prevention can bring.","〔連接手法〕because 給原因；For example 舉例；whereas 對比同一句內的兩件事（不用逗號黏連）；Moreover 補充；Nevertheless 讓步轉折並回到立場。"]},
+ {h:"Step 3 參考答案",items:["1. Vaccination programmes are inexpensive; however, they require high participation to be effective.（或：…inexpensive, but they require…）〔陷阱：逗號黏連〕","2. **On the contrary**：後句直接否定前句的假設，不是補充也不是結果。〔陷阱：連接詞方向〕","3. There is a strong case for governments to invest more in disease prevention.（preventing → prevention，動名詞改名詞）","4. 例：Vaccination campaigns ease the burden on the healthcare system during winter.","5. 例：Effective policy should tackle the root causes of illness, not only treat its symptoms."]}
+ ]},
+
+{date:"2026-11-30",wd:"週一",n:10,skill:"閱讀 T/F/NG",topic:"科技",
+ tip:"讓步句（acknowledge… yet maintain…）只取 yet 之後的主張；原文只講一個地點或一群人，題目推到全部，就是 NOT GIVEN。",
+ steps:[
+ {h:"Step 1｜主題精讀（8 分鐘）",b:[
+  ["q","Automated warehouse systems have transformed the way retailers fulfil online orders. In one logistics firm, robotic pickers now retrieve roughly 70 per cent of items, which has shortened average delivery times by a day. Supporters argue that automation reduces workplace injuries by removing repetitive lifting. Union representatives acknowledge this gain yet maintain that the technology was introduced without adequate consultation, raising concerns about job security. The firm's own survey of 400 staff at its largest site found that a majority supported further automation, provided retraining was offered. Whether such schemes can keep pace with technological change remains uncertain, and independent researchers have called for longer-term data before drawing firm conclusions."],
+  ["p","**今日語塊**（下方「語塊與複習」可加入複習）"],
+  ["ul",["shorten delivery times：縮短送貨時間","adequate consultation：充分的諮詢（徵詢意見）","raise concerns about job security：引發對工作保障的疑慮","keep pace with technological change：跟上科技變遷的腳步","draw firm conclusions：下確切的結論"]],
+  ["p","**詞族：** automate（v.）→ automation（n.）→ automated（adj.）；consult（v.）→ consultation（n.）"]]},
+ {h:"Step 2｜T/F/NG 練習（7 分鐘）",b:[
+  ["p","**題型：T/F/NG。口訣：** 沒被反駁、只是沒說到 = NOT GIVEN；有明確矛盾才是 FALSE。讓步句取 yet 之後的主張。依 Step 1 短文作答。"],
+  ["ql",["Q1. Union representatives say the technology was introduced with proper consultation.","Q2. Staff at all of the firm's sites support further automation.","Q3. Independent researchers want more long-term evidence before judging the effects of automation."]]]},
+ {h:"Step 3｜造句與改寫（8 分鐘）",b:[
+  ["ql",["1. 修正逗號黏連：Online shopping has expanded rapidly, however delivery networks struggle to keep up.","2. 選連接詞：Some people claim that automation always destroys jobs. ___, it often creates new roles in maintenance and programming.（In addition / On the contrary / Therefore）","3. 整句改寫，以名詞開頭，不可只換同義詞：Companies automate warehouses so that they can shorten delivery times. → 以 The automation of… 開頭","4. 用 keep pace with technological change 造句。","5. 用 adequate consultation 造句。"]],
+  ["p","**本週改寫三件組：**「科技讓生活更方便」"],
+  ["ul",["Technology makes daily life easier.","Digital tools have streamlined everyday routines.","Everyday tasks have become considerably more convenient thanks to technology."]]]},
+ {h:"Step 4｜回想（5 分鐘）",b:[
+  ["p","遮住英文，只看中文提示，講出完整搭配（昨天的語塊）："],
+  ["ol",["緩解熱島效應","顯著降溫","保留一部分雨水","高得令人卻步的成本","爭議性的議題"]]]},
+ {h:"Step 5｜錯題本（2 分鐘）",b:[["p","每錯一題，用一行寫：**錯因＋下次怎麼做**。例：Q1 把讓步前半當成主張 → 下次先圈 yet / but，只看轉折後。"]]}
+ ],
+ chunks:[["shorten delivery times","縮短送貨時間","Same-day dispatch has helped shorten delivery times for rural customers."],["adequate consultation","充分的諮詢","The policy was criticised for being introduced without adequate consultation."],["raise concerns about job security","引發對工作保障的疑慮","Rapid automation has raised concerns about job security in manufacturing."],["keep pace with technological change","跟上科技變遷的腳步","Schools struggle to keep pace with technological change."],["draw firm conclusions","下確切的結論","It is too early to draw firm conclusions from such a small sample."]],
+ listen:{name:"BBC 6 Minute English（平日）",url:"https://www.bbc.co.uk/learningenglish/features/6-minute-english",steps:["盲聽一遍，不看文稿，抓主旨和 2 個細節。","看文稿對照，標出聽不出來的地方。","挑 30 秒做 shadowing，延遲約 1 秒跟述 3 次，錄音比對。","挑 2–3 個語塊，收進「我的複習單字」。"]},
+ ans:[
+ {h:"Step 2 解答",items:["Q1 **FALSE**〔陷阱：讓步句歸屬〕：acknowledge this gain 是讓步，yet 之後才是主張：沒有 adequate consultation，與題目 proper consultation 明確矛盾。","Q2 **NOT GIVEN**〔陷阱：範圍擴大〕：調查只涉及 largest site 的 400 名員工，沒提其他據點，也沒有否定。","Q3 **TRUE**：called for longer-term data before drawing firm conclusions 與題目同義改寫。"]},
+ {h:"Step 3 參考答案",items:["1. Online shopping has expanded rapidly; however, delivery networks struggle to keep up.（或：…rapidly, but delivery networks…）","2. **On the contrary**：後句直接否定前句主張。","3. The automation of warehouses enables companies to shorten delivery times.","4. 例：Schools struggle to keep pace with technological change.","5. 例：The policy was criticised for being introduced without adequate consultation."]}
+ ]},
+{date:"2026-11-29",wd:"週日",n:9,skill:"綜合小測＋本週回顧",topic:"環境",
+ tip:"連接詞先看方向（補充、對比、否定），再看標點。T/F/NG 裡，原文沒說到就是 NG，有明確矛盾才是 FALSE。",
+ steps:[
+ {h:"Step 1｜主題精讀（8 分鐘）",b:[
+  ["q","Urban green roofs have attracted growing attention as a means of mitigating the heat island effect in densely built cities. By absorbing solar radiation and releasing moisture through evapotranspiration, vegetated surfaces can lower rooftop temperatures considerably during summer. A study of office buildings in one temperate city found that green roofs reduced peak surface temperatures by up to 20 degrees Celsius compared with conventional roofs. Proponents also point to improved stormwater management, since the substrate retains a proportion of rainfall. Critics, however, accept these benefits yet maintain that installation costs remain prohibitive for most property owners, and maintenance demands are frequently underestimated. Whether green roofs deliver sufficient benefits to justify wider subsidies therefore remains a matter of debate among planners."],
+  ["p","**今日語塊**（下方「語塊與複習」可加入複習）"],
+  ["ul",["mitigate the heat island effect：緩解熱島效應","lower temperatures considerably：顯著降溫","retain a proportion of rainfall：保留一部分雨水","prohibitive costs：高得令人卻步的成本","a matter of debate：爭議性的議題"]],
+  ["p","**詞族：** mitigate（v.）→ mitigation（n.）；prohibit → prohibitive（adj.）"]]},
+ {h:"Step 2｜綜合小測 10 題（7 分鐘）",b:[
+  ["p","**A. T/F/NG（Q1–5，依 Step 1 短文作答）**"],
+  ["ql",["Q1. Evapotranspiration is one way green roofs help reduce rooftop temperatures.","Q2. The temperature reduction found in the study applies to cities in every climate.","Q3. Critics deny that green roofs bring any benefits.","Q4. Green roofs cost less to maintain than conventional roofs.","Q5. Critics maintain that maintenance demands are often overestimated."]],
+  ["p","**B. 連接詞與標點（Q6–10）**"],
+  ["ql",["Q6. Green roofs cool buildings. ___, they are expensive to install.　(A) In addition (B) However (C) Therefore","Q7. 修正：Solar panels cut emissions, however they require large areas of land.","Q8. Some argue that cars should be banned downtown. ___, others say this would harm local businesses.　(A) On the other hand (B) In addition (C) Therefore","Q9. 修正：Recycling rates have risen, in contrast, landfill use has barely fallen.","Q10. Some claim that carbon taxes always damage the economy. ___, several studies suggest the effect is small.　(A) In addition (B) Therefore (C) On the contrary"]]]},
+ {h:"Step 3｜造句與改寫（8 分鐘）",b:[
+  ["ql",["1. 修正逗號黏連：Wetlands store floodwater, therefore they protect nearby towns.","2. 選連接詞：The first scheme cut emissions sharply. ___ the second had almost no effect.（In contrast / In addition / Therefore）","3. 整句改寫，以名詞開頭，不可只換同義詞：Governments should reduce plastic use urgently. → 以 There is an urgent need… 開頭","4. 用 mitigate the heat island effect 造句。","5. 用 prohibitive costs 造句。"]],
+  ["p","**本週改寫三件組：**「城市越來越熱」"],
+  ["ul",["Urban areas are getting hotter.","The heat island effect is intensifying.","Urban temperatures are on the rise."]]]},
+ {h:"Step 4｜回想（5 分鐘）",b:[["ol",["打開「單字簿」的「我的複習單字」，挑出本週收進去的 3–5 個語塊。","遮住英文，只看中文，試著講出完整搭配。","想不起來的，今天補寫一個例句。"]]]},
+ {h:"Step 5｜錯題本（2 分鐘）",b:[["p","每錯一題，用一行寫：**錯因＋下次怎麼做**。例：Q2 把一個城市的結果推到全部 → 下次先圈出範圍詞（one、every、all）。"]]}
+ ],
+ chunks:[["mitigate the heat island effect","緩解熱島效應","Planting trees along streets can help mitigate the heat island effect."],["lower temperatures considerably","顯著降溫","Shade from tall buildings can lower temperatures considerably in summer."],["retain a proportion of rainfall","保留一部分雨水","Permeable pavements retain a proportion of rainfall instead of sending it into drains."],["prohibitive costs","高得令人卻步的成本","Prohibitive costs prevent many households from installing solar panels."],["a matter of debate","爭議性的議題","The level of subsidy remains a matter of debate among planners."]],
+ listen:{name:"TED（週末）",url:"https://www.ted.com/",steps:["盲聽一遍，不看文稿，抓主旨和 2 個細節。","看文稿對照（開英文字幕），標出聽不出來的地方。","挑 30 秒做 shadowing，延遲約 1 秒跟述 3 次，錄音比對。","挑 2–3 個語塊，收進「我的複習單字」。"]},
+ ans:[
+ {h:"A. T/F/NG 解答",items:["Q1 **TRUE**：原文說植被透過 evapotranspiration 釋放水分，使屋頂降溫。","Q2 **NOT GIVEN**〔陷阱：範圍擴大〕：研究只涉及一個溫帶城市，沒說其他氣候。","Q3 **FALSE**：批評者 accept these benefits，與 deny 明確矛盾。","Q4 **NOT GIVEN**〔陷阱：比較維度不同〕：原文沒有拿綠屋頂與傳統屋頂比維護成本。","Q5 **FALSE**〔陷阱：讓步句歸屬〕：取 yet 之後的主張，維護需求是被 underestimated（低估），不是 overestimated（高估）。"]},
+ {h:"B. 連接詞與標點解答",items:["Q6 **(B) However**：前面講優點、後面講缺點，方向是對比。","Q7 Solar panels cut emissions; however, they require large areas of land.（或改成 …emissions, but they require…）。however 是副詞，不能用逗號連接兩個完整句。","Q8 **(A) On the other hand**：兩種立場對立。","Q9 Recycling rates have risen, whereas landfill use has barely fallen.（或用分號加 in contrast 與逗號）","Q10 **(C) On the contrary**：後句直接否定前句的主張。"]},
+ {h:"Step 3 參考答案",items:["1. Wetlands store floodwater and therefore protect nearby towns.（或：…floodwater; therefore, they protect…）","2. **In contrast**","3. There is an urgent need for governments to reduce plastic use.","4. 例：Planting trees along streets can help mitigate the heat island effect.","5. 例：Prohibitive costs prevent many households from installing solar panels."]}
+ ]}
+];/*TASKS-END*/
+/* 每日一文：新文章加在 const DAILY=[ 的後面（最新的排最前面），條目之間用逗號分隔 */
+/*DAILY-START*/const DAILY=[
+{date:"2026-12-01",topic:"Autopilot & Mindful Living",title:"Living on Autopilot",en:["Have you ever driven home and realised you remember almost nothing of the journey? Psychologists sometimes describe this as living on autopilot, a state in which familiar actions are carried out with very little conscious thought. It is efficient, but when it spreads from our commute to our meals, our conversations and even our friendships, life can begin to feel strangely thin.","The brain favours routine because it saves energy. Once a behaviour becomes automatic, it no longer demands our full attention, which leaves room for other thoughts. The downside is that we stop questioning whether those habits still serve us. We may keep a job, a schedule or a way of speaking to ourselves simply because it has always been that way.","Waking up from autopilot does not require a dramatic life change. Small acts of deliberate attention are often enough. You might eat one meal a day without a screen, take a different route to work, or pause before answering a routine question such as \"How are you?\" Each of these tiny disruptions invites the mind back into the present moment.","It also helps to ask a simple question at the end of each day: what did I actually notice today? The answer does not need to be impressive, since a bird outside the window or a comment from a colleague is enough. Over time, this habit trains us to notice more, and a life that is noticed tends to feel longer, richer and more our own."],zh:["你是否曾經開車回到家，卻發現自己幾乎不記得沿途的任何事？心理學家有時把這種狀態稱為過著「自動駕駛」般的生活，也就是在熟悉的行動中幾乎不經過有意識的思考。這樣很有效率，但當它從通勤蔓延到用餐、對話，甚至友誼時，生活可能開始變得奇怪地單薄。","大腦偏好例行公事，因為這樣能節省能量。一旦某個行為變成自動的，就不再需要我們全神貫注，也就為其他想法留出空間。缺點是，我們不再質疑這些習慣是否仍然對我們有益。我們可能只因為一向如此，就一直保留某份工作、某種作息，或某種對自己說話的方式。","從自動駕駛中醒來，並不需要劇烈改變人生。刻意投入注意力的小舉動，往往就已足夠。你可以每天有一餐不看螢幕、換一條路線上班，或是在回答「你好嗎？」這類例行問題之前先停頓一下。這些微小的打斷，每一個都在邀請心靈回到當下。","每天結束時問自己一個簡單的問題也很有幫助：今天我真正留意到了什麼？答案不必很了不起，窗外的一隻鳥或同事的一句話就夠了。久而久之，這個習慣會訓練我們留意更多，而被留意到的生活，往往感覺更長、更豐富，也更像是自己的。"],sent:[[["Have you ever driven home and realised you remember almost nothing of the journey?","你是否曾經開車回到家，卻發現自己幾乎不記得沿途的任何事？"],["Psychologists sometimes describe this as living on autopilot, a state in which familiar actions are carried out with very little conscious thought.","心理學家有時把這種狀態稱為過著「自動駕駛」般的生活，也就是在熟悉的行動中幾乎不經過有意識的思考。"],["It is efficient, but when it spreads from our commute to our meals, our conversations and even our friendships, life can begin to feel strangely thin.","這樣很有效率，但當它從通勤蔓延到用餐、對話，甚至友誼時，生活可能開始變得奇怪地單薄。"]],[["The brain favours routine because it saves energy.","大腦偏好例行公事，因為這樣能節省能量。"],["Once a behaviour becomes automatic, it no longer demands our full attention, which leaves room for other thoughts.","一旦某個行為變成自動的，就不再需要我們全神貫注，也就為其他想法留出空間。"],["The downside is that we stop questioning whether those habits still serve us.","缺點是，我們不再質疑這些習慣是否仍然對我們有益。"],["We may keep a job, a schedule or a way of speaking to ourselves simply because it has always been that way.","我們可能只因為一向如此，就一直保留某份工作、某種作息，或某種對自己說話的方式。"]],[["Waking up from autopilot does not require a dramatic life change.","從自動駕駛中醒來，並不需要劇烈改變人生。"],["Small acts of deliberate attention are often enough.","刻意投入注意力的小舉動，往往就已足夠。"],["You might eat one meal a day without a screen, take a different route to work, or pause before answering a routine question such as \"How are you?\"","你可以每天有一餐不看螢幕、換一條路線上班，或是在回答「你好嗎？」這類例行問題之前先停頓一下。"],["Each of these tiny disruptions invites the mind back into the present moment.","這些微小的打斷，每一個都在邀請心靈回到當下。"]],[["It also helps to ask a simple question at the end of each day: what did I actually notice today?","每天結束時問自己一個簡單的問題也很有幫助：今天我真正留意到了什麼？"],["The answer does not need to be impressive, since a bird outside the window or a comment from a colleague is enough.","答案不必很了不起，窗外的一隻鳥或同事的一句話就夠了。"],["Over time, this habit trains us to notice more, and a life that is noticed tends to feel longer, richer and more our own.","久而久之，這個習慣會訓練我們留意更多，而被留意到的生活，往往感覺更長、更豐富，也更像是自己的。"]]],vocab:[["deliberate","de-（完全）＋ liber（天平、權衡，同 libra）＋ -ate（形容詞）→ 經過完全權衡的 → 刻意的","刻意的；深思熟慮的","She made a deliberate effort to leave her phone in another room while studying."],["efficient","ex-（向外）＋ fic（做）＋ -ient（形容詞）→ 能做出成果的 → 有效率的","有效率的","Taking the same route every day is efficient, but it can also make the journey forgettable."],["disruption","dis-（分開）＋ rupt（打破）＋ -ion（名詞）→ 打斷、中斷","干擾；中斷","A short disruption to your routine, like a new walking route, can make the day feel fresh."],["conscious","con-（一起）＋ sci（知道）＋ -ous（形容詞）→ 自己知道的 → 有意識的","有意識的；察覺到的","I was not conscious of how fast I was eating until I put my phone away."],["dramatic","dram（行動、戲劇）＋ -atic（形容詞）→ 像戲劇般強烈的","劇烈的；戲劇性的","You do not need a dramatic change to feel more present; a quiet walk is enough."]],chunks:[["on autopilot","自動駕駛般；不假思索","Many people eat lunch on autopilot while checking their phones."],["bring your attention back to the present","把注意力拉回當下","Slow breathing can help you bring your attention back to the present."],["no longer serve us","不再對我們有益","Some old habits no longer serve us and are worth reviewing."]]},
+
+{date:"2026-11-30",topic:"Focus & Phone Use",title:"Taking Back Your Attention",
+ en:["Most of us pick up our phones far more often than we realise. We check a message while waiting for the kettle, glance at the news during a conversation, and open an app without remembering why. Each moment seems harmless, yet together they add up to hours of fragmented attention every week.", "The trouble is that attention behaves less like a tap and more like a muscle that tires. Researchers have found that even a silent phone lying face down on the desk can quietly compete for our mental resources. Every time we switch between tasks, the brain needs a few minutes to settle, and some of the original focus is never fully recovered. This is why a day full of small interruptions can feel exhausting even when we have achieved very little.", "Reducing screen time does not mean abandoning technology altogether. A more realistic goal is to make the phone slightly less convenient than the things we actually value. You could switch off non-essential notifications, move social media apps off the home screen, or charge the phone outside the bedroom. These small barriers create a pause, and in that pause we can ask whether we truly want to scroll.", "It also helps to decide in advance what the freed-up time is for. If boredom is simply left empty, the phone will usually fill it again. Reading a few pages, calling a friend or taking a short walk gives the mind something more satisfying to do. Over time, the ability to stay with one task, and to feel comfortable doing nothing, becomes a form of freedom rather than a restriction."],
+ zh:["我們大多數人拿起手機的次數，遠比自己意識到的還要頻繁。我們會在等水燒開時看訊息、在談話中瞄一眼新聞，還會打開某個應用程式卻想不起為什麼。每一次看似無傷大雅，但合在一起，每週就累積成好幾個小時支離破碎的注意力。", "問題在於，注意力不像水龍頭，反而更像一塊會疲勞的肌肉。研究者發現，即使是一支靜音、螢幕朝下放在桌上的手機，也會悄悄和我們爭奪心智資源。每次在不同任務之間切換，大腦都需要幾分鐘才能安定下來，而原本的一部分專注力再也無法完全恢復。這就是為什麼一整天充滿小小的打斷，即使沒完成多少事，也會讓人感到筋疲力盡。", "減少螢幕時間，並不代表要完全放棄科技。比較實際的目標，是讓手機比我們真正重視的事物稍微不那麼方便。你可以關掉不必要的通知、把社群軟體移出主畫面，或是在臥室外面幫手機充電。這些小小的阻礙會製造一個停頓，而在那個停頓裡，我們可以問自己是否真的想滑下去。", "事先決定空出來的時間要拿來做什麼，也很有幫助。如果只是把無聊的空檔留白，手機通常又會把它填滿。讀幾頁書、打電話給朋友或散個短步，能讓心靈有更令人滿足的事可做。久而久之，能專注於一件事、並且對什麼都不做感到自在的能力，會成為一種自由，而不是一種限制。"],
+ sent:[[["Most of us pick up our phones far more often than we realise.", "我們大多數人拿起手機的次數，遠比自己意識到的還要頻繁。"], ["We check a message while waiting for the kettle, glance at the news during a conversation, and open an app without remembering why.", "我們會在等水燒開時看訊息、在談話中瞄一眼新聞，還會打開某個應用程式卻想不起為什麼。"], ["Each moment seems harmless, yet together they add up to hours of fragmented attention every week.", "每一次看似無傷大雅，但合在一起，每週就累積成好幾個小時支離破碎的注意力。"]], [["The trouble is that attention behaves less like a tap and more like a muscle that tires.", "問題在於，注意力不像水龍頭，反而更像一塊會疲勞的肌肉。"], ["Researchers have found that even a silent phone lying face down on the desk can quietly compete for our mental resources.", "研究者發現，即使是一支靜音、螢幕朝下放在桌上的手機，也會悄悄和我們爭奪心智資源。"], ["Every time we switch between tasks, the brain needs a few minutes to settle, and some of the original focus is never fully recovered.", "每次在不同任務之間切換，大腦都需要幾分鐘才能安定下來，而原本的一部分專注力再也無法完全恢復。"], ["This is why a day full of small interruptions can feel exhausting even when we have achieved very little.", "這就是為什麼一整天充滿小小的打斷，即使沒完成多少事，也會讓人感到筋疲力盡。"]], [["Reducing screen time does not mean abandoning technology altogether.", "減少螢幕時間，並不代表要完全放棄科技。"], ["A more realistic goal is to make the phone slightly less convenient than the things we actually value.", "比較實際的目標，是讓手機比我們真正重視的事物稍微不那麼方便。"], ["You could switch off non-essential notifications, move social media apps off the home screen, or charge the phone outside the bedroom.", "你可以關掉不必要的通知、把社群軟體移出主畫面，或是在臥室外面幫手機充電。"], ["These small barriers create a pause, and in that pause we can ask whether we truly want to scroll.", "這些小小的阻礙會製造一個停頓，而在那個停頓裡，我們可以問自己是否真的想滑下去。"]], [["It also helps to decide in advance what the freed-up time is for.", "事先決定空出來的時間要拿來做什麼，也很有幫助。"], ["If boredom is simply left empty, the phone will usually fill it again.", "如果只是把無聊的空檔留白，手機通常又會把它填滿。"], ["Reading a few pages, calling a friend or taking a short walk gives the mind something more satisfying to do.", "讀幾頁書、打電話給朋友或散個短步，能讓心靈有更令人滿足的事可做。"], ["Over time, the ability to stay with one task, and to feel comfortable doing nothing, becomes a form of freedom rather than a restriction.", "久而久之，能專注於一件事、並且對什麼都不做感到自在的能力，會成為一種自由，而不是一種限制。"]]],
+ vocab:[["fragmented", "fragment（碎片，frag- 打破）+ -ed（形容詞）→ 破碎的", "支離破碎的；零碎的", "I had a fragmented afternoon because of constant messages."], ["compete", "com-（一起）+ pet-（尋求）→ 一起爭取", "競爭；爭奪", "Too many apps compete for my attention in the evening."], ["recover", "re-（再）+ cover（取得）→ 重新取回", "恢復；挽回", "It takes time to recover your focus after an interruption."], ["barrier", "barr（欄杆）+ -ier（名詞）→ 阻隔物", "障礙；屏障", "A small barrier, like a locked screen, can stop me from scrolling."], ["satisfying", "satis-（足夠）+ fy（使）+ -ing（形容詞）→ 令人滿足的", "令人滿足的", "Finishing a long book is deeply satisfying."]],
+ chunks:[["add up to…", "累積成…", "Small distractions add up to a large loss of time."], ["less like A and more like B", "與其像 A，不如像 B", "Attention is less like a tap and more like a muscle."], ["in advance", "事先；提前", "It helps to plan your evening in advance."]]},
+{date:"2026-11-29",topic:"Overthinking & Reflection",title:"When Thinking Becomes a Trap",
+ en:["Everyone overthinks from time to time. You replay a conversation in the shower, or you rehearse an email ten times before sending it. A little reflection is healthy, because it helps us learn from our mistakes and prepare for what lies ahead. But when our thoughts loop without producing any new insight, thinking stops being useful and starts to drain us.",
+ "Psychologists distinguish between reflection and rumination. Reflection asks, \"What can I learn from this?\" and usually leads to a plan. Rumination asks, \"Why does this always happen to me?\" and leads nowhere. The difference is subtle, yet it explains why two people can spend the same hour thinking about a problem and feel completely different afterwards.",
+ "So how can we break the cycle? One practical method is to set a time limit. Give yourself ten minutes to write down everything that worries you, then decide on one small action. Another approach is to move from abstract questions to concrete ones. Rather than asking \"What if I fail?\", ask \"What is the next step I can take today?\" Movement, even a short walk, also helps by interrupting the loop.",
+ "It is also worth remembering that thoughts are not facts. A worry may feel urgent, but that does not make it accurate. By treating our thoughts as passing events rather than orders, we gain some distance from them. Overthinking rarely disappears completely, but with practice it can become a quieter voice in the background, one we are able to listen to without obeying."],
+ zh:["每個人偶爾都會想太多。你可能在淋浴時重播一段對話，或是在寄出一封信之前演練十次。適度的反思是健康的，因為它幫助我們從錯誤中學習，並為前方的事做準備。但當我們的思緒不斷繞圈、卻沒有產生任何新的洞見時，思考就不再有用，反而開始消耗我們。",
+ "心理學家區分「反思」與「反芻式思考」。反思會問：「我能從這件事學到什麼？」通常會帶來一個計畫。反芻則會問：「為什麼這種事總是發生在我身上？」卻哪裡也去不了。這個差別很細微，卻解釋了為什麼兩個人花同樣一小時思考同一個問題，事後的感受會完全不同。",
+ "那麼要如何打破這個循環？一個實用的方法是設定時間限制：給自己十分鐘，把所有擔心的事寫下來，然後決定一個小行動。另一個方法是從抽象的問題轉向具體的問題。與其問「如果我失敗了怎麼辦？」，不如問「今天我能採取的下一步是什麼？」活動身體，即使只是短短散步，也能打斷思緒的循環。",
+ "同時也值得記住：想法不等於事實。一個擔憂可能讓人覺得很急迫，但這不代表它是正確的。當我們把想法視為經過的事件，而不是命令，就能和它們拉開一點距離。想太多很少會完全消失，但透過練習，它可以變成背景裡一個比較安靜的聲音，我們可以聽它說話，卻不必服從它。"],
+ vocab:[["rumination","rumin-（反芻）+ -ation（名詞）","反芻式思考；反覆思索","Late-night rumination about work made it hard for him to sleep."],
+ ["subtle","sub-（下）+ tela（織物）→ 織得細密","細微的；不明顯的","There is a subtle difference between being confident and being proud."],
+ ["concrete","con-（一起）+ crescere（生長）→ 長在一起而成形","具體的","Give me a concrete example so I can picture it."],
+ ["interrupt","inter-（之間）+ rupt（斷裂）","打斷；中斷","A short walk can interrupt a stressful train of thought."],
+ ["obey","ob-（向）+ audire（聽）→ 聽從","服從；遵從","You do not have to obey every worry that crosses your mind."]],
+ chunks:[["stop being useful and start to…","不再有用，反而開始…","Worrying stops being useful and starts to exhaust you."],["Rather than + V-ing, …","與其…，不如…","Rather than replaying the argument, she wrote down what she wanted to say."],["It is worth remembering that…","值得記住的是…","It is worth remembering that progress is rarely a straight line."]]},
+{date:"2026-11-28",topic:"Habits & Identity",title:"Why Starting Over Feels So Hard",
+ en:["Most of us have, at some point, wanted to start over. A new year, a new job or a new habit seems to promise a clean slate. Yet when Monday arrives, we often slip back into the same routines without noticing. Psychologists call this living on autopilot: a state in which our actions are driven by habit rather than by conscious choice.",
+ "Autopilot is not a flaw; it is a useful feature of the brain. Habits save mental energy, which is why we can brush our teeth or drive to work while thinking about something else. The problem begins when the same shortcuts also decide how we spend our evenings, whom we reply to, and how often we pick up our phones.",
+ "Changing this does not require a dramatic reinvention. Researchers who study behaviour suggest that small, specific changes are more sustainable than sweeping promises. Instead of vowing to be more focused, you might leave your phone in another room for the first hour of work. A tiny adjustment makes the old pattern visible, and what is visible can be questioned.",
+ "Perhaps the most important step is how you describe yourself. People who say \"I am someone who reads every night\" tend to act more consistently than those who say \"I should read more\". Identity, in other words, quietly shapes behaviour. Starting over, then, may be less about erasing the past and more about choosing, again and again, who you intend to become."],
+ zh:["我們多數人都曾在某個時刻想要重新開始。新的一年、新的工作或新的習慣，似乎都承諾給我們一張白紙。然而當星期一來臨，我們常常不知不覺又回到同樣的日常。心理學家把這稱為「自動駕駛」式的生活：行動是由習慣驅動，而不是由有意識的選擇驅動。",
+ "自動駕駛不是缺陷，而是大腦很有用的功能。習慣能節省心智能量，所以我們可以一邊刷牙或開車上班，一邊想著別的事。問題出現在，同樣的捷徑也開始決定我們怎麼度過夜晚、回覆誰的訊息，以及多常拿起手機。",
+ "要改變這一點，並不需要戲劇性的自我重塑。研究行為的學者認為，小而具體的改變比大範圍的承諾更能持久。與其發誓要「更專心」，不如在工作的第一個小時把手機放到另一個房間。一個很小的調整就能讓舊模式被看見，而被看見的東西就能被質疑。",
+ "也許最重要的一步，是你怎麼描述自己。說「我是每晚都會閱讀的人」的人，往往比說「我應該多讀書」的人行動得更一致。換句話說，身分認同會悄悄塑造行為。因此，重新開始與其說是抹去過去，不如說是一次又一次選擇你想成為的人。"],
+ vocab:[["autopilot","auto-（自己）+ pilot（駕駛）","自動駕駛；不假思索的狀態","I answered the email on autopilot and missed the key detail."],
+ ["sustainable","sustain（維持，sub- 下 + tenere 握住）+ -able（可…的）","可持續的","Walking to work is a sustainable habit for me."],
+ ["reinvention","re-（再）+ invent（發明）+ -tion（名詞）","重塑；徹底改造","Moving cities felt like a reinvention of my life."],
+ ["visible","vis-（看）+ -ible（可…的）","看得見的","Writing down what you spend makes the habit visible."],
+ ["consistent","con-（一起）+ sist-（站立）+ -ent（形容詞）","一致的；始終如一的","She is consistent about going to bed at eleven."]],
+ chunks:[["on autopilot","不假思索地、機械式地","Many people check their phones on autopilot."],["less about A and more about B","與其說是 A，不如說是 B","Learning is less about talent and more about practice."],["tend to + V","往往會…","People tend to repeat what feels familiar."]]}
+];/*DAILY-END*/
+/* 慣用語：每天新增一組，加在 const IDIOMS=[ 後面（最新的排最前面）。條目格式：[慣用語,中文,雅思例句,例句中文] */
+/*IDIOMS-START*/const IDIOMS=[
+{date:"2026-12-01",items:[
+["back to square one","回到原點；一切重來","After the funding was cut, the research project had to go back to square one.","經費被削減後，這個研究計畫只得回到原點重新開始。"],
+["a win-win situation","雙贏的局面","Free public transport can create a win-win situation for commuters and the environment.","免費的大眾運輸能為通勤者與環境創造雙贏的局面。"],
+["the ball is in your court","輪到你採取行動","The council has offered funding, so now the ball is in the schools' court.","市議會已提供經費，現在輪到學校採取行動了。"],
+["move the goalposts","臨時更改規則","Employees feel frustrated when managers move the goalposts halfway through a project.","當主管在專案進行到一半時更改規則，員工會感到沮喪。"],
+["a level playing field","公平競爭的環境","Strict rules on advertising help create a level playing field for small businesses.","嚴格的廣告規範有助於為小型企業創造公平競爭的環境。"],
+["learn the ropes","摸清門道；熟悉做法","New teachers usually need at least a term to learn the ropes.","新進教師通常至少需要一個學期才能摸清門道。"],
+["in the same boat","處境相同","Many graduates are in the same boat, struggling to find stable jobs.","許多畢業生處境相同，都在努力尋找穩定的工作。"],
+["make ends meet","勉強維持生計","Rising food prices make it hard for low-income families to make ends meet.","食品價格上漲，讓低收入家庭難以維持生計。"],
+["a wake-up call","警訊；當頭棒喝","The record heatwave served as a wake-up call for city planners.","這次創紀錄的熱浪對都市規劃者而言是一記警鐘。"],
+["reinvent the wheel","重複造輪子；做不必要的重工","Schools should share good practice rather than reinvent the wheel.","學校應該分享良好做法，而不是重複造輪子。"],
+["call the shots","做主；掌握決策權","In many families, parents still call the shots when it comes to a child's education.","在許多家庭中，孩子的教育仍由父母做主。"],
+["up in the air","懸而未決","Plans for the new bridge are still up in the air because of budget concerns.","由於預算考量，新橋的計畫仍然懸而未決。"],
+["see eye to eye","看法一致","Experts rarely see eye to eye on how quickly we should phase out fossil fuels.","專家們對於該多快淘汰化石燃料，看法很少一致。"],
+["the lion's share","最大的一份","Housing costs take the lion's share of a young person's income in big cities.","在大城市裡，住房成本佔去年輕人收入的最大部分。"],
+["keep your head above water","勉強應付；維持不致陷入困境","Many students work part-time just to keep their heads above water.","許多學生打工只是為了勉強應付開銷。"]
+]},
+{date:"2026-11-30",items:[
+["go the extra mile", "加倍努力；額外付出", "Successful students often go the extra mile by reading beyond the required materials.", "成功的學生常會額外付出，閱讀指定教材以外的資料。"],
+["a steep learning curve", "陡峭的學習曲線", "Moving to a new country means facing a steep learning curve in both language and culture.", "搬到新的國家，意味著在語言與文化上都要面對陡峭的學習曲線。"],
+["the last straw", "壓垮駱駝的最後一根稻草", "Rising rents were the last straw for many families, who finally decided to leave the city.", "房租上漲成了壓垮許多家庭的最後一根稻草，他們終於決定離開這座城市。"],
+["break new ground", "開創新局；有新突破", "Researchers hope their work on clean energy will break new ground in the next decade.", "研究人員希望他們在潔淨能源方面的工作，能在未來十年有新的突破。"],
+["face the music", "面對後果", "Companies that damage the environment should be ready to face the music and pay for the clean-up.", "破壞環境的公司應該準備好面對後果，並負擔清理費用。"],
+["burn the midnight oil", "熬夜工作或讀書", "Many employees burn the midnight oil during busy seasons, which can harm their health.", "許多員工在旺季會熬夜工作，這可能損害他們的健康。"],
+["think outside the box", "跳脫框架思考", "Schools should encourage children to think outside the box rather than memorise facts.", "學校應該鼓勵孩子跳脫框架思考，而不是死背事實。"],
+["raise the bar", "提高標準", "Online platforms have raised the bar for education by offering high-quality lessons for free.", "線上平台免費提供高品質課程，提高了教育的標準。"],
+["at the end of the day", "歸根究柢；最終", "At the end of the day, individuals must take responsibility for their own health choices.", "歸根究柢，每個人都必須為自己的健康選擇負責。"],
+["pull your weight", "盡自己的本分", "In a team project, everyone is expected to pull their weight, otherwise the results suffer.", "在團隊專案中，每個人都應該盡自己的本分，否則成果會受影響。"],
+["a drop in the ocean", "杯水車薪", "Individual recycling efforts may seem like a drop in the ocean, but they still raise awareness.", "個人的回收努力看似杯水車薪，但仍能提高大眾的意識。"],
+["get the ball rolling", "開始行動；讓事情啟動", "The government must get the ball rolling on public transport reform before congestion worsens.", "在塞車惡化之前，政府必須先啟動大眾運輸改革。"],
+["under the weather", "身體不適", "Long working hours can leave employees feeling under the weather and less productive.", "長時間工作會讓員工身體不適，工作效率也隨之降低。"],
+["keep up with the times", "跟上時代", "Teachers need regular training to keep up with the times and use new technology effectively.", "教師需要定期受訓，才能跟上時代並有效運用新科技。"],
+["a vicious circle", "惡性循環", "Stress about exams can cause poor sleep, which lowers performance and creates a vicious circle.", "對考試的壓力會造成睡眠不佳，進而降低表現，形成惡性循環。"]
+]},
+{date:"2026-11-29",items:[
+["a blessing in disguise","因禍得福","Losing that job turned out to be a blessing in disguise, because it pushed me to start my own business.","失去那份工作其實是因禍得福，因為它促使我創業。"],
+["hit the nail on the head","一針見血","She hit the nail on the head when she said that stress often comes from unclear priorities.","她說壓力常來自優先順序不清楚，可說一針見血。"],
+["get out of hand","失控","If governments ignore rising rents, the housing crisis could easily get out of hand.","如果政府忽視租金上漲，住房危機很可能會失控。"],
+["on the fence","猶豫不決","I'm still on the fence about studying abroad, as the costs are considerable.","我對出國念書還在猶豫，因為費用相當可觀。"],
+["in the long run","長遠來看","Investing in public transport is more cost-effective in the long run.","長遠來看，投資大眾運輸更具成本效益。"],
+["come to terms with","接受（難以改變的事）","It took him months to come to terms with the fact that the project had failed.","他花了好幾個月才接受計畫失敗的事實。"],
+["a double-edged sword","雙面刃","Social media is a double-edged sword: it connects people, but it can also damage their well-being.","社群媒體是雙面刃：它連結人們，也可能損害身心健康。"],
+["the tip of the iceberg","冰山一角","These complaints are only the tip of the iceberg.","這些抱怨只是冰山一角。"],
+["weigh up the pros and cons","權衡利弊","Before moving abroad, it is wise to weigh up the pros and cons carefully.","搬到國外前，仔細權衡利弊是明智的。"],
+["take it for granted","視為理所當然","Many young people take it for granted that fast internet will always be available.","許多年輕人把高速網路隨時可用視為理所當然。"],
+["bite the bullet","硬著頭皮面對","I decided to bite the bullet and give my first presentation in English.","我決定硬著頭皮用英文做第一次報告。"],
+["cut corners","偷工減料；走捷徑","Companies that cut corners on safety often pay a heavy price later.","在安全上偷工減料的公司，事後往往付出沉重代價。"],
+["once in a blue moon","千載難逢；極少","I only eat fast food once in a blue moon.","我只是偶爾才吃速食。"],
+["keep an eye on","留意；照看","Parents should keep an eye on how much time their children spend online.","家長應留意孩子上網的時間。"],
+["on the same page","看法一致","Before the meeting, we made sure everyone was on the same page.","會議前，我們確保大家看法一致。"]
+]}
+];/*IDIOMS-END*/
+const BYID={};DATA.forEach(e=>BYID[e.id]=e);
+const KEY='ielts-pain-db-v1';
+const S={vk:{},status:{},note:{},sel:{},cfg:{tgt:7.0,min:6.5,l:30,r:30,w:6.5,s:6.5,v7:1},f:{stage:0,skill:'',status:'',sort:'pri'},q:''};
+const OPEN=new Set();
+let VIEW='home';
+
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S.vk,j.vk||{});Object.assign(S.status,j.status||{});Object.assign(S.note,j.note||{});Object.assign(S.sel,j.sel||{});Object.assign(S.cfg,j.cfg||{});if(!S.cfg.v7){S.cfg.tgt=7.0;S.cfg.min=6.5;S.cfg.v7=1;}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({vk:S.vk,status:S.status,note:S.note,sel:S.sel,cfg:S.cfg}));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+const pri=e=>e.sev*10+e.freq*3;
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+const BAD=['錯','流水帳','空泛','太短','簡單句堆疊','重複','原句'];
+const GOOD=['對','有總覽','發展後','延伸','合併','改寫'];
+
+function card(e){
+  const k=SK[e.s],st=ST[e.st],stat=S.status[e.id]||0;
+  const dots='●'.repeat(e.sev)+'○'.repeat(3-e.sev);
+  const ex=e.ex?`<section><h4>範例</h4><div class="ex">${e.ex.map(r=>`<div><b class="${BAD.includes(r[0])?'bad':GOOD.includes(r[0])?'good':''}">${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div></section>`:'';
+  const seg=STAT.map((n,i)=>`<button type="button" data-act="status" data-v="${i}" class="${i===stat?'on':''}">${n}</button>`).join('');
+  return `<article class="card" data-id="${e.id}" style="--sk:var(--${e.s})"><details${OPEN.has(e.id)?' open':''}><summary>
+  <div class="meta"><span class="id">${e.id}</span><span class="tag sk">${k.name}</span><span class="tag st">${st.label} ${st.name}</span><span class="dots" title="對分數的影響">影響 <b>${dots}</b></span><span class="pill s${stat}">${STAT[stat]}</span></div>
+  <h3>「${esc(e.q)}」</h3><p class="t">${esc(e.t)}</p></summary>
+  <div class="body">
+   <section><h4>考官怎麼看</h4><p>${esc(e.why)}</p></section>
+   <section><h4>你可能有這些症狀</h4><ul>${e.sig.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+   <section><h4>解法步驟</h4><ol class="steps">${e.fix.map((f,i)=>`<li><span class="stp">Step ${i+1}</span><span>${esc(f.replace(/^Step \d+\s*/,''))}</span></li>`).join('')}</ol></section>
+   ${ex}
+   <section class="drill"><h4>今日練習・${e.min} 分鐘</h4><p>${esc(e.drill)}</p></section>
+   <section><h4>我的紀錄</h4><div class="seg" role="group" aria-label="進度">${seg}</div><textarea class="nt" data-note="${e.id}" id="nt-${e.id}" placeholder="寫下你這條痛點的錯題、心得或下次要注意的事" aria-label="${e.id} 我的筆記">${esc(S.note[e.id]||'')}</textarea></section>
+   <div class="tags">${e.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+  </div></details></article>`;
+}
+
+function matches(e,q){
+  if(!q)return true;
+  const h=[e.id,e.q,e.t,e.why,e.sig.join(' '),e.fix.join(' '),e.drill,e.tags.join(' '),SK[e.s].name,SK[e.s].en,ST[e.st].label].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w));
+}
+function filtered(fixedSkill){
+  let a=DATA.filter(e=>{
+    if(fixedSkill&&e.s!==fixedSkill)return false;
+    if(!fixedSkill&&S.f.skill&&e.s!==S.f.skill)return false;
+    if(S.f.stage&&e.st!==S.f.stage)return false;
+    if(S.f.status!==''&&(S.status[e.id]||0)!==Number(S.f.status))return false;
+    return matches(e,S.q.trim());
+  });
+  if(S.f.sort==='pri')a.sort((x,y)=>pri(y)-pri(x)||x.id.localeCompare(y.id));
+  else if(S.f.sort==='band')a.sort((x,y)=>x.st-y.st||pri(y)-pri(x));
+  else a.sort((x,y)=>x.id.localeCompare(y.id));
+  return a;
+}
+function renderList(fixedSkill){
+  const a=filtered(fixedSkill);
+  const c=$('#count'),l=$('#list');
+  if(!l)return;
+  c.textContent='共 '+a.length+' 條'+(S.q.trim()?'，關鍵字「'+S.q.trim()+'」':'');
+  l.innerHTML=a.length?a.map(card).join(''):'<div class="empty">沒有符合的痛點。試試清除關鍵字或放寬 Band 與進度的篩選。</div>';
+}
+function filterBar(withSkill){
+  const stages=[[0,'全部 Band'],[5,'B5 起步'],[6,'B6 目標關'],[7,'B7 進階'],[8,'B8+ 頂尖']];
+  const sk=withSkill?`<div class="chips" role="group" aria-label="科目">${[['','全部科目'],['L','聽力'],['R','閱讀'],['W','寫作'],['S','口說']].map(x=>`<button type="button" class="chip" data-skill="${x[0]}" aria-pressed="${S.f.skill===x[0]}">${x[1]}</button>`).join('')}</div>`:'';
+  return `<div class="filters">${sk}<div class="chips" role="group" aria-label="Band 關卡">${stages.map(x=>`<button type="button" class="chip" data-stage="${x[0]}" aria-pressed="${S.f.stage===x[0]}">${x[1]}</button>`).join('')}</div>
+  <label class="note">進度 <select class="sel" id="fstatus"><option value="">全部</option>${STAT.map((n,i)=>`<option value="${i}"${String(S.f.status)===String(i)?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="note">排序 <select class="sel" id="fsort"><option value="pri"${S.f.sort==='pri'?' selected':''}>影響最大優先</option><option value="band"${S.f.sort==='band'?' selected':''}>Band 低到高</option><option value="id"${S.f.sort==='id'?' selected':''}>編號</option></select></label></div><p class="count" id="count"></p><div class="list" id="list"></div>`;
+}
+
+function progressText(){
+  const n=DATA.length,m=DATA.filter(e=>S.status[e.id]===2).length;
+  $('#prog').textContent='已掌握 '+m+' / '+n;
+}
+
+/* views */
+function viewHome(){
+  const tiles=Object.keys(SK).map(s=>{
+    const a=DATA.filter(e=>e.s===s),m=a.filter(e=>S.status[e.id]===2).length;
+    const top=a.slice().sort((x,y)=>pri(y)-pri(x))[0];
+    return `<a class="tile" href="#${SK[s].key}" style="--sk:var(--${s})"><b>${SK[s].name}<small>${SK[s].en}</small></b><span class="n">${a.length} 條痛點・已掌握 ${m}</span><div class="bar2"><i style="width:${a.length?Math.round(m/a.length*100):0}%"></i></div><span class="top">影響最大：${esc(top.t)}</span></a>`;
+  }).join('');
+  const stages=[5,6,7,8].map(k=>{const n=DATA.filter(e=>e.st===k).length;return `<button type="button" class="stage" data-gostage="${k}"><b>${ST[k].label} ${ST[k].name}</b><span>Band ${ST[k].range}</span><span>${ST[k].desc}</span><span>${n} 條</span></button>`;}).join('');
+  const top=DATA.slice().sort((x,y)=>pri(y)-pri(x)||x.id.localeCompare(y.id)).slice(0,6);
+  app.innerHTML=`<section class="hero"><h2>先找到你的痛點，再看考官怎麼扣分、怎麼補</h2><p class="lead">${DATA.length} 條痛點，涵蓋聽力、閱讀、寫作、口說，依 Band 5 到 8+ 分成四個關卡。每條都有成因、症狀、解法步驟、範例與當日練習。</p>
+  <ol class="how"><li>選一個科目，或到「痛點診斷」勾選你符合的狀況</li><li>依 Step 練習，每條配有今日練習的分鐘數</li><li>在「我的紀錄」標示進度並寫下錯題心得</li></ol></section>
+  <a class="newbar" href="#start" style="border-left-color:var(--ok)"><b>新手先看</b>新手起點：考試格式、模考怎麼做、模考紀錄、入門題與官方資源</a>
+  <a class="newbar" href="#tasks" style="border-left-color:var(--pen)"><b>11/29 新增</b>每日任務：每天 08:30 的雅思任務完整存檔，可回顧題目與解答</a>
+  <a class="newbar" href="#vocab" style="border-left-color:var(--W)"><b>11/28 新增</b>單字簿：每日 5 字（字根、雅思語塊、商業與日常例句），並連到完整單字簿與心智圖</a>
+  <a class="newbar" href="#idioms"><b>每天新增</b>慣用語：每天 15 個 Band 7.0 慣用語，附雅思例句與中文，可加入複習</a>
+  <a class="newbar" href="#daily" style="border-left-color:var(--R)"><b>每天 09:00</b>每日一文：一篇英文短文，中文翻譯與單字點開才看得到</a>
+  <a class="newbar" href="#bank"><b>11/28 新增</b>口說 Part 1 題庫 10 題：三步驟答法、實用句型、原創示範回答與計時練習</a>
+  <a class="newbar" href="#study" style="border-left-color:var(--ok)"><b>11/28 新增</b>讀書方法互動區：番茄鐘滾動背誦、舒爾特方格、4-4-3 呼吸、睡前音頻</a>
+  <h3>四科入口</h3><div class="tiles">${tiles}</div>
+  <h3>依 Band 關卡瀏覽</h3><div class="stages">${stages}</div>
+  <h3>分數影響最大的 6 個痛點</h3><p class="note">依「對分數的影響」與「發生頻率」排序，是整理者的判斷，不是考試統計。</p><div class="list">${top.map(card).join('')}</div>`;
+}
+function viewSkill(s){
+  const k=SK[s],F=FACTS[s];
+  app.innerHTML=`<section class="skhead" style="--sk:var(--${s})"><h2>${k.name}<span>${k.en}</span></h2><p class="lead">${F.lead}</p><dl class="facts">${F.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><blockquote>${F.tip}</blockquote>${s==='S'?'<p class="note" style="margin:10px 0 0"><a href="#bank">前往口說 Part 1 題庫（10 題，含計時練習）</a></p>':''}</section>${filterBar(false)}`;
+  renderList(s);
+}
+function viewAll(){
+  app.innerHTML=`<h2>全部痛點</h2><p class="lead">跨四科搜尋與篩選。上方搜尋框會即時過濾。</p>${filterBar(true)}`;
+  renderList('');
+}
+function viewDiag(){
+  const groups=Object.keys(SK).map(s=>{
+    const a=DATA.filter(e=>e.s===s).sort((x,y)=>x.st-y.st||x.id.localeCompare(y.id));
+    return `<section class="dgroup" style="--sk:var(--${s})"><h3>${SK[s].name}・${SK[s].en}</h3>${a.map(e=>`<label class="chk"><input type="checkbox" data-sel="${e.id}"${S.sel[e.id]?' checked':''}><span>${esc(e.q)}<small>${e.id}・${ST[e.st].label}</small></span></label>`).join('')}</section>`;
+  }).join('');
+  app.innerHTML=`<h2>痛點診斷</h2><p class="lead">勾選你符合的狀況，右側會依分數影響與發生頻率排出修正順序，並列出每條的解法。勾選會記在這個瀏覽器裡。</p>
+  <div class="dgrid"><div>${groups}</div><div class="result" id="dres"></div></div>`;
+  renderDiag();
+}
+function renderDiag(){
+  const el=$('#dres');if(!el)return;
+  const sel=DATA.filter(e=>S.sel[e.id]).sort((x,y)=>pri(y)-pri(x)||x.id.localeCompare(y.id));
+  if(!sel.length){el.innerHTML='<div class="empty">勾選左邊符合你的狀況，這裡會排出你的修正順序。</div>';return;}
+  const cnt={L:0,R:0,W:0,S:0};sel.forEach(e=>cnt[e.s]++);
+  const worst=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  const first=sel.slice(0,5),rest=sel.slice(5);
+  el.innerHTML=`<div class="summ">你勾了 <b>${sel.length}</b> 條。聽力 ${cnt.L}、閱讀 ${cnt.R}、寫作 ${cnt.W}、口說 ${cnt.S}。勾選最多的是 <b>${SK[worst].name}</b>。先從下面 ${first.length} 條開始。</div><div class="list">${first.map(card).join('')}</div>${rest.length?`<h3>其他已勾選（${rest.length}）</h3><div class="list">${rest.map(card).join('')}</div>`:''}`;
+}
+
+const TM={};
+let COVER=false,BT='全部';
+function fmt(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
+function stopTimers(){Object.keys(TM).forEach(k=>{clearInterval(TM[k].iv);delete TM[k];});}
+function qcard(q){
+  const stat=S.status[q.id]||0;
+  const seg=STAT.map((n,i)=>`<button type="button" data-act="status" data-v="${i}" class="${i===stat?'on':''}">${n}</button>`).join('');
+  return `<article class="card" data-id="${q.id}" style="--sk:var(--S)"><details${OPEN.has(q.id)?' open':''}><summary>
+  <div class="meta"><span class="id">${q.id}</span><span class="tag sk">口說 Part 1</span><span class="tag st">${esc(q.topic)}</span><span class="pill s${stat}">${STAT[stat]}</span></div>
+  <h3>${esc(q.q)}</h3><p class="t">${esc(q.zh)}</p></summary>
+  <div class="body">
+   <section><h4>答題三步驟</h4><ol class="steps">${q.steps.map((f,i)=>`<li><span class="stp">Step ${i+1}</span><span>${esc(f)}</span></li>`).join('')}</ol></section>
+   <section><h4>實用句型與範例</h4><div class="ex wide">${q.st.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div></section>
+   <section class="model"><h4>示範回答（原創）</h4><p class="txt">${esc(q.model)}</p></section>
+   <section class="drill"><h4>往上一階</h4><p>${esc(q.up)}</p><p class="note" style="margin-top:6px">文法重點：${esc(q.focus)}</p></section>
+   <section><h4>換你說</h4><div class="btnrow"><button type="button" class="btn" data-act="timer" data-id="${q.id}">開始計時</button><span class="tm" aria-live="off">0:00</span><span class="note">目標 30–40 秒</span></div>
+    <div class="seg" role="group" aria-label="進度">${seg}</div>
+    <textarea class="nt" data-note="${q.id}" id="nt-${q.id}" placeholder="先自己說一次，再把你的回答或要改的地方寫在這裡" aria-label="${q.id} 我的回答">${esc(S.note[q.id]||'')}</textarea></section>
+  </div></details></article>`;
+}
+function renderBank(){
+  stopTimers();
+  const l=$('#list');if(!l)return;
+  const t=S.q.trim();
+  const a=BANK.filter(q=>(BT==='全部'||q.topic===BT)&&(!t||[q.id,q.q,q.zh,q.topic,q.steps.join(' '),q.st.map(x=>x.join(' ')).join(' '),q.model].join(' ').toLowerCase().includes(t.toLowerCase())));
+  const m=BANK.filter(q=>S.status[q.id]===2).length;
+  $('#count').textContent='共 '+a.length+' 題・已掌握 '+m+' / '+BANK.length+(t?'，關鍵字「'+t+'」':'');
+  l.classList.toggle('cover',COVER);
+  l.innerHTML=a.length?a.map(qcard).join(''):'<div class="empty">沒有符合的題目。清除關鍵字或換一個主題試試。</div>';
+}
+function viewBank(){
+  const topics=['全部','工作與學習','居住','家鄉與社區'];
+  app.innerHTML=`<section class="skhead" style="--sk:var(--S)"><h2>口說 Part 1 題庫<span>Speaking Part 1</span></h2><p class="lead">${BANK.length} 道常見題，分成工作與學習、居住、家鄉與社區三組。每題有三步驟答法、實用句型、示範回答，可以先遮住示範自己說，再用計時器練 30–40 秒。</p><blockquote>題目、句型與答題方向參考 English Pro Tips 的「10 Common IELTS Speaking Questions」圖卡（englishprotips.com）。範例句與示範回答為原創撰寫。</blockquote></section>
+  <div class="filters"><div class="chips" role="group" aria-label="主題">${topics.map(x=>`<button type="button" class="chip" data-topic="${x}" aria-pressed="${BT===x}">${x}</button>`).join('')}</div>
+  <label class="chkline"><input type="checkbox" id="cover"${COVER?' checked':''}> 遮住示範回答（練習模式）</label></div><p class="count" id="count"></p><div class="list" id="list"></div>`;
+  renderBank();
+}
+
+/* ===== study ===== */
+function today(){return new Date().toISOString().slice(0,10);}
+function STD(){const c=S.cfg;if(!c.study)c.study={};const t=c.study;if(t.day!==today()){t.day=today();t.pomos=0;t.chk={};t.br=0;}return t;}
+const PH=[['複習昨天與前一輪',5],['學新內容',15],['不看資料回想',5]];
+const POMO={cy:0,ph:0,left:PH[0][1]*60,run:false,brk:false};
+const PCHK=['喝一杯溫水','學習前 10 分鐘簡單活動','手機放到看不到的地方，只留一個學習視窗','每 45 分鐘起身走動（番茄鐘休息時就做）','今天最後留 5 分鐘放空，不滑手機'];
+const SGS={t0:0,next:1,iv:null,run:false};
+const BRS={ph:0,left:4,r:0,run:false};
+const BRP=[['吸氣',4],['憋氣',4],['吐氣',3]];
+function pomoLabel(){return POMO.brk?(POMO.cy>=4?'長休息':'休息'):PH[POMO.ph][0];}
+function pomoHTML(){
+  const t=STD();
+  return `<div class="phase" id="pm-ph">${pomoLabel()}</div><div class="clock" id="pm-clk">${fmt(POMO.left)}</div>
+  <div class="dotsrow" id="pm-dots" aria-label="本輪完成的番茄鐘">${[0,1,2,3].map(i=>`<i class="${i<POMO.cy?'on':''}"></i>`).join('')}</div>
+  <div class="btnrow"><button type="button" class="btn" data-act="pm-go">${POMO.run?'暫停':'開始'}</button><button type="button" class="btn" data-act="pm-skip">跳到下一段</button><button type="button" class="btn" data-act="pm-reset">重來</button><span class="note">今天已完成 <b id="pm-n">${t.pomos}</b> 個番茄鐘</span></div>`;
+}
+function pomoPaint(){
+  const a=$('#pm-ph');if(!a)return;
+  a.textContent=pomoLabel();$('#pm-clk').textContent=fmt(POMO.left);
+  document.querySelectorAll('#pm-dots i').forEach((x,i)=>x.classList.toggle('on',i<POMO.cy));
+  const g=document.querySelector('[data-act="pm-go"]');if(g)g.textContent=POMO.run?'暫停':'開始';
+  $('#pm-n').textContent=STD().pomos;
+}
+function pomoNext(){
+  if(POMO.brk){POMO.brk=false;if(POMO.cy>=4)POMO.cy=0;POMO.ph=0;POMO.left=PH[0][1]*60;}
+  else if(POMO.ph<2){POMO.ph++;POMO.left=PH[POMO.ph][1]*60;}
+  else{POMO.cy++;STD().pomos++;save();POMO.brk=true;POMO.ph=0;POMO.left=(POMO.cy>=4?20:5)*60;}
+  pomoPaint();
+}
+function pomoTick(){if(!POMO.run)return;POMO.left--;if(POMO.left<=0)pomoNext();else{const c=$('#pm-clk');if(c)c.textContent=fmt(POMO.left);}}
+function sgNew(){
+  const a=[...Array(25)].map((_,i)=>i+1);
+  for(let i=24;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  SGS.next=1;SGS.t0=0;SGS.run=false;clearInterval(SGS.iv);
+  const g=$('#sg');if(!g)return;
+  g.innerHTML=a.map(n=>`<button type="button" data-sg="${n}" aria-label="${n}">${n}</button>`).join('');
+  $('#sg-t').textContent='0.0 秒';$('#sg-msg').textContent='按順序從 1 點到 25，點第一格開始計時。';
+}
+function sgClick(b){
+  const n=Number(b.dataset.sg);
+  if(n===1&&!SGS.run){SGS.run=true;SGS.t0=Date.now();SGS.iv=setInterval(()=>{$('#sg-t').textContent=((Date.now()-SGS.t0)/1000).toFixed(1)+' 秒';},100);TM.sg={iv:SGS.iv};}
+  if(!SGS.run)return;
+  if(n===SGS.next){b.classList.add('done');SGS.next++;
+    if(SGS.next>25){clearInterval(SGS.iv);delete TM.sg;SGS.run=false;const sec=(Date.now()-SGS.t0)/1000;const t=STD();let m='完成：'+sec.toFixed(1)+' 秒。';
+      if(!t.sgBest||sec<t.sgBest){t.sgBest=sec;m+='新的個人最佳。';}else m+='個人最佳 '+t.sgBest.toFixed(1)+' 秒。';
+      t.sgN=(t.sgN||0)+1;save();$('#sg-t').textContent=sec.toFixed(1)+' 秒';$('#sg-msg').textContent=m+' 再來一次看看能不能更快。';}}
+  else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');}
+}
+function brTick(){
+  if(!BRS.run)return;
+  BRS.left--;
+  if(BRS.left<=0){BRS.ph++;if(BRS.ph>2){BRS.ph=0;BRS.r++;STD().br++;save();}BRS.left=BRP[BRS.ph][1];}
+  brPaint();
+}
+function brPaint(){
+  const o=$('#orb');if(!o)return;
+  const p=BRP[BRS.ph];o.textContent=BRS.run?p[0]+' '+BRS.left:'準備好了就按開始';
+  o.style.transform=BRS.run?(BRS.ph===0?'scale(1.25)':BRS.ph===1?'scale(1.25)':'scale(1)'):'scale(1)';
+  const r=$('#br-r');if(r)r.textContent='本次 '+BRS.r+' 輪（建議 5–6 輪）';
+}
+function rollInit(){window.ROLL={items:[],n:3,k:0,show:false};}
+function rollPaint(){
+  const o=$('#roll-out');if(!o)return;const R=window.ROLL;
+  if(!R.items.length){o.innerHTML='<p class="note">貼上你要背的項目，一行一個（單字、片語、口說句型都可以），再按「開始滾動」。</p>';return;}
+  const blocks=[];for(let i=0;i<R.items.length;i+=R.n)blocks.push(R.items.slice(i,i+R.n));
+  if(R.k>=blocks.length){o.innerHTML='<div class="rollbox"><h5>完成</h5>這一輪全部滾完。明天先從第 1 組複習，再接新的。</div>';return;}
+  const old=R.k>0?blocks[R.k-1]:null,cur=blocks[R.k];
+  const li=a=>'<ol>'+a.map(x=>`<li class="${R.show?'':'hid'}" data-reveal>${esc(x)}</li>`).join('')+'</ol>';
+  o.innerHTML=`<p class="note">第 ${R.k+1} / ${blocks.length} 組</p>`+
+   (old?`<div class="rollbox"><h5>舊的：先回想上一組（點一下顯示）</h5>${li(old)}</div>`:'')+
+   `<div class="rollbox"><h5>新的：這一組要背</h5><ol>${cur.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`+
+   `<div class="btnrow"><button type="button" class="btn" data-act="roll-next">下一組</button><button type="button" class="btn" data-act="roll-show">${R.show?'再遮住':'全部顯示'}</button></div>`;
+}
+function viewStudy(){
+  stopTimers();rollInit();const t=STD();
+  Object.assign(POMO,{cy:0,ph:0,left:PH[0][1]*60,run:false,brk:false});Object.assign(BRS,{ph:0,left:4,r:0,run:false});
+  app.innerHTML=`${listenCard()}<section class="skhead" style="--sk:var(--ok)"><h2>讀書方法<span>Study Method</span></h2><p class="lead">把「滾車輪背書法」整理成可以直接照做的流程，每個工具都能在這頁操作。每天的進度會記在這個瀏覽器裡。</p>
+  <blockquote>方法來源：一則讀書方法影片的整理貼文（Meta AI 頁面）。我在每個工具標了「證據強度」：番茄鐘與間隔複習有研究支持，其他多半只是輔助，不要期待神奇效果。</blockquote></section>
+
+  <div class="st"><h3>1. 滾車輪背書法＋番茄鐘<span class="ev">有研究支持：間隔複習、提取練習</span></h3>
+  <p class="why">核心是「舊的帶新的」：每個 25 分鐘先複習前面學過的，再學新的，最後不看資料回想。四個番茄鐘為一輪，之後長休息 20 分鐘。</p>
+  ${pomoHTML()}
+  <p class="note">一個番茄鐘 = 複習 5 分鐘＋新內容 15 分鐘＋回想 5 分鐘，休息 5 分鐘。頁面要保持開著，計時才會走。</p>
+  <h4 style="margin:14px 0 4px">滾動背誦清單</h4>
+  <p class="why">把今天要背的項目貼進來，系統分組。每按一次「下一組」，就先回想上一組、再看新的一組。</p>
+  <textarea class="ta" id="roll-in" placeholder="例如：&#10;make a difference&#10;in the long run&#10;a wide range of&#10;..." aria-label="要背的項目"></textarea>
+  <div class="btnrow" style="margin-top:8px"><label class="note">每組 <select id="roll-n"><option>2</option><option selected>3</option><option>4</option><option>5</option></select> 個</label><button type="button" class="btn" data-act="roll-start">開始滾動</button></div>
+  <div id="roll-out"></div></div>
+
+  <div class="st"><h3>2. 啟動清單<span class="ev">證據弱到中：運動與休息有幫助</span></h3>
+  <p class="why">開始學習前的小習慣，目的是降低開始的阻力。每天自動重置。</p>
+  <div class="chk">${PCHK.map((x,i)=>`<label><input type="checkbox" data-chk="${i}"${t.chk&&t.chk[i]?' checked':''}> ${x}</label>`).join('')}</div>
+  <p class="warn">原影片還提到用左手刷牙刺激另一邊大腦。這個說法沒有可靠證據，我沒放進清單。</p></div>
+
+  <div class="st"><h3>3. 舒爾特方格<span class="ev">證據弱：只確定會更會玩這個遊戲</span></h3>
+  <p class="why">1–25 隨機排在 5×5 方格，依序點。影片說 12–14 歲 16 秒內算優秀、成人 8 秒內是頂尖，這是影片的說法，不是標準。拿來當專注力熱身，跟自己的紀錄比就好。</p>
+  <div class="btnrow"><button type="button" class="btn" data-act="sg-new">重新洗牌</button><span class="clock" id="sg-t" style="font-size:24px">0.0 秒</span><span class="note">個人最佳：<b>${t.sgBest?t.sgBest.toFixed(1)+' 秒':'尚無'}</b></span></div>
+  <div class="sgrid" id="sg"></div><p class="note" id="sg-msg"></p></div>
+
+  <div class="st"><h3>4. 4-4-3 呼吸<span class="ev">證據中：放鬆有效，記憶翻倍沒有證據</span></h3>
+  <p class="why">吸 4 秒、憋 4 秒、吐 3 秒。適合在開始前或考前緊張時用，讓身體放鬆。不舒服就停，不要硬憋。</p>
+  <div class="breath"><div class="orb" id="orb" role="status" aria-live="off">準備好了就按開始</div><div class="btnrow"><button type="button" class="btn" data-act="br-go">開始</button><button type="button" class="btn" data-act="br-stop">停止</button></div><span class="note" id="br-r">本次 0 輪（建議 5–6 輪）</span><span class="note">今天累計 <b id="br-t">${t.br}</b> 輪</span></div></div>
+
+  <div class="st"><h3>5. 睡前音頻法<span class="ev">證據弱：睡眠本身比音頻重要</span></h3>
+  <p class="why">做法：把當天要背的內容錄成音頻，睡前先清醒地認真聽 20 分鐘，再讓它繼續播到入睡。</p>
+  <ol class="steps"><li><span class="stp">Step 1</span><span>白天整理好當天的單字、句型與例句，錄成 15–30 分鐘。</span></li><li><span class="stp">Step 2</span><span>睡前前 20 分鐘清醒地聽，跟著小聲唸。</span></li><li><span class="stp">Step 3</span><span>音量調小、定時關閉，不要因此少睡。</span></li></ol>
+  <p class="warn">影片說持續 35 天會從短期變長期記憶，這個說法沒有可靠證據。睡著時聽到的內容不太會被學進去，真正有幫助的是睡眠本身與前面清醒的那 20 分鐘。這一步當作加分，不要取代白天的練習。</p></div>
+
+  <div class="st"><h3>一天怎麼排（IELTS 版）</h3>
+  <ol class="steps"><li><span class="stp">Step 1</span><span>8:30 啟動清單＋ 4-4-3 呼吸 1 分鐘。</span></li><li><span class="stp">Step 2</span><span>番茄鐘 ×4：複習昨天的單字與句型，再學今天的任務，最後口說或默寫回想。</span></li><li><span class="stp">Step 3</span><span>休息時起身走動，不滑手機。</span></li><li><span class="stp">Step 4</span><span>睡前 20 分鐘聽今天的錄音。</span></li></ol></div>`;
+  sgNew();rollPaint();brPaint();
+  TM.pomo={iv:setInterval(pomoTick,1000)};TM.br={iv:setInterval(brTick,1000)};
+}
+/* vocab: 每日 5 字。新的一天往陣列最前面加一組即可 */
+const VOCAB_URL='https://claude.ai/artifact/JgpNghZRHEMA4fqWHcSvb2';
+const VOC=[
+{d:'12/01 週二',th:'學術',w:[
+{w:'empirical',p:'adj.',zh:'以經驗為依據的；實證的',root:'em-（在內）＋ peira（嘗試、經驗）＋ -ical（形容詞）→ 憑親身嘗試得來的；同義替換：evidence-based / experimental',ch:'empirical evidence',chz:'實證證據',biz:'The consultancy based its recommendation on **empirical** evidence from three pilot stores.',bizz:'顧問公司根據三家試點門市的實證資料提出建議。',life:'There is little **empirical** evidence that this herbal tea improves memory.',lifez:'幾乎沒有實證能證明這種花草茶能增進記憶。'},
+{w:'inherent',p:'adj.',zh:'固有的；內在的',root:'in-（在內）＋ haer（黏附）＋ -ent（形容詞）→ 黏在內部、與生俱來；同義替換：intrinsic / built-in',ch:'risks inherent in the project',chz:'專案本身固有的風險',biz:'Every overseas expansion carries **inherent** risks that must be priced in.',bizz:'每一次海外擴張都帶有必須計入成本的固有風險。',life:'Patience is **inherent** in learning any new skill.',lifez:'學任何新技能都必然需要耐心。'},
+{w:'scrutinise',p:'v.',zh:'仔細審查；細究',root:'scrutin（翻找破爛雜物）＋ -ise（動詞，英式拼法）→ 翻查細究；同義替換：examine / inspect',ch:'scrutinise the data',chz:'仔細檢視數據',biz:'Regulators will **scrutinise** the merger before approving it.',bizz:'監管機關會在核准前仔細審查這項併購。',life:'She **scrutinised** the lease carefully before signing it.',lifez:'她簽約前仔細審視了租約。'},
+{w:'subsequent',p:'adj.',zh:'隨後的；後來的',root:'sub-（在下、緊接）＋ sequ（跟隨）＋ -ent（形容詞）→ 緊跟在後的；同義替換：following / later',ch:'subsequent studies',chz:'後續研究',biz:'**Subsequent** shipments arrived on time after the supplier changed its route.',bizz:'供應商更改路線後，後續的貨物都準時抵達。',life:'The first test was hard, but **subsequent** ones felt easier.',lifez:'第一次測驗很難，但後面幾次感覺容易些。'},
+{w:'ambiguous',p:'adj.',zh:'含糊的；模稜兩可的',root:'ambi-（兩邊）＋ ag（驅趕、走）＋ -ous（形容詞）→ 往兩邊走、意思不明；同義替換：unclear / vague',ch:'an ambiguous statement',chz:'含糊的說法',biz:'An **ambiguous** clause in the contract led to a dispute over delivery dates.',bizz:'合約中一條含糊的條款，引發了交貨日期的爭議。',life:'His reply was **ambiguous**, so I asked him to explain what he meant.',lifez:'他的回答很含糊，所以我請他說明清楚。'}
+]},
+{d:'11/30 週一',th:'同義替換',w:[
+{w:'meticulous',p:'adj.',zh:'一絲不苟的；極其細心的',root:'metus（恐懼）＋ -ulous（形容詞）→ 怕出錯而格外小心；同義替換：careful / thorough',ch:'meticulous attention to detail',chz:'對細節一絲不苟',biz:'The auditor was **meticulous** in checking every line of the supplier\'s invoice.',bizz:'審計員一絲不苟地檢查供應商發票的每一行。',life:'He is **meticulous** about keeping his notes in order.',lifez:'他非常細心，會把筆記整理得井然有序。'},
+{w:'exacerbate',p:'v.',zh:'使惡化；加劇',root:'ex-（向外）＋ acerb（尖銳、苦澀）＋ -ate（動詞）→ 使更尖銳；同義替換：worsen / aggravate',ch:'exacerbate the problem',chz:'使問題惡化',biz:'Delaying the shipment would only **exacerbate** the shortage of parts.',bizz:'延遲出貨只會加劇零件短缺。',life:'Drinking coffee late at night can **exacerbate** sleep problems.',lifez:'深夜喝咖啡可能加劇睡眠問題。'},
+{w:'mitigate',p:'v.',zh:'減輕；緩和',root:'mitis（溫和）＋ -ate（動詞）→ 使變溫和；同義替換：alleviate / reduce',ch:'mitigate the risk',chz:'降低風險',biz:'Signing a fixed-price contract helps **mitigate** the risk of rising costs.',bizz:'簽訂固定價格合約有助於降低成本上漲的風險。',life:'Planting trees along the road can **mitigate** the noise.',lifez:'沿路種樹可以減輕噪音。'},
+{w:'substantial',p:'adj.',zh:'大量的；可觀的',root:'sub-（在下）＋ stan（站立）＋ -tial（形容詞）→ 站得穩、份量足；同義替換：considerable / significant',ch:'a substantial increase',chz:'大幅增加',biz:'The company made a **substantial** investment in new equipment.',bizz:'公司對新設備做了可觀的投資。',life:'She saved a **substantial** amount of money for her trip.',lifez:'她為旅行存了一大筆錢。'},
+{w:'detrimental',p:'adj.',zh:'有害的；不利的',root:'de-（向下）＋ trit（磨損）＋ -mental（形容詞）→ 磨損傷害的；同義替換：harmful / damaging',ch:'have a detrimental effect on',chz:'對…造成不利影響',biz:'Frequent price changes can be **detrimental** to customer trust.',bizz:'頻繁調價可能損害顧客的信任。',life:'Skipping breakfast is **detrimental** to my concentration.',lifez:'不吃早餐對我的專注力不利。'}
+]},
+{d:'11/28 週六',th:'心理學與食品安全',w:[
+{w:'resilience',p:'n.',zh:'韌性、復原力',root:'re-（再）＋ sil（跳）＋ -ience（名詞）→ 跳回原狀的能力',ch:'build resilience',chz:'培養韌性',biz:'A good pastry business needs **resilience** when ingredient prices rise.',bizz:'好的甜點事業在原料漲價時需要韌性。',life:'Her **resilience** helped her bounce back after a tough week.',lifez:'她的韌性讓她在艱難的一週後重新振作。'},
+{w:'contaminate',p:'v.',zh:'污染',root:'con-（一起）＋ tamin（接觸）＋ -ate（動詞）→ 接觸後弄髒',ch:'contaminate the food supply',chz:'污染食品供應',biz:'Poor storage can **contaminate** an entire batch of ice cream.',bizz:'儲存不當可能污染整批冰淇淋。',life:'Don\'t use the same board for raw meat, or you may **contaminate** the salad.',lifez:'別用同一塊砧板切生肉，否則可能污染沙拉。'},
+{w:'perception',p:'n.',zh:'認知、看法',root:'per-（徹底）＋ cept（拿取）＋ -ion（名詞）→ 透過感官接收並理解',ch:'public perception',chz:'大眾觀感',biz:'Customers\' **perception** of quality is shaped by packaging as well as taste.',bizz:'顧客對品質的看法不僅受味道影響，也受包裝影響。',life:'My **perception** of the city changed after I lived there for a year.',lifez:'住了一年後，我對這座城市的看法改變了。'},
+{w:'hygiene',p:'n.',zh:'衛生',root:'源自希臘文 hygieia（健康女神），無明顯字首，整字記憶即可',ch:'maintain strict hygiene standards',chz:'維持嚴格衛生標準',biz:'Clients expect **hygiene** certification before signing a supply contract.',bizz:'客戶期待在簽供貨合約前先看到衛生認證。',life:'Washing your hands is basic **hygiene**.',lifez:'洗手是基本的衛生習慣。'},
+{w:'cognitive',p:'adj.',zh:'認知的',root:'co-（一起）＋ gnos（知道）＋ -itive（形容詞）→ 與知道、思考有關的',ch:'cognitive development',chz:'認知發展',biz:'Simple menus reduce the **cognitive** load on customers when ordering.',bizz:'簡單的菜單減輕顧客點餐時的認知負擔。',life:'Learning a new language is good **cognitive** exercise.',lifez:'學新語言是很好的認知訓練。'}
+]}
+];
+function vb(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');}
+function viewVocab(){
+  const total=VOC.reduce((n,g)=>n+g.w.length,0),known=Object.keys(S.vk).length;
+  const groups=VOC.map((g,gi)=>`<div class="vday"><b>${esc(g.d)}</b><span>主題：${esc(g.th)}・${g.w.length} 字</span></div>`+g.w.map((x,wi)=>{
+    const id=g.d+'|'+x.w;
+    return `<article class="vcard${S.vk[id]?' known':''}"><div class="vh"><span class="vw">${esc(x.w)}</span><span class="vp">${esc(x.p)}</span><span class="vz">${esc(x.zh)}</span></div>
+    <div class="vrow"><b>字根</b><span>${esc(x.root)}</span></div>
+    <div class="vrow"><b>語塊</b><span><strong>${esc(x.ch)}</strong><em>${esc(x.chz)}</em></span></div>
+    <div class="vrow"><b>商業</b><span>${vb(x.biz)}<em>${esc(x.bizz)}</em></span></div>
+    <div class="vrow"><b>日常</b><span>${vb(x.life)}<em>${esc(x.lifez)}</em></span></div>
+    <label class="vk"><input type="checkbox" data-vk="${esc(id)}"${S.vk[id]?' checked':''}> 這個字我已經熟了</label>
+    <button type="button" class="btn2" data-act="my-addv" data-g="${gi}" data-i="${wi}"${MY().some(m=>m.w.toLowerCase()===x.w.toLowerCase())?' disabled':''}>${MY().some(m=>m.w.toLowerCase()===x.w.toLowerCase())?'已加入複習':'加入複習'}</button></article>`;
+  }).join('')).join('');
+  app.innerHTML=`<section class="skhead" style="--sk:var(--W)"><h2>單字簿<span>Vocabulary</span></h2><p class="lead">每天 5 個雅思常見單字，用「字根 → 語塊 → 商業與日常例句」的順序記，語塊比單字更接近寫作與口說會用到的形式。拼法以英式為主。</p>
+  <blockquote>這一頁放的是每日精選，目前 ${total} 字，已標熟 <b id="vk-n">${known}</b> 字。完整單字簿有搜尋、閃卡、測驗與心智圖，請從下方按鈕開啟。</blockquote></section>
+  <div class="vcta"><a class="go" href="${VOCAB_URL}" target="_blank" rel="noopener">開啟完整單字簿（含心智圖）</a><span class="note">會在新分頁開啟，進度與這個資料庫分開記錄。</span></div>
+  ${myPanel()}
+  ${groups}`;
+}
+
+/* ===== 每日聽力 + 我的複習單字 ===== */
+function isWeekend(){const d=new Date().getDay();return d===0||d===6;}
+function listenCard(){
+  const we=isWeekend();
+  const u=we?'https://www.ted.com/':'https://www.bbc.co.uk/learningenglish/features/6-minute-english';
+  const nm=we?'TED（假日）':'BBC 6 Minute English（平日）';
+  return `<div class="st" style="border-left-color:var(--L)"><h3>今日聽力<span class="ev">${we?'週末':'週一到週五'}</span></h3>
+  <p class="why">平日聽 BBC 6 Minute English，假日聽 TED。通勤或散步時聽，聽完做一次 shadowing。</p>
+  <p><a class="go2" href="${u}" target="_blank" rel="noopener">開啟：${nm}</a></p>
+  <ol class="steps"><li><span class="stp">Step 1</span><span>${we?'挑一支 6–12 分鐘的 TED，先不開字幕聽一遍，抓主旨。':'先不看文字稿聽一遍，抓主旨與 2 個細節。'}</span></li><li><span class="stp">Step 2</span><span>${we?'再開英文字幕聽一遍，標出聽不出來的地方。':'看文字稿（transcript）對照，標出聽不出來的地方。'}</span></li><li><span class="stp">Step 3</span><span>挑 30 秒做 shadowing，延遲約 1 秒跟述 3 次，錄音比對。</span></li><li><span class="stp">Step 4</span><span>挑 2–3 個語塊收進下方「我的複習單字」。</span></li></ol>
+  <p class="note">頁面連結會在新分頁開啟。聽力 Section 的題型技巧請看聽力頁。</p></div>`;
+}
+function MY(){if(!S.cfg.my)S.cfg.my=[];return S.cfg.my;}
+function dstr(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+const LIT=[1,3,7,14,30];
+function myAdd(w,zh,ex,root){
+  if(!w)return false;const m=MY();
+  if(m.some(x=>x.w.toLowerCase()===w.toLowerCase()))return false;
+  m.push({w,zh:zh||'',ex:ex||'',root:root||'',box:0,due:dstr(0)});save();return true;
+}
+function myPanel(){
+  const m=MY(),t=dstr(0),due=m.filter(x=>x.due<=t);
+  return `<div class="mybox" id="mybox"><h3>我的複習單字</h3>
+  <p class="note">共 ${m.length} 個，今天要複習 <b>${due.length}</b> 個。答「記得」會把下次複習排到 1、3、7、14、30 天後，答「忘了」明天再出現。下面每個單字都有「加入複習」，也可以自己新增。</p>
+  <div id="my-area">${due.length?'<button type="button" class="btn2" data-act="my-start">開始複習（'+due.length+' 個）</button>':'<p class="note">今天沒有要複習的。</p>'}</div>
+  <details><summary>自己新增單字或語塊</summary>
+   <input class="inp" id="my-w" placeholder="單字或語塊，例如 make a difference" aria-label="單字或語塊">
+   <input class="inp" id="my-zh" placeholder="中文意思" aria-label="中文意思">
+   <input class="inp" id="my-root" placeholder="字根、字首或搭配（選填）" aria-label="字根">
+   <input class="inp" id="my-ex" placeholder="自己的例句（選填）" aria-label="例句">
+   <button type="button" class="btn2" data-act="my-new">加入</button></details>
+  ${m.length?'<details><summary>全部清單（'+m.length+'）</summary>'+m.map((x,i)=>`<div class="myrow"><div><b>${esc(x.w)}</b> <small>${esc(x.zh)}${x.root?'｜'+esc(x.root):''}｜第 ${x.box+1}/5 階，下次 ${x.due}</small></div><button type="button" class="btn2" data-act="my-del" data-i="${i}" aria-label="刪除 ${esc(x.w)}">刪除</button></div>`).join('')+'</details>':''}
+  <p class="note">這份清單存在你自己的瀏覽器裡，換裝置或清除資料就不會跟著走。</p></div>`;
+}
+function myShow(){
+  const a=$('#my-area'),Q=window.MQ;if(!a)return;
+  if(!Q||!Q.q.length){a.innerHTML='<p>今天的複習完成。</p><button type="button" class="btn2" data-act="my-done">回到清單</button>';return;}
+  const x=Q.q[0];
+  a.innerHTML=`<p class="note">剩 ${Q.q.length} 個</p><div class="fc"><div class="w">${esc(x.w)}</div>${Q.flip?`<div class="bk"><p><b>${esc(x.zh)}</b></p>${x.root?'<p class="note">'+esc(x.root)+'</p>':''}${x.ex?'<p>'+esc(x.ex)+'</p>':''}</div>`:'<p class="note">先想意思，也可以先造一句，再按「翻面」。</p>'}</div>
+  <div>${Q.flip?'<button type="button" class="btn2" data-act="my-no">忘了</button><button type="button" class="btn2" data-act="my-ok">記得</button>':'<button type="button" class="btn2" data-act="my-flip">翻面</button>'}</div>`;
+}
+function conv(t,n){for(const x of t)if(n>=x[0])return x[1];return 2;}
+function opt(from,to,step,sel){let h='';for(let v=from;v<=to+1e-9;v+=step){h+=`<option value="${v}"${Number(sel)===v?' selected':''}>${v.toFixed(1)}</option>`;}return h;}
+function viewBands(){
+  const rows=CONV.map(r=>`<tr><td><b>${r[0].toFixed(1)}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  const hd=['B5 起步','B6 目標關','B7 進階','B8+ 頂尖'];
+  const tbl=(o)=>`<div class="scroll"><table class="tbl"><thead><tr><th>評分項</th>${hd.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${Object.keys(o).map(k=>`<tr><th>${k}</th>${[5,6,7,8].map(b=>`<td>${o[k][b]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  app.innerHTML=`<h2>Band 工具</h2><p class="lead">分數換算、總分計算，以及各關卡的評分描述。</p>
+  <section class="panel"><h3 style="margin-top:0">總分計算與達標檢查</h3>
+   <p class="note">預設目標是總分 7.0、單項 6.5，可以自己調整。</p>
+   <div class="calc">
+    <label>聽力答對題數（0–40）<input id="c-l" type="number" min="0" max="40" inputmode="numeric" value="${S.cfg.l}"></label>
+    <label>閱讀答對題數（0–40）<input id="c-r" type="number" min="0" max="40" inputmode="numeric" value="${S.cfg.r}"></label>
+    <label>寫作 Band<select id="c-w">${opt(4,9,.5,S.cfg.w)}</select></label>
+    <label>口說 Band<select id="c-s">${opt(4,9,.5,S.cfg.s)}</select></label>
+    <label>目標總分<select id="c-t">${opt(5,8.5,.5,S.cfg.tgt)}</select></label>
+    <label>單項最低<select id="c-m">${opt(5,8,.5,S.cfg.min)}</select></label>
+   </div><div class="out" id="cout"></div>
+   <p class="note" style="margin-top:10px">總分是四科平均後，取最接近的 0.5。平均的尾數 .25 進位到 .5，.75 進位到下一個整數。閱讀換算以學術組為準。</p>
+  </section>
+  <div class="grid2"><section class="panel"><h3 style="margin-top:0">答對題數換算（參考）</h3><div class="scroll"><table class="tbl"><thead><tr><th>Band</th><th>聽力</th><th>閱讀（學術組）</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note" style="margin-top:8px">各場次的換算可能略有差異，這是常見的參考範圍。</p></section>
+  <section class="panel"><h3 style="margin-top:0">怎麼用這張表</h3><ul><li>聽力或閱讀要上 6.5，約需答對 26–29 題左右，也就是可以錯約 11–14 題。</li><li>要上 7.0，約需答對 30 題以上。</li><li>要上 8.0，約需答對 35 題以上，只能錯約 5 題。</li><li>先看哪一科離目標最遠，再回到該科的痛點卡。</li></ul></section></div>
+  <section class="panel"><h3 style="margin-top:0">寫作評分描述（簡化整理）</h3>${tbl(WR)}</section>
+  <section class="panel"><h3 style="margin-top:0">口說評分描述（簡化整理）</h3>${tbl(SP)}<p class="note" style="margin-top:8px">以上是依官方評分項目整理的白話摘要，不是官方原文。評分以官方 Band descriptors 為準。</p></section>`;
+  calc();
+}
+function calc(){
+  const g=id=>$(id);if(!g('#c-l'))return;
+  const l=Math.max(0,Math.min(40,Number(g('#c-l').value)||0)),r=Math.max(0,Math.min(40,Number(g('#c-r').value)||0));
+  const w=Number(g('#c-w').value),s=Number(g('#c-s').value),t=Number(g('#c-t').value),m=Number(g('#c-m').value);
+  Object.assign(S.cfg,{l,r,w,s,tgt:t,min:m});save();
+  const lb=conv(LT,l),rb=conv(RT,r),avg=(lb+rb+w+s)/4,ov=Math.round(avg*2)/2;
+  const one=(name,b)=>`<div class="${b>=m?'ok':'no'}"><b>${b.toFixed(1)}</b><span>${name}${b>=m?'　達單項':'　低於單項'}</span></div>`;
+  const names=[['聽力',lb],['閱讀',rb],['寫作',w],['口說',s]];
+  const weak=names.slice().sort((a,b)=>a[1]-b[1])[0];
+  const gap=Math.max(0,t-ov);
+  g('#cout').innerHTML=`<div class="${ov>=t?'ok':'no'}"><b>${ov.toFixed(1)}</b><span>總分${ov>=t?'　達目標':'　差 '+gap.toFixed(1)}</span></div>${names.map(x=>one(x[0],x[1])).join('')}<div><b style="font-size:20px">${weak[0]}</b><span>目前最低，先看<a href="#${SK[{聽力:'L',閱讀:'R',寫作:'W',口說:'S'}[weak[0]]].key}">${weak[0]}痛點</a></span></div>`;
+}
+
+function viewDaily(){
+  const items=DAILY.map((d,di)=>`<article class="card dly" style="--sk:var(--R)"><div class="body" style="border-top:0;padding-top:14px"><div class="meta"><span class="id">${esc(d.date)}</span><span class="tag sk">Daily Read</span><span class="tag st">${esc(d.topic)}</span></div><h3 style="font-size:20px">${esc(d.title)}</h3>${d.sent?d.sent.map(p=>`<p class="art">${p.map(x=>`<span class="sn">${esc(x[0])}</span><span class="sz">${esc(x[1])}</span> `).join('')}</p>`).join(''):d.en.map(p=>`<p class="art">${esc(p)}</p>`).join('')}<details><summary>點開看中文翻譯</summary>${d.zh.map(p=>`<p>${esc(p)}</p>`).join('')}</details><details><summary>點開看重點單字與 chunk</summary><ul>${d.vocab.map((v,vi)=>`<li><b>${esc(v[0])}</b>　${esc(v[2])}<br><span class="note">字根：${esc(v[1])}</span><br><span class="note">例句：${esc(v[3])}</span><br><button type="button" class="btn2" data-act="my-addd" data-d="${di}" data-i="${vi}">加入複習</button></li>`).join('')}</ul><p class="note">IELTS chunk</p><ul>${d.chunks.map((c,ci)=>`<li><b>${esc(c[0])}</b>　${esc(c[1])}<br><span class="note">${esc(c[2])}</span><br><button type="button" class="btn2" data-act="my-addc" data-d="${di}" data-i="${ci}">加入複習</button></li>`).join('')}</ul></details></div></article>`).join('');
+  app.innerHTML=`<section class="skhead" style="--sk:var(--R)"><h2>每日一文<span>Daily Read</span></h2><p class="lead">每天 09:00 新增一篇英文短文（約 250 字，B2–C1 程度）。先自己讀；點英文句子可看該句中文，點開下方可看全文翻譯與單字。</p></section><div class="list">${items}</div>`;
+}
+function MK(){if(!S.cfg.mock)S.cfg.mock=[];return S.cfg.mock;}
+function mockPanel(){
+  const m=MK();
+  const bandOf=x=>{const lb=conv(LT,x.l),rb=conv(RT,x.r);return{lb,rb,ov:Math.round((lb+rb+x.w+x.s)/4*2)/2};};
+  const rows=m.map((x,i)=>{const o=bandOf(x);return `<tr><td>${esc(x.d)}</td><td>${x.l}（${o.lb.toFixed(1)}）</td><td>${x.r}（${o.rb.toFixed(1)}）</td><td>${x.w.toFixed(1)}</td><td>${x.s.toFixed(1)}</td><td><b>${o.ov.toFixed(1)}</b></td><td><button type="button" class="btn2" data-act="mock-del" data-i="${i}" aria-label="刪除這筆模考紀錄">刪</button></td></tr>${x.n?`<tr><td colspan="7" class="note">${esc(x.n)}</td></tr>`:''}`;}).join('');
+  let hint='還沒有紀錄。做完第一次模考後填上去，之後每次模考都能看到哪一科進步、哪一科最低。';
+  if(m.length){
+    const x=m[m.length-1],o=bandOf(x),nm=[['聽力',o.lb],['閱讀',o.rb],['寫作',x.w],['口說',x.s]].sort((a,b)=>a[1]-b[1]);
+    hint=`最近一次總分約 <b>${o.ov.toFixed(1)}</b>，最低的是<b>${nm[0][0]}</b>（${nm[0][1].toFixed(1)}），下一輪先補這一科。`;
+    if(m.length>1){const f=bandOf(m[0]).ov;const d=o.ov-f;hint+=` 和第一次相比${d>0?'進步 '+d.toFixed(1):d<0?'退步 '+Math.abs(d).toFixed(1):'持平'}。`;}
+  }
+  return `<div class="panel" id="mockbox"><h3>模考紀錄器</h3>
+  <p class="note">聽力、閱讀填答對題數，系統換算 Band；寫作、口說填你的估分。每次模考一筆，只存在這個瀏覽器。</p>
+  <div class="logrow">
+   <label>日期<input class="inp" id="mk-d" type="date" value="${dstr(0)}"></label>
+   <label>聽力答對（0–40）<input class="inp" id="mk-l" type="number" min="0" max="40" inputmode="numeric" value="20"></label>
+   <label>閱讀答對（0–40）<input class="inp" id="mk-r" type="number" min="0" max="40" inputmode="numeric" value="20"></label>
+   <label>寫作估分<select class="sel" id="mk-w">${opt(3,9,.5,5)}</select></label>
+   <label>口說估分<select class="sel" id="mk-s">${opt(3,9,.5,5)}</select></label>
+  </div>
+  <input class="inp" id="mk-n" placeholder="這次最大的失分原因（一行）" aria-label="這次最大的失分原因">
+  <button type="button" class="btn2" data-act="mock-add">新增一筆</button>
+  <p class="note" style="margin-top:8px">${hint}</p>
+  ${m.length?`<div class="scroll"><table class="tbl"><thead><tr><th>日期</th><th>聽力</th><th>閱讀</th><th>寫作</th><th>口說</th><th>總分</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+  <p class="note" style="margin-top:8px">寫作與口說自己評分常常偏高。貼給教練批改，或對照下方的官方評分標準逐項檢查。</p></div>`;
+}
+function viewStart(){
+  const fmt=[
+   ['聽力','約 30 分鐘。紙筆版另有 10 分鐘抄寫，電腦版約 2 分鐘檢查','4 個 Section、40 題，錄音只播一次','拼寫、單複數、字數限制都算分'],
+   ['閱讀','60 分鐘，沒有額外抄寫時間','3 篇文章、40 題','每篇約 20 分鐘，要自己控時間'],
+   ['寫作','60 分鐘','Task 1 至少 150 字（約 20 分鐘）；Task 2 至少 250 字（約 40 分鐘）','Task 2 占比較高，先保住 Task 2'],
+   ['口說','約 11–14 分鐘，一對一面談並錄音','Part 1 短問答；Part 2 準備 1 分鐘後獨說 1–2 分鐘；Part 3 延伸討論','和考官對話，不是背稿']];
+  const modes=[
+   ['模式 1　熟悉版','不計時，可暫停、可查字典。','第一次接觸每個題型時用。目的只是看懂題目在問什麼，不看分數。'],
+   ['模式 2　計時單項','只做一科，照真考時間，做完立刻批改。','起點診斷與每週練習用。聽力一次做完一個 Section，閱讀一次一篇（20 分鐘）。'],
+   ['模式 3　完整模考','聽力、閱讀、寫作連續做，中間不暫停；口說另外找時間錄音。','每 2 週一次，用答案卷格式作答，做完填到上面的紀錄器。'],
+   ['模式 4　錯題重做','隔天把同一份重做一次，只看錯題。','重點不是分數，是確認錯因真的修掉了。錯因寫進各題的「我的紀錄」。']];
+  const rules=['聽力與閱讀的答案大小寫都可以，但拼寫要正確，英式與美式拼法都接受。','答錯不倒扣，沒把握也要填一個答案。','T/F/NG 寫完整的 TRUE、FALSE、NOT GIVEN 最保險。','聽力紙筆版要練習把答案抄到答案卷，抄寫時最容易漏掉單複數與字數。','寫作字數不足會影響分數，Task 1 與 Task 2 都要達到最低字數。'];
+  const gloss=[
+   ['T/F/NG','判斷題目和原文是一致（TRUE）、矛盾（FALSE），還是原文沒說（NOT GIVEN）。'],
+   ['Matching Headings','為每一段選一個最能概括該段主旨的標題，看的是整段大意，不是單一關鍵字。'],
+   ['MCQ','選擇題，選項常用同義替換改寫原文，不要看到相同的字就選。'],
+   ['Sentence / Summary Completion','把句子或摘要填完整，要注意字數限制與文法是否通順。'],
+   ['Matching Information','找出哪一段含有某項資訊，同一段可能被選多次。'],
+   ['Map / Diagram Labelling','聽力的地圖題，要跟著說話者的方向詞與地標走。'],
+   ['Task 1','描述圖表、流程圖或地圖，不需要意見，要有概述句與數據比較。'],
+   ['Task 2','針對一個社會議題寫議論文，要有明確立場、理由與例子。']];
+  const res=[
+   ['IELTS 官方學術組樣題','https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test','免費。四科樣題與題型說明，先熟悉題目長什麼樣。'],
+   ['British Council 免費模擬題（總覽）','https://takeielts.britishcouncil.org/prepare-test/practice-tests','免費。可選學術組各科練習，適合當模式 2 的計時單項。'],
+   ['British Council 閱讀學術組練習','https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading/academic','免費。直接做閱讀題。'],
+   ['Road to IELTS（British Council）','https://takeielts.britishcouncil.org/take-ielts/prepare/courses/road-ielts','線上課程與題庫，部分內容需付費，適合零基礎有系統地練。'],
+   ['IDP 免費練習題','https://ielts.idp.com/prepare/article-free-practice-tests','免費。另一個官方報名機構的題目來源，可交叉練習。'],
+   ['IELTS 官方評分標準（教師指南 PDF）','https://ielts.org/cdn/ielts-guides/ielts-guide-for-teachers.pdf','免費。寫作與口說各評分項目的說明，用來自評。'],
+   ['British Council 寫作 Task 2 評分標準','https://takeielts.britishcouncil.org/sites/default/files/IELTS_task_2_Writing_band_descriptors','免費。Task 2 的逐項評分說明。'],
+   ['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/features/6-minute-english','免費。每集有文字稿，適合每天的聽力與 shadowing。'],
+   ['TED','https://www.ted.com/','免費。可開英文字幕，週末聽力用。']];
+  const lis=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  app.innerHTML=`<div class="stt"><section class="skhead" style="--sk:var(--ok)"><h2>新手起點<span>Start here</span></h2><p class="lead">給目前約 Band 5、還沒做過完整模考的人。先看懂考什麼，再做一次起點診斷，之後每 2 週做一次完整模考，用紀錄看自己哪一科最需要補。</p>
+  <blockquote>建議路徑：第 1 週用模式 1、2 各科做一份，填第一筆紀錄。第 2–3 週依最低的那一科練痛點卡。第 4 週做第一次完整模考，和第一筆比較。階段目標先看 6.0，再往 6.5 到 7.0。</blockquote></section>
+  <div class="panel"><h3>1. 先看懂考什麼</h3><div class="scroll"><table class="tbl"><thead><tr><th>科目</th><th>時間</th><th>內容</th><th>新手先記住</th></tr></thead><tbody>${fmt.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin-top:8px">時間與題數以報名機構公告為準。</p></div>
+  <div class="panel"><h3>2. 四種模考模式</h3><div class="scroll"><table class="tbl"><thead><tr><th>模式</th><th>怎麼做</th><th>什麼時候用</th></tr></thead><tbody>${modes.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+   <p style="margin:12px 0 4px"><b>作答規則</b></p><ul>${lis(rules)}</ul></div>
+  ${mockPanel()}
+  <div class="panel"><h3>3. 題型白話對照</h3><ul>${gloss.map(g=>`<li><b>${esc(g[0])}</b>　${esc(g[1])}</li>`).join('')}</ul></div>
+  <div class="panel dly"><h3>4. 入門練習題（原創）</h3>
+   <details><summary><b>閱讀 T/F/NG　5 題・約 8 分鐘</b></summary>
+    <p class="art">Bicycle-sharing schemes have spread quickly in many cities since 2015. Users unlock a bike with a phone app and leave it at any public rack. A survey in one large city found that most users ride for less than twenty minutes. Some residents complain that bikes are sometimes left on pavements, although the city council says it will introduce fines for this. Researchers have not yet measured whether the schemes reduce the number of car journeys.</p>
+    <ul style="list-style:none;padding-left:0"><li>Q1. Bicycle-sharing schemes began in 2015.</li><li>Q2. Users need a phone app to unlock a bike.</li><li>Q3. The survey found that most users ride for more than twenty minutes.</li><li>Q4. Bicycle-sharing schemes reduce the number of car journeys.</li><li>Q5. The city council has already introduced fines for badly parked bikes.</li></ul>
+    <details><summary>解答與陷阱</summary><ul><li>Q1 <b>NOT GIVEN</b>：只說 2015 年起快速擴張，沒說從那年開始。陷阱：時間點不等於起點。</li><li>Q2 <b>TRUE</b>：用手機 app 解鎖。</li><li>Q3 <b>FALSE</b>：原文是少於二十分鐘，題目寫成多於。</li><li>Q4 <b>NOT GIVEN</b>：研究者還沒測量。沒說到就是 NG，不是 FALSE。</li><li>Q5 <b>FALSE</b>：原文是 will introduce（還沒實施），題目是 already。陷阱：時態。</li></ul></details></details>
+   <details><summary><b>寫作 Task 2　同意與否・先寫一段</b></summary>
+    <p><b>題目：</b>Some people think children should start learning a foreign language in primary school. Do you agree or disagree?</p>
+    <p><b>5.0 到 6.0 的重點：</b>每段只做三件事，主旨句、一個理由、一個例子。少錯的簡單句，比多錯的複雜句分數高。</p>
+    <ul><li>立場句：I agree that children should start learning a foreign language at primary school.</li><li>理由句：The main reason is that young children can pick up pronunciation more easily.</li><li>例子句：For example, a child who studies English from the age of seven can speak with more confidence later.</li><li>讓步句：Some people argue that it adds pressure; however, short and fun lessons can solve this problem.</li></ul>
+    <p class="note">先寫一段 80–100 字，貼給教練批改。注意 however 前後的標點。</p></details>
+   <details><summary><b>口說 Part 2 與 Part 3　各 1 題</b></summary>
+    <p><b>Part 2：</b>Describe a place you like to visit in your free time. You should say: where it is, how often you go there, what you do there, and explain why you like it.</p>
+    <p>做法：準備 1 分鐘，只寫 4 個關鍵字。開場一句，依序講四點，最後一句收尾，目標說滿 1 分鐘以上。卡住時用 What I mean is… 或 Let me put it another way 繼續，不要停下來。</p>
+    <p><b>Part 3：</b>Why do some people prefer to spend their free time outdoors? / How have leisure activities changed in your country?</p>
+    <p>做法：先直接回答，再給一個理由，最後補一個例子或比較。每題約 30 秒。Part 1 題庫在<a href="#bank">口說題庫</a>。</p></details>
+   <details><summary><b>聽力　這個網站沒有音檔</b></summary>
+    <p>聽力請用下方官方樣題與 BBC 6 Minute English。先用模式 1 做，再用模式 2 計時，做完對答案時，每一題都標出錯因：沒聽到、聽到沒寫完、拼錯、同義替換沒抓到。</p></details></div>
+  <div class="panel"><h3>5. 劍橋真題：要買，這是主力教材</h3><ul>
+   <li><b>買哪本</b>：Cambridge IELTS 學術組（Academic），從最新一輯往回買。先買 1～2 本最新的，共 4～8 套模考就夠。</li>
+   <li><b>為什麼</b>：官方出版、有官方聽力音檔，題型和難度最接近正式考試。社群圖卡和補習班「預測題庫」都不能取代。</li>
+   <li><b>買之前</b>：到書店或博客來確認最新一輯是第幾本、有沒有附音檔（版本與價格請自己查）。</li>
+   <li><b>怎麼用</b>：每套當正式模考，計時、不暫停；做完把成績和錯題原因記進上面的模考紀錄。不要一次做完，留幾套給考前兩週。</li>
+   <li><b>順序</b>：先用下面的官方免費題熱身 → 再做劍橋真題；寫作和口說請找人或用評分標準自評。</li></ul></div>
+  <div class="panel res"><h3>6. 外部資源</h3><ul>${res.map(r=>`<li><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a><small>${esc(r[2])}</small></li>`).join('')}</ul>
+   <p class="note">另有劍橋的 IELTS 官方練習冊（Cambridge IELTS 系列）可買紙本或電子版，題目最接近真題，適合第 3 週之後做完整模考。連結可能因網站改版而變動，打不開時請到官方網站搜尋。</p></div></div>`;
+}
+const SV_TAGS=['閱讀','寫作','口說','聽力','詞彙','食品與商業','其他'];
+const SV={list:[],mode:'local',ready:false,init:false,db:null,tag:'',only:'',q:'',slow:false,msg:''};
+function svLocal(){if(!Array.isArray(S.cfg.saved))S.cfg.saved=[];return S.cfg.saved;}
+async function svInit(){
+  if(SV.init)return;SV.init=true;
+  try{
+    if(window.claude&&window.claude.use){
+      const db=await window.claude.use('db');
+      if(db){
+        SV.db=db;SV.mode='cloud';
+        const t=setTimeout(()=>{SV.slow=true;paintSaved();},10000);
+        db.collection('saved').orderBy('added','desc').limit(500).onSnapshot(snap=>{
+          clearTimeout(t);SV.slow=false;SV.ready=true;
+          SV.list=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));paintSaved();
+        },e=>{clearTimeout(t);SV.mode='local';SV.db=null;SV.msg='雲端收藏暫時讀不到（'+(e&&e.code||'錯誤')+'），先顯示這個瀏覽器的本機收藏。';SV.list=svLocal().slice();SV.ready=true;paintSaved();});
+        return;
+      }
+    }
+  }catch(e){}
+  SV.mode='local';SV.list=svLocal().slice();SV.ready=true;paintSaved();
+}
+function svNormUrl(u){u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;u=u.replace(/^http:\/\//i,'https://');return /^https:\/\/[^\s]+\.[^\s]+$/.test(u)?u:'';}
+async function svAdd(){
+  const g=id=>$(id),url=svNormUrl(g('#sv-url').value),text=g('#sv-text').value.trim(),note=g('#sv-note').value.trim();
+  let title=g('#sv-title').value.trim();
+  const m=$('#sv-msg');
+  if(!title&&url){try{title=new URL(url).hostname.replace(/^www\./,'');}catch(e){}}
+  if(!title){if(m)m.textContent='請至少填標題或網址。';return;}
+  if(g('#sv-url').value.trim()&&!url){if(m)m.textContent='網址格式不對，請貼完整網址（會自動改成 https://）。';return;}
+  const rec={title,url,tag:g('#sv-tagsel').value,note,text,added:new Date().toISOString(),done:false,star:false};
+  try{
+    if(SV.mode==='cloud'&&SV.db){await SV.db.collection('saved').add(rec);}
+    else{rec.id='l'+Date.now();svLocal().push(rec);save();SV.list=svLocal().slice();paintSaved();}
+    ['#sv-title','#sv-url','#sv-note','#sv-text'].forEach(i=>{const e=g(i);if(e)e.value='';});
+    if(m)m.textContent='已收藏。';
+  }catch(e){if(m)m.textContent=(e&&e.code==='quota_exceeded')?'收藏數量已達上限，請先刪除一些。':'收藏失敗，請再試一次。';}
+}
+async function svToggle(id,f){
+  const x=SV.list.find(i=>i.id===id);if(!x)return;
+  try{
+    if(SV.mode==='cloud'&&SV.db){await SV.db.collection('saved').doc(id).update({[f]:!x[f]});}
+    else{const r=svLocal().find(i=>i.id===id);if(r){r[f]=!r[f];save();SV.list=svLocal().slice();paintSaved();}}
+  }catch(e){}
+}
+async function svDel(id){
+  try{
+    if(SV.mode==='cloud'&&SV.db){await SV.db.collection('saved').doc(id).delete();}
+    else{S.cfg.saved=svLocal().filter(i=>i.id!==id);save();SV.list=svLocal().slice();paintSaved();}
+  }catch(e){}
+}
+function paintSaved(){
+  const box=$('#sv-list');if(!box)return;
+  const q=(SV.q||'').toLowerCase();
+  const a=SV.list.filter(x=>(!SV.tag||x.tag===SV.tag)&&(!SV.only||(SV.only==='todo'?!x.done:!!x.star))&&(!q||[x.title,x.note,x.text,x.url,x.tag].join(' ').toLowerCase().includes(q)));
+  a.sort((x,y)=>String(y.added||'').localeCompare(String(x.added||'')));
+  const c=$('#sv-count');
+  if(c)c.textContent=!SV.ready?(SV.slow?'雲端暫時讀不到，稍後會自動更新。':'讀取中…'):'共 '+a.length+' 篇'+(SV.list.length!==a.length?'（全部 '+SV.list.length+' 篇）':'');
+  const md=$('#sv-mode');
+  if(md)md.textContent=SV.msg||(SV.mode==='cloud'?'收藏存在雲端，換裝置也看得到。':'目前是本機模式：只存在這個瀏覽器，換裝置不會跟著走。');
+  if(!SV.ready){box.innerHTML='';return;}
+  if(!a.length){box.innerHTML='<div class="empty">'+(SV.list.length?'沒有符合的收藏。換個關鍵字或放寬篩選。':'還沒有收藏。從上面新增第一篇，網址、標題和一句為什麼收藏就夠了。')+'</div>';return;}
+  box.innerHTML=a.map(x=>{
+    const ttl=x.url&&/^https:\/\//.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':esc(x.title);
+    return '<article class="panel sv-item" style="--sk:var(--R);border-left:5px solid var(--R)"><div class="meta"><span class="tag sk">'+esc(x.tag||'其他')+'</span><span class="id" style="color:var(--muted)">'+esc(String(x.added||'').slice(0,10))+'</span><span class="pill'+(x.done?' s2':'')+'">'+(x.done?'已讀':'未讀')+'</span>'+(x.star?'<span class="pill s1">星號</span>':'')+'</div><h3>'+ttl+'</h3>'
+    +(x.note?'<p>'+esc(x.note)+'</p>':'')
+    +(x.text?'<details><summary>展開文章內容</summary><p class="txt">'+esc(x.text)+'</p></details>':'')
+    +'<div class="acts"><button type="button" class="btn2" data-act="sv-done" data-id="'+esc(x.id)+'">'+(x.done?'標為未讀':'標為已讀')+'</button><button type="button" class="btn2" data-act="sv-star" data-id="'+esc(x.id)+'">'+(x.star?'取消星號':'加星號')+'</button><button type="button" class="btn2" data-act="sv-del" data-id="'+esc(x.id)+'">刪除</button></div></article>';
+  }).join('');
+}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='sv-q'){SV.q=e.target.value;paintSaved();}});
+function viewSaved(){
+  const chips=(act,arr,cur)=>arr.map(x=>`<button type="button" class="chip" data-act="${act}" data-v="${esc(x[0])}" aria-pressed="${cur===x[0]}">${esc(x[1])}</button>`).join('');
+  app.innerHTML=`<section class="skhead" style="--sk:var(--R)"><h2>收藏文章<span>Saved</span></h2><p class="lead">看到值得讀的英文文章，自己貼進來收藏：網址、標題、一句為什麼收藏，需要的話也能把文章內容貼上。之後可以搜尋、標已讀、加星號。</p><p class="note" id="sv-mode"></p></section>
+  <div class="panel sv-form"><h3 style="margin:0 0 8px;font-size:18px">新增收藏</h3>
+   <input class="inp" id="sv-title" placeholder="標題（沒填會用網址的網站名稱）" aria-label="標題">
+   <input class="inp" id="sv-url" inputmode="url" placeholder="網址，例如 https://www.bbc.co.uk/…" aria-label="網址">
+   <select class="sel inp" id="sv-tagsel" aria-label="分類">${SV_TAGS.map(t=>`<option>${t}</option>`).join('')}</select>
+   <input class="inp" id="sv-note" placeholder="一句話：為什麼收藏、想學什麼（選填）" aria-label="備註">
+   <textarea class="ta" id="sv-text" placeholder="貼上文章內容，之後可以直接在這裡讀（選填）" aria-label="文章內容"></textarea>
+   <button type="button" class="btn2" data-act="sv-add">收藏</button> <span class="note" id="sv-msg" role="status"></span></div>
+  <div class="filters"><input class="search" id="sv-q" type="search" placeholder="搜尋標題、備註或內容" aria-label="搜尋收藏">
+   <div class="chips" role="group" aria-label="分類">${chips('sv-tag',[['','全部']].concat(SV_TAGS.map(t=>[t,t])),SV.tag)}</div>
+   <div class="chips" role="group" aria-label="狀態">${chips('sv-only',[['','全部'],['todo','未讀'],['star','星號']],SV.only)}</div></div>
+  <p class="count" id="sv-count"></p><div class="list" id="sv-list"></div>`;
+  const qi=$('#sv-q');if(qi)qi.value=SV.q;
+  paintSaved();svInit();
+}
+/*LIB-START*/
+const LIB_REJ=[
+ ["「近期 N 人考過」口說題庫、「聽力題庫 15 套（IDP 字樣）」","不是官方資料：IELTS 不公開口說題庫，聽力真題也不外流。截圖內有文法錯誤（如 a interesting），可信度低。只把題目主題當練習方向，不當預測。"],
+ ["「50 篇短文記 879 詞」","為了塞字首相近的字硬寫的怪文章（歌劇院裡有貓頭鷹、古生物學家、拋物線天花板），記不住也用不到。不收。"],
+ ["高頻 1200 詞的「考頻」數字","沒有來源，也有 OCR 錯字（如 gapn.）。「5 天背完 1200 字」不實際。只挑好用的字，另用官方 AWL 清單。"],
+ ["標示「British Council」的中文圖卡","是第三方製作，不是 British Council 官方。我不標成官方。"],
+ ["補習班電話、廣告、報名資訊","沒有存。"],
+ ["貿易展買家名單（TAITRA）","跟雅思無關，沒放進這個網站。"]
+];
+const LIB=[
+{g:"口說",k:"p1work",t:"Part 1：工作與居住 10 題",v:"ok",src:"English Pro Tips 圖卡",why:["結構正確：先直接回答 → 補一個細節 → 加理由。用字自然，約 Band 6.5–7。","範例是平面設計師，你要換成自己的真實情況，不要照背。"],items:[
+["I work as… / I work for…","我擔任…／我任職於…","I work as a designer for a small company."],
+["I've been working there for about two years","我在那裡做了大約兩年","講『多久』用現在完成進行式"],
+["I've always been interested in…","我一直對…有興趣","I've always been interested in technology."],
+["a good fit","很適合","Accounting seemed like a good fit."],
+["One of the main reasons was…","主要原因之一是…","One of the main reasons was the career prospects."],
+["What I particularly enjoy is…","我特別喜歡的是…","What I particularly enjoy is the variety."],
+["put what I've learnt into practice","學以致用","I get to put what I've learnt into practice."],
+["On the whole, I enjoy it, although…","整體喜歡，不過…","…although the hours can be long."],
+["The only thing I'm not so keen on is…","唯一不太喜歡的是…","…the amount of paperwork."],
+["meet deadlines / heavy workload","趕上期限／工作量大","My workload can be quite heavy."],
+["on the outskirts of…","在…的郊區","I live on the outskirts of the city."],
+["It's not particularly spacious, but…","不特別寬敞，但…","…it gets plenty of natural light."],
+["unwind","放鬆","I like to unwind on the sofa after work."],
+["settle in / feel at home","適應／有歸屬感","It took me a while to feel at home."],
+["laid-back","悠閒的","It's a laid-back seaside town."],
+["It used to be…, but now…","以前…現在…","It used to be quiet, but now it's busy."],
+["within walking distance / well connected","步行可到／交通便利","The station is within walking distance."],
+["For the time being… / In the long term…","目前…／長遠來看…","For the time being, I'm happy here."],
+["I can see myself…","我能想像自己…","I can see myself staying here a few years."],
+["It depends on whether…","取決於是否…","It depends on whether I can afford it."]]},
+{g:"口說",k:"sleep",t:"Part 1：睡眠 7 題（Band 7 範例）",v:"ok",src:"IELTS Listening 社群圖卡",why:["程度約 Band 7，自然、不浮誇。圖卡自己也寫了「當範例，不要背稿」，這點對。","練法：用同樣的題目，換成你自己的作息再講一次。"],items:[
+["stay up late","熬夜","I sometimes stay up later than I should."],
+["get carried away","玩到忘我","I get carried away watching videos."],
+["it can take me a while to fall asleep","要一陣子才睡著","When I'm stressed, it can take me a while to fall asleep."],
+["maintain a regular sleeping schedule","維持規律作息","I try to maintain a regular sleeping schedule."],
+["interfere with","干擾","Late-night phone use can interfere with my sleep."],
+["Modern lifestyles are quite demanding","現代生活要求很高","Modern lifestyles are quite demanding, so people sleep less."]]},
+{g:"口說",k:"p1pred",t:"Part 1 的「Band 9 預測」圖",v:"fix",src:"多位社群帳號，內容互相矛盾",why:["不是 Band 9，約 Band 6–7：句子短、用字普通。","有明顯錯誤：問 food 卻回答 music（第 5 題）、問 music/films 卻回答讀書、題號跳過 11；範例裡的 Hosur、Tamil Nadu、板球是別人的人生，你不能抄。","Part 1 常考主題倒是對的：家鄉、工作／學業、日常、空閒時間、旅行、食物、健康、科技、環境、網路、學新技能。拿來當練習清單。","語法修正：lesser family time → less family time。"],items:[
+["a good balance between X and Y","X 與 Y 之間取得良好平衡","It offers a good balance between modern life and a relaxed pace."],
+["It helps me relax and stay active","幫我放鬆又保持活力","Walking in the evening helps me relax and stay active."],
+["I try to maintain a healthy lifestyle by V-ing","我靠…維持健康","…by eating home-cooked food and exercising regularly."],
+["whenever I get a break from my studies","只要課業有空檔","I travel whenever I get a break from my studies."],
+["It reminds me of home","讓我想起家","The smell of that dish reminds me of home."],
+["make a big difference to…","對…影響很大","Small habits can make a big difference to the environment."]]},
+{g:"口說",k:"cue",t:"Part 2 題目方向與「Band 9」老人範例",v:"fix",src:"社群圖卡＋大陸版「9–12 月串題」清單",why:["2026 題目方向（技能、想再去的地方、好消息、團隊合作、影響你的書、有趣的人、挑戰、有意義的物品、尊敬的長輩）都是常見題型，拿來練是對的；但不是官方預測。","老人範例約 Band 7，結構完整（誰→怎麼認識→特質→為什麼尊敬）。但 Part 3 答案偏短、有「lesser family time」文法錯。","「串題」的概念可用：準備 8 個真實故事，每個故事能回答多個題目。","大陸版串題內容（林奶奶生日會等）是考生回憶，只取主題，不當真題。"],items:[
+["look up to someone","尊敬、仰望","I've always looked up to my grandfather."],
+["a strong sense of responsibility","強烈責任感","He has a strong sense of responsibility."],
+["remain calm","保持冷靜","Even when things go wrong, he remains calm."],
+["treat everyone with respect","尊重每一個人","He treats everyone with respect."],
+["a willingness to keep learning","願意持續學習","What I admire is his willingness to keep learning."],
+["look for practical solutions","尋找務實的解法","He looks for practical solutions instead of complaining."],
+["share a close bond","感情很親","We share a close bond."],
+["practical wisdom / life experience","實用智慧／人生經驗","Older people have rich life experience."],
+["resilience","韌性","Young people can learn resilience from them."],
+["a sense of purpose","使命感、目標感","Work gives some retirees a sense of purpose."],
+["maintain strong bonds","維繫緊密關係","Families should maintain strong bonds."]]},
+{g:"口說",k:"p3",t:"Part 3：親子與教養（Band 8 示範）",v:"ok",src:"IELTS Practice Online 圖卡",why:["用字準確、立場清楚，示範了「先下結論→給理由」的 Part 3 答法。","注意：真正答題要 2–4 句，含理由和例子；圖卡只有一兩句，是骨架。"],items:[
+["a massive shift toward…","朝…的重大轉變","We've seen a massive shift toward shared responsibilities."],
+["shared domestic responsibilities","共同分擔家務與照顧","Both partners now share domestic responsibilities."],
+["a hands-on approach to parenting","親力親為的教養","Dads take a more hands-on approach to parenting."],
+["it really boils down to…","說到底取決於…","It really boils down to quality rather than quantity."],
+["quality time rather than quantity","重質不重量的相處","Quality time matters more than the number of hours."],
+["crave emotional validation","渴望被情感肯定","Kids may crave emotional validation."],
+["authoritarian parenting","威權式教養","Authoritarian parenting is less common now."],
+["positive reinforcement","正向增強","Positive reinforcement works better than punishment."],
+["foster emotional intelligence","培養情緒智力","Parents try to foster emotional intelligence."],
+["That being said, …","話雖如此，…","That being said, some families still value tradition."],
+["To be fair, …","公平地說，…","To be fair, it depends on the family."]]},
+{g:"口說",k:"story",t:"講故事比講意見更好聽（康永）",v:"ok",src:"社群文字圖",why:["對 Part 2 非常實用：好故事要有「轉折」，從糟到好、或從好到糟。","你的 Part 2 骨架：以前的狀況 → 轉折點（誰的一句話或一件事）→ 現在的變化 → 我學到什麼。","小小的真實小事就夠，不要編大故事；也不要為了精彩而說假話。"],items:[
+["At first… but then…","一開始…後來…","At first I was nervous, but then a friend encouraged me."],
+["It was a turning point for me","那是我的轉捩點","Moving abroad was a turning point for me."],
+["What changed my mind was…","改變我想法的是…","What changed my mind was a simple comment from my teacher."]]},
+{g:"口說",k:"dooeng",t:"DooEnglish：食物負評、時間、工作形容詞",v:"ok",src:"DooEnglish 圖卡（一般英語，非雅思）",why:["多數自然好用，Part 1 的 food、time、work 題都派得上。","較口語或少見：Absolutely disgusting（太口語）、Grievous（舊式，多用在 grievous harm）、Painfully dry（可用 very dry）。"],items:[
+["too salty / greasy / sour","太鹹／太油／太酸","The soup was far too salty."],
+["bland","淡而無味","The food was rather bland."],
+["overcooked / undercooked","煮過頭／沒熟","The steak was overcooked."],
+["soggy","濕軟不脆","The fries were soggy."],
+["a weird aftertaste","奇怪的餘味","It left a weird aftertaste."],
+["chronic / sporadic / intermittent","慢性的／零星的／斷斷續續的","Sporadic rain affected the event."],
+["trivial / negligible","瑣碎／微不足道","The difference is negligible."],
+["profound / pervasive","深遠的／普遍的","Technology has a profound impact on us."],
+["daunting","令人望而生畏的","Writing 250 words felt daunting."],
+["pencil in / block off / set aside time","暫定／劃出／撥出時間","I set aside an hour every evening to study."],
+["from now on / for the time being","從現在起／暫時","From now on, I'll review daily."],
+["every now and then / on a regular basis","偶爾／定期","I exercise on a regular basis."],
+["in retrospect / sooner or later","事後回想／遲早","In retrospect, I should have started earlier."]]},
+{g:"口說",k:"workidioms",t:"16 個工作常見用語（艾比克英語）",v:"ok",src:"艾比克英語圖卡",why:["16 個意思與例句都正確。偏商業英文；寫作和口說能用的是：red tape、loophole、safeguard、backfire、workaround、windfall、nest egg、moonlighting。"],items:[
+["red tape","繁文縟節","The project was delayed because of red tape."],
+["moonlighting","下班後兼差","She's moonlighting as a designer."],
+["a loophole","漏洞","They found a loophole in the contract."],
+["safeguards","保障措施","We need safeguards to protect customer data."],
+["backfire","適得其反","His plan completely backfired."],
+["a workaround","變通方法","We found a workaround for the problem."],
+["a windfall","意外之財","The company received a financial windfall."],
+["a nest egg","備用存款","I'm building a nest egg for retirement."],
+["a backlog","積壓的工作","I have a huge backlog of emails."],
+["overhead costs","營運間接成本","We need to reduce overhead costs."]]},
+{g:"寫作",k:"peel",t:"PEEL 段落與連貫語言（Reverse thinking 範例）",v:"ok",src:"筆記圖（含老師標註）",why:["PEEL（論點→解釋→例子→連回論點）是好用的單論點段落法；「反向思考」例：把 bad news 說成有益。","兩處用字要修：alarm the public of → alert the public to；a piece of news on → a report on。"],items:[
+["alert the public to existing and looming problems","使大眾警覺既有與迫近的問題","Reports alert the public to looming problems."],
+["countless problems","無數問題（取代 a lot of）","It helps people avoid countless problems."],
+["be constantly exposed to…","不斷接觸到…","Teenagers are constantly exposed to such news."],
+["dissuade sb from doing sth","勸阻某人做某事","They dissuade friends from drink-driving."],
+["driving under the influence of alcohol","酒駕","He was driving under the influence of alcohol."],
+["By V-ing, S + V","藉由…，…","By reporting tragic cases, media can warn people."],
+["It is X that…（分裂句）","正是 X 才…","It is the government that can solve this."],
+["Not only does it…, but it also…","不但…而且…","Not only does it save time, but it also cuts costs."]]},
+{g:"寫作",k:"cohesion",t:"別只靠 Furthermore、Therefore（機械連貫 vs 承接式連貫）",v:"ok",src:"Teacher's notes 圖卡",why:["這是整批最有價值的寫作觀念：考官看的是句子之間的邏輯，不是連接詞數量。","作法：下一句用「This + 名詞」把上一句的意思收起來再往下講。"],extra:["機械式：AI is taking over repetitive jobs. **Furthermore**, this causes unemployment. **As a result**, governments must act.","承接式：AI is rapidly taking over repetitive tasks. **This widespread job loss** creates economic uncertainty, thereby forcing governments to act.","機械式：Traffic is getting worse. **On the other hand**, authorities build bike lanes.","承接式：Severe congestion continues to choke cities. **To combat this daily gridlock**, authorities are building more bike lanes.","練習：把你昨天寫的兩句，第二句開頭改成 This／These ＋ 名詞。"],items:[
+["This widespread job loss…","這種大規模失業…","This widespread job loss creates uncertainty."],
+["To combat this daily gridlock, …","為了對抗這種每日塞車，…","To combat this gridlock, cities build bike lanes."],
+["These financial benefits…","這些財務上的好處…","These financial benefits drive enrolment."],
+["thereby V-ing","從而…","…thereby forcing governments to act."]]},
+{g:"寫作",k:"conn",t:"75 個連接詞清單",v:"fix",src:"Talk.Unlock 圖卡",why:["大多正確，可當查詢表。但「換掉 Firstly 就好」的想法會導致機械寫作。","要避開：Admittedly speaking（不是慣用語，只用 Admittedly,）；Still（太口語）；Correspondingly、By the same token 少用。Thirdly 欄的 Furthermore/Moreover 不是「第三」而是「補充」。","每篇作文只挑 4–6 個你用得穩的，其餘不用。"],items:[
+["To begin with / First of all","首先","To begin with, cost is a major factor."],
+["Nevertheless / Even so / That said","然而","That said, the benefits remain clear."],
+["Whereas / While","然而（對比）","Urban areas grow, whereas rural areas shrink."],
+["Given that / Considering that","鑒於","Given that costs are rising, action is needed."],
+["Consequently / Hence / Thus","因此","Hence, demand has fallen."],
+["Admittedly, …","誠然，…","Admittedly, this approach is expensive."],
+["On the whole / Broadly speaking","整體而言","On the whole, the advantages outweigh the drawbacks."],
+["Rather than / Instead of","而不是","Rather than banning it, governments could regulate it."]]},
+{g:"寫作",k:"simon",t:"Simon 寫作骨架（大作文四型＋小作文）",v:"fix",src:"社群整理的「Simon 模板」",why:["段落骨架可用：Opinion＝讓步段＋立場段；Discussion＝A 觀點段＋B 觀點段加個人傾向；利弊＝弊端段＋利益段；問題解決＝原因段＋措施段。","但整套句子照背有風險：It is undeniable that、I firmly believe 這種句型每篇都用，考官會視為套話。骨架拿來決定段落，句子自己寫。","小作文骨架（長條圖、地圖）：先改寫題目，Overall 寫趨勢，再挑最高／最低／對比，最後不用另寫結論。注意：圖中範例實際是圓餅圖卻標長條圖。","來源是社群整理，無法確認是 Simon 本人提供；他的免費教學文章較可靠。"],items:[
+["While some people argue that…, others believe…","有些人認為…，也有人認為…","While some argue that cars should be banned, others disagree."],
+["One primary justification is that…","一個主要理由是…","One primary justification is that it saves time."],
+["The most obvious criticism is that…","最明顯的批評是…","The most obvious criticism is the high cost."],
+["Despite these downsides, the benefits should not be overlooked","儘管有缺點，好處不應被忽略","—"],
+["Overall, … Specifically, … had the highest figure at…","整體而言…具體來說…最高為…","小作文 Overall 句型"],
+["underwent a dramatic transformation","經歷重大轉變","The area underwent a dramatic transformation."]]},
+{g:"寫作",k:"workchain",t:"工作主題「8.0 邏輯鏈」（修正版）",v:"fix",src:"標示 British Council 的第三方圖卡",why:["原圖有不自然搭配，改成：raise income level → raise income levels／earn a higher income；balance work and life → achieve a better work–life balance；gain sense of identity → gain a sense of achievement；squeeze personal time → eat into personal time；cause stress and anxiety → lead to stress and anxiety。","high unemployment rate 是社會問題，不是「工作」的壞處，邏輯放錯位置，不要用在這裡。","「萬能邏輯鏈」是把想法分類的好方法，但要用自己的例子填。"],items:[
+["create opportunities for personal growth","創造個人成長機會","A job can create opportunities for personal growth."],
+["develop job-related skills","培養工作技能","Interns develop job-related skills."],
+["earn a higher income / raise income levels","賺更多／提高收入水準","A degree helps people earn a higher income."],
+["achieve a better work–life balance","取得更好的工作生活平衡","Flexible hours help achieve a better work–life balance."],
+["gain a sense of achievement","獲得成就感","Work gives people a sense of achievement."],
+["lead to stress and anxiety","導致壓力與焦慮","Long hours can lead to stress and anxiety."],
+["eat into personal time","侵蝕私人時間","Overtime eats into personal time."],
+["lead to sleep problems","導致睡眠問題","Pressure can lead to sleep problems."]]},
+{g:"寫作",k:"gourav",t:"Task 2 範文「Band 9」：運動禁藥",v:"fix",src:"IELTSGourav 圖卡",why:["只有約 170 字，Task 2 至少 250 字；論點沒有展開，不是 Band 9，約 Band 6.5–7。","可學的是主題詞彙與結構；有些用詞太絕對（completely ruins、lifetime bans）。圖上的補習班電話我沒有存。"],items:[
+["performance-enhancing drugs","提升表現的藥物（禁藥）","The use of performance-enhancing drugs is widespread."],
+["detrimental effects","有害的影響","Banned substances have detrimental effects on health."],
+["place immense strain on…","對…造成巨大負擔","Steroids place immense strain on the heart."],
+["sporting integrity / fair competition","運動誠信／公平競爭","Cheating destroys sporting integrity."],
+["randomised, unannounced testing","隨機突擊檢測","Randomised, unannounced testing deters cheats."],
+["eradicate","根除","The aim is to eradicate doping."],
+["combat","對抗","Authorities must combat this problem."]]},
+{g:"寫作",k:"syn",t:"「400 組同義替換詞」：哪些可信",v:"fix",src:"標示 British Council 的第三方圖卡",why:["可靠（可用）：accomplish=achieve；acquire=obtain；alleviate=mitigate；assess=evaluate；augment=enhance（正式）；authentic=genuine；autonomous=independent；bewildered=perplexed；bolster=reinforce；breach=violate；cease=terminate（較正式）；concise=succinct；considerable=substantial；contemplate=ponder。","有問題（不要當同義）：brainstorm≠contemplate（前者是集思廣益）；complement≠enhance（是相輔相成）；apprehend 多指逮捕；comprise 直接接受詞，≠ consist of；confront 是正面應對，≠ encounter（遇到）；consistent≠coherent；circumvent 是繞過規避，不是「避免」；blunt=dull 只限刀鋒或感覺。","替換原則：先確認詞性、搭配、語氣都一樣，再換；不確定就保留原字。"],items:[
+["alleviate = mitigate","減輕","Measures to alleviate poverty."],
+["acquire = obtain","取得","Students acquire new skills."],
+["bolster = reinforce","加強","This bolsters the argument."],
+["considerable = substantial","相當大的","A considerable increase."],
+["concise = succinct","簡潔的","A concise summary."]]},
+{g:"寫作",k:"c2",t:"「A2 / B2 / C2 英文」對照圖",v:"fix",src:"社群圖卡",why:["把分數對應到單字是行銷說法，不是官方標準。把 run 換成 dash、home 換成 domicile 並不會加分。","多數 C2 字罕用或不自然：domicile、abhor、jettison、clandestine、saunter；endowment 並不等於 gift。","實用升級（自然又精準）：say→express；help→assist／facilitate；increase→expand／rise；decrease→diminish／decline；danger→threat／hazard；find→discover；think→consider；proliferate、dwindle 也適合寫作。"],items:[
+["facilitate","促進、使便利","Technology facilitates learning."],
+["diminish","減少","Interest has diminished."],
+["proliferate","激增","Fast-food outlets have proliferated."],
+["dwindle","逐漸減少","Rural populations are dwindling."],
+["discern","辨別","It is hard to discern the cause."],
+["articulate","清楚表達","She can articulate her ideas clearly."],
+["aspiration","抱負","Her aspiration is to study abroad."]]},
+{g:"寫作",k:"adv",t:"20 個進階詞（Gourav）",v:"fix",src:"IELTSGourav 圖卡",why:["多數有用：detrimental、degradation、integrity、immense、fundamental、credibility、overwhelmed、distractions、migration、obsolete、indispensable、drastically、combat。","不用背：anabolic（太專門）、kinship（少用）。disadvantaged 的同義「penalized」不準，應為 deprived。"],items:[
+["detrimental to","對…有害","Smoking is detrimental to health."],
+["obsolete","過時的","Many skills become obsolete."],
+["indispensable","不可或缺的","Smartphones are indispensable today."],
+["drastically","大幅地","Prices have risen drastically."],
+["credibility","可信度","The study lacks credibility."],
+["disadvantaged","弱勢的","Support for disadvantaged families."]]},
+{g:"寫作",k:"idioms",t:"DooEnglish 慣用語（精選）",v:"fix",src:"前一批 DooEnglish 圖卡",why:["多數是真實用語，但偏口語。寫作和口說可用的我挑出來；fat cat、big mouth、empty suit、in the money、bad apple 太口語或帶貶義，先不用。"],items:[
+["take … into account","把…考慮進去","We must take cost into account."],
+["from my perspective","從我的角度","From my perspective, it is worthwhile."],
+["vice versa","反之亦然","Parents influence children and vice versa."],
+["attribute … to …","把…歸因於…","He attributes his success to hard work."],
+["abstain from","戒除、避免","Patients should abstain from alcohol."],
+["cut both ways","有利有弊","Technology cuts both ways."],
+["at first glance","乍看之下","At first glance, the plan looks cheap."],
+["the status quo","現狀","Many people prefer the status quo."],
+["if necessary","必要的話","If necessary, we can adjust the plan."],
+["second to none","無與倫比","Their service is second to none."],
+["from scratch","從頭開始","She built the company from scratch."],
+["by rote","死記硬背","Learning by rote is ineffective."],
+["so much so that…","嚴重到…","It is popular, so much so that shops sell out."]]},
+{g:"單字",k:"v1200",t:"高頻 1200 詞（Day 5 精選）",v:"fix",src:"「五天背完 1200 詞」圖卡",why:["這一頁 25 個字都是正常好用的字，沒有錯，但「出現次數」沒有來源，不要信。coconut、canal、arctic 這類是題目主題字，不是核心字。","更可靠的清單：Academic Word List（AWL，Coxhead，570 詞族）：https://www.wgtn.ac.nz/lals/research/awl/awlinfo.html（維多利亞大學官方頁）。","精選 12 個，附搭配詞，背搭配不背單字。"],items:[
+["bridge the gap","縮小差距","Education can bridge the gap between rich and poor."],
+["the generation gap","代溝","The generation gap is narrowing."],
+["set a goal","設定目標","I set a goal to reach Band 7."],
+["economic growth","經濟成長","Tourism drives economic growth."],
+["form a habit","養成習慣","It takes time to form a habit."],
+["cause harm","造成傷害","Plastic causes harm to wildlife."],
+["highlight the importance of…","強調…的重要性","The report highlights the importance of sleep."],
+["have an impact on…","對…有影響","Social media has an impact on teenagers."],
+["household income","家戶收入","Household income has risen."],
+["drive innovation","推動創新","Competition drives innovation."],
+["maintain integrity","保持正直","Journalists must maintain integrity."],
+["an educational institution","教育機構","Educational institutions face funding cuts."]]},
+{g:"聽力",k:"l350",t:"聽力答案詞 350 個（前 60 個拼字）",v:"ok",src:"標示 British Council 的第三方圖卡",why:["這份最有用：聽力填空常考的名詞，重點是「拼字」。圖中有小錯（Japanese 寫成名詞、essay 譯成「小論文」，影響不大）。","練法：每天抽 10 個，看中文寫英文，用英式拼法（centre）。","最容易拼錯：vocabulary、insurance、entertainment、equipment、government、temperature、facilities、exhibition、restaurant、accommodation。"],extra:["water, card, centre, group, insurance, research, essay, vocabulary, transport, wood, park, exhibition, museum, garden, data, garage, sports, range, hotel, club, ancient, office, government, access, manager, flexible, north, interview, business, service, staff, area, public, cave, restaurant, course, computer, pool, application, gallery, entertainment, material, species, equipment, presentation, feedback, department, website, academic, facilities, temperature, factory, training"],items:[]},
+{g:"聽力",k:"scene",t:"聽力場景詞：求職、旅行購物、租房",v:"fix",src:"標示 British Council 的第三方圖卡",why:["詞彙貼近 Part 1/2 場景，方向對。但有錯：rent 圖中 transport 寫成「設施」（應為交通）；belongings 是「個人物品」不是財產；mediaeval 是少見拼法，一般寫 medieval；careerfocused、narrowminded 缺連字號（career-focused、narrow-minded）。","英式用字要認得：enquire、flat、hall of residence、bedsit、crisps。"],items:[
+["job market / competitive","就業市場／競爭激烈的","The job market is very competitive."],
+["temporary / permanent position","臨時／正式職位","a temporary position"],
+["supervisor / receptionist","主管／接待員","Contact the receptionist."],
+["shift / demanding","輪班／要求高的","The work is demanding."],
+["references","推薦人","Two references are required."],
+["hall of residence / bedsit","學生宿舍／單間公寓","a bedsit near the centre"],
+["furnished / unfurnished","附家具的／不附","a furnished flat"],
+["brochure / budget / deposit","簡介／預算／押金","Check the brochure first."],
+["promenade / lighthouse / shipwreck","海濱步道／燈塔／沉船","a lighthouse on the coast"],
+["workshop / participant / venue","工作坊／參加者／場地","The venue holds 200 people."]]},
+{g:"單字",k:"one",t:"50 個「一詞代一句」（GRE 風格）",v:"fix",src:"社群圖卡",why:["定義大多正確，但屬於 GRE／SAT 風格，雅思用到的很少（cannibal、apiary、kleptomania 幾乎不會考）。","挑得上的：philanthropist、polyglot、novice、narcissist、hypocrite、sceptic（英式拼法）、stoic、paradox、ubiquity、rhetoric、monogamy、xenophobia、oligarchy。"],items:[
+["philanthropist","慈善家","A famous philanthropist donated millions."],
+["polyglot","通曉多種語言的人","She is a polyglot."],
+["novice","新手","As a novice, I need guidance."],
+["hypocrite","言行不一的人","Calling him a hypocrite is fair."],
+["sceptic","懷疑論者","Many sceptics question the data."],
+["paradox","矛盾、悖論","It is a paradox that more choice causes stress."],
+["ubiquitous / ubiquity","無所不在","Smartphones are ubiquitous."],
+["xenophobia","排外","Xenophobia can harm society."]]},
+{g:"考試",k:"flow",t:"電腦化雅思流程（ACE IELTS 課程截圖）",v:"ok",src:"補習班課程簡報",why:["流程與官方一致：聽力 4 部分共 40 題約 30 分鐘；閱讀 3 篇 13／13／14 題 60 分鐘；寫作 2 題 60 分鐘；口說另約 11–14 分鐘，與真人考官面對面。聽寫讀合計約 2 小時 45 分。","聽力沒有額外的謄寫答案時間；閱讀寫作中途可上廁所，聽力不行（以報名中心通知為準）。"],items:[]},
+{g:"考試",k:"mvp",t:"MVP 閱讀法與 4 週衝刺節奏",v:"ok",src:"補習班課程簡報",why:["MVP 不是官方名詞，是這位老師的方法，但邏輯有用：Mark 標主幹、Veer 跳過贅字（修飾語）、Predict 推測後文。","4 週節奏：W1 閱讀技巧、W2 口說思維、W3 寫作邏輯與每日刷題、W4 全真模考與弱點補強；每週固定做模考、寫作、口說錄音。這個節奏合理，可以對照你的『每日任務』。","「六個月讀書計畫」要先依程度、目標分、考期與每週時數客製，別照抄別人的。","課程廣告和價格不放。"],items:[]},
+{g:"考試",k:"ai",t:"AI 寫作評分截圖（Task Score 6.0）",v:"fix",src:"網站截圖",why:["AI 評分可以當回饋，不等於官方分數；各家標準差很大。","截圖中有句自然度問題：quality standard that consumers are looking for。你可以拿來練改寫，但不要追求 AI 給高分。"],items:[]}
+];
+/*LIB-END*/
+
+let LB={g:''};
+function viewLib(){
+  const VT={ok:['可用','var(--ok)'],fix:['修正後用','var(--R)'],no:['不用','var(--pen)']};
+  const gs=['口說','寫作','單字','聽力','考試'];
+  const chips=[['','全部']].concat(gs.map(x=>[x,x])).map(x=>`<button type="button" class="chip" data-act="lib-g" data-v="${esc(x[0])}" aria-pressed="${LB.g===x[0]}">${esc(x[1])}</button>`).join('');
+  const sum=LIB.map(x=>`<li><span class="tag sk" style="--sk:${VT[x.v][1]}">${VT[x.v][0]}</span> ${esc(x.t)}</li>`).join('');
+  const rej=LIB_REJ.map(r=>`<li><span class="tag sk" style="--sk:var(--pen)">不用</span> <b>${esc(r[0])}</b><br><span class="note">${esc(r[1])}</span></li>`).join('');
+  const cards=LIB.map((x,si)=>{
+    if(LB.g&&x.g!==LB.g)return '';
+    const why=x.why.map(w=>`<li>${esc(w)}</li>`).join('');
+    const ex=(x.extra||[]).map(e=>`<p class="art">${vb(e)}</p>`).join('');
+    const it=x.items.length?`<details><summary><b>語塊與複習（${x.items.length}）</b></summary><ul>${x.items.map((c,i)=>`<li><b>${esc(c[0])}</b>　${esc(c[1])}<br><span class="note">${esc(c[2]||'')}</span><br><button type="button" class="btn2" data-act="my-addl" data-s="${si}" data-i="${i}">加入複習</button></li>`).join('')}</ul></details>`:'';
+    return `<article class="card dly" style="--sk:${VT[x.v][1]}"><div class="body" style="border-top:0;padding-top:14px"><div class="meta"><span class="tag sk">${VT[x.v][0]}</span><span class="tag st">${esc(x.g)}</span></div><h3 style="font-size:19px">${esc(x.t)}</h3><p class="note">來源：${esc(x.src)}</p><ul>${why}</ul>${ex}${it}</div></article>`;}).join('');
+  app.innerHTML=`<section class="skhead" style="--sk:var(--ok)"><h2>素材庫<span>Checked</span></h2><p class="lead">你分享的社群圖卡，我逐一查過再整理。標示 British Council／IDP 的中文圖卡是第三方做的，不是官方。可以用的才留下，有錯的改好。</p></section>
+  <details class="panel"><summary><b>一覽：哪些可用、哪些不用</b></summary><ul style="list-style:none;padding-left:0">${sum}${rej}</ul></details>
+  <div class="chips" role="group" aria-label="分類">${chips}</div>${cards}`;
+}
+function viewTasks(){
+  const blk=b=>{const t=b[0],x=b[1];
+    if(t==='p')return `<p>${vb(x)}</p>`;
+    if(t==='q')return `<p class="art">${esc(x)}</p>`;
+    if(t==='ql')return `<ul style="list-style:none;padding-left:0">${x.map(i=>`<li>${vb(i)}</li>`).join('')}</ul>`;
+    if(t==='ul')return `<ul>${x.map(i=>`<li>${vb(i)}</li>`).join('')}</ul>`;
+    if(t==='ol')return `<ol>${x.map(i=>`<li>${vb(i)}</li>`).join('')}</ol>`;
+    return '';};
+  const items=TASKS.map((d,di)=>{
+    const steps=d.steps.map(s=>`<details><summary><b>${esc(s.h)}</b></summary>${s.b.map(blk).join('')}</details>`).join('');
+    const ch=d.chunks&&d.chunks.length?`<details><summary><b>語塊與複習</b></summary><ul>${d.chunks.map((c,ci)=>`<li><b>${esc(c[0])}</b>　${esc(c[1])}<br><span class="note">${esc(c[2]||'')}</span><br><button type="button" class="btn2" data-act="my-addt" data-d="${di}" data-i="${ci}">加入複習</button></li>`).join('')}</ul></details>`:'';
+    const ls=d.listen?`<details><summary><b>今日聽力（約 15 分鐘）</b></summary><p><a class="go2" href="${esc(d.listen.url)}" target="_blank" rel="noopener">開啟：${esc(d.listen.name)}</a></p><ol>${d.listen.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:'';
+    const an=d.ans&&d.ans.length?`<details><summary><b>解答（做完再看）</b></summary>${d.ans.map(a=>`<p><b>${esc(a.h)}</b></p><ul>${a.items.map(i=>`<li>${vb(i)}</li>`).join('')}</ul>`).join('')}</details>`:'';
+    return `<article class="card dly" style="--sk:var(--pen)"><div class="body" style="border-top:0;padding-top:14px"><div class="meta"><span class="id">${esc(d.date)}</span><span class="tag sk">${esc(d.wd)}・第 ${d.n} 天</span><span class="tag st">${esc(d.topic)}</span></div><h3 style="font-size:20px">${esc(d.skill)}</h3><p class="warn">${esc(d.tip)}</p>${steps}${ch}${ls}${an}</div></article>`;
+  }).join('');
+  app.innerHTML=`<section class="skhead" style="--sk:var(--pen)"><h2>每日任務<span>Daily Task</span></h2><p class="lead">每天 08:30 的雅思任務會存在這裡，共 ${TASKS.length} 天。每個步驟點開才看，解答放在最後，做完再看。</p></section><div class="list">${items}</div>`;
+}
+function viewIdioms(){
+  const g=IDIOMS.map((d,di)=>`<div class="vday"><b>${esc(d.date)}</b><span>${d.items.length} 個 Band 7.0 慣用語</span></div>`+d.items.map((x,i)=>`<article class="vcard" style="border-left-color:var(--S)"><div class="vh"><span class="vw">${esc(x[0])}</span><span class="vz">${esc(x[1])}</span></div><div class="vrow"><b>例句</b><span>${esc(x[2])}<em>${esc(x[3])}</em></span></div><button type="button" class="btn2" style="margin-top:10px" data-act="my-addi" data-d="${di}" data-i="${i}">加入複習</button></article>`).join('')).join('');
+  app.innerHTML=`<section class="skhead" style="--sk:var(--S)"><h2>慣用語<span>Idioms</span></h2><p class="lead">每天 15 個 Band 7.0 常用慣用語，附口說與寫作都能用的雅思例句。慣用語要自然、適量地用，不要硬塞。</p></section>${g}`;
+}
+/* routing */
+function route(){
+  stopTimers();
+  let h=(location.hash||'#home').slice(1);
+  const okv=['home','start','tasks','lib','saved','listening','reading','writing','speaking','bank','vocab','daily','idioms','study','diagnose','bands','all'];
+  if(okv.indexOf(h)<0)h='home';
+  VIEW=h;
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(h==='home')viewHome();
+  else if(KEY2SK[h])viewSkill(KEY2SK[h]);
+  else if(h==='bank')viewBank();
+  else if(h==='vocab')viewVocab();
+  else if(h==='start')viewStart();
+  else if(h==='saved')viewSaved();
+  else if(h==='lib')viewLib();
+  else if(h==='tasks')viewTasks();
+  else if(h==='daily')viewDaily();
+  else if(h==='idioms')viewIdioms();
+  else if(h==='study')viewStudy();
+  else if(h==='diagnose')viewDiag();
+  else if(h==='bands')viewBands();
+  else viewAll();
+  progressText();
+  window.scrollTo(0,0);
+}
+function refreshList(){
+  if(KEY2SK[VIEW])renderList(KEY2SK[VIEW]);
+  else if(VIEW==='all')renderList('');
+  else if(VIEW==='bank')renderBank();
+}
+
+/* events */
+$('#q').addEventListener('input',e=>{
+  S.q=e.target.value;
+  if(!KEY2SK[VIEW]&&VIEW!=='all'&&VIEW!=='bank'&&VIEW!=='study'&&VIEW!=='vocab'&&VIEW!=='daily'&&VIEW!=='idioms'&&VIEW!=='tasks'&&VIEW!=='start'&&VIEW!=='saved'&&VIEW!=='lib'){location.hash='#all';}
+  else refreshList();
+});
+document.addEventListener('toggle',e=>{
+  const d=e.target;if(!d.matches||!d.matches('.card details'))return;
+  const id=d.closest('.card').dataset.id;
+  if(d.open)OPEN.add(id);else OPEN.delete(id);
+},true);
+app.addEventListener('click',e=>{
+  const mt=e.target.closest('.model .txt');if(mt){mt.classList.toggle('show');return;}
+  const sn=e.target.closest('.dly .sn');if(sn){sn.classList.toggle('on');return;}
+  const rv=e.target.closest('[data-reveal]');if(rv){rv.classList.toggle('hid');return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sg){sgClick(b);return;}
+  const ac=b.dataset.act;
+  if(ac==='my-addv'){const x=VOC[Number(b.dataset.g)].w[Number(b.dataset.i)];myAdd(x.ch&&x.ch.length<40?x.w+'（'+x.ch+'）':x.w,x.zh,x.life||'',x.root);b.disabled=true;b.textContent='已加入複習';const p=$('#mybox');if(p)p.outerHTML=myPanel();return;}
+  if(ac==='my-addi'){const x=IDIOMS[Number(b.dataset.d)].items[Number(b.dataset.i)];myAdd(x[0],x[1],x[2],'');b.disabled=true;b.textContent='已加入複習';return;}
+  if(ac==='my-addd'){const v=DAILY[Number(b.dataset.d)].vocab[Number(b.dataset.i)];myAdd(v[0],v[2],v[3],v[1]);b.disabled=true;b.textContent='已加入複習';return;}
+  if(ac==='sv-add'){svAdd();return;}
+  if(ac==='sv-tag'){SV.tag=b.dataset.v;document.querySelectorAll('[data-act="sv-tag"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===SV.tag)));paintSaved();return;}
+  if(ac==='sv-only'){SV.only=b.dataset.v;document.querySelectorAll('[data-act="sv-only"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===SV.only)));paintSaved();return;}
+  if(ac==='sv-done'||ac==='sv-star'){svToggle(b.dataset.id,ac==='sv-done'?'done':'star');return;}
+  if(ac==='sv-del'){if(!b.dataset.arm){b.dataset.arm='1';b.textContent='再按一次刪除';return;}svDel(b.dataset.id);return;}
+  if(ac==='mock-add'){const g=id=>$(id);const l=Math.max(0,Math.min(40,Math.round(Number(g('#mk-l').value)||0))),r=Math.max(0,Math.min(40,Math.round(Number(g('#mk-r').value)||0)));MK().push({d:g('#mk-d').value||dstr(0),l,r,w:Number(g('#mk-w').value),s:Number(g('#mk-s').value),n:g('#mk-n').value.trim()});save();$('#mockbox').outerHTML=mockPanel();return;}
+  if(ac==='mock-del'){MK().splice(Number(b.dataset.i),1);save();$('#mockbox').outerHTML=mockPanel();return;}
+  if(ac==='lib-g'){LB.g=b.dataset.v;viewLib();return;}
+  if(ac==='my-addl'){const c=LIB[Number(b.dataset.s)].items[Number(b.dataset.i)];myAdd(c[0],c[1],c[2]||'','');b.disabled=true;b.textContent='已加入複習';return;}
+  if(ac==='my-addt'){const c=TASKS[Number(b.dataset.d)].chunks[Number(b.dataset.i)];myAdd(c[0],c[1],c[2]||'','');b.disabled=true;b.textContent='已加入複習';return;}
+  if(ac==='my-addc'){const c=DAILY[Number(b.dataset.d)].chunks[Number(b.dataset.i)];myAdd(c[0],c[1],c[2]||'','');b.disabled=true;b.textContent='已加入複習';return;}
+  if(ac==='my-new'){const w=$('#my-w').value.trim();if(!w)return;myAdd(w,$('#my-zh').value.trim(),$('#my-ex').value.trim(),$('#my-root').value.trim());$('#mybox').outerHTML=myPanel();return;}
+  if(ac==='my-del'){MY().splice(Number(b.dataset.i),1);save();$('#mybox').outerHTML=myPanel();return;}
+  if(ac==='my-start'){window.MQ={q:MY().filter(x=>x.due<=dstr(0)),flip:false};myShow();return;}
+  if(ac==='my-flip'){window.MQ.flip=true;myShow();return;}
+  if(ac==='my-ok'||ac==='my-no'){const Q=window.MQ,x=Q.q.shift();if(ac==='my-ok'){x.box=Math.min(4,x.box+1);x.due=dstr(LIT[x.box]);}else{x.box=0;x.due=dstr(1);}save();Q.flip=false;myShow();return;}
+  if(ac==='my-done'){$('#mybox').outerHTML=myPanel();return;}
+  if(ac==='pm-go'){POMO.run=!POMO.run;pomoPaint();return;}
+  if(ac==='pm-skip'){pomoNext();return;}
+  if(ac==='pm-reset'){Object.assign(POMO,{cy:0,ph:0,left:PH[0][1]*60,run:false,brk:false});pomoPaint();return;}
+  if(ac==='sg-new'){sgNew();return;}
+  if(ac==='br-go'){BRS.run=true;BRS.ph=0;BRS.left=BRP[0][1];brPaint();return;}
+  if(ac==='br-stop'){BRS.run=false;brPaint();const t=$('#br-t');if(t)t.textContent=STD().br;return;}
+  if(ac==='roll-start'){const R=window.ROLL;R.items=($('#roll-in').value||'').split(/\n/).map(x=>x.trim()).filter(Boolean);R.n=Number($('#roll-n').value)||3;R.k=0;R.show=false;rollPaint();return;}
+  if(ac==='roll-next'){window.ROLL.k++;window.ROLL.show=false;rollPaint();return;}
+  if(ac==='roll-show'){window.ROLL.show=!window.ROLL.show;rollPaint();return;}
+  if(b.dataset.act==='timer'){
+    const id=b.dataset.id,out=b.parentElement.querySelector('.tm');
+    if(TM[id]){clearInterval(TM[id].iv);out.textContent=fmt(TM[id].s);b.textContent='重新計時';delete TM[id];return;}
+    TM[id]={s:0};b.textContent='停止';out.textContent='0:00';
+    TM[id].iv=setInterval(()=>{TM[id].s++;out.textContent=fmt(TM[id].s);},1000);return;
+  }
+  if(b.dataset.topic!==undefined){BT=b.dataset.topic;document.querySelectorAll('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic===BT)));renderBank();return;}
+  if(b.dataset.act==='status'){
+    const c=b.closest('.card'),id=c.dataset.id,v=Number(b.dataset.v);
+    S.status[id]=v;save();
+    document.querySelectorAll('.card[data-id="'+id+'"]').forEach(cc=>{
+      cc.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',Number(x.dataset.v)===v));
+      const p=cc.querySelector('.pill');p.className='pill s'+v;p.textContent=STAT[v];
+    });
+    progressText();
+    if(S.f.status!==''&&(KEY2SK[VIEW]||VIEW==='all')){/* keep card visible until next filter change */}
+    if(VIEW==='home'){const t=document.querySelectorAll('.tile');if(t.length)viewHomeTilesOnly();}
+    return;
+  }
+  if(b.dataset.stage!==undefined){S.f.stage=Number(b.dataset.stage);syncFilters();return;}
+  if(b.dataset.skill!==undefined){S.f.skill=b.dataset.skill;syncFilters();return;}
+  if(b.dataset.gostage){S.f.stage=Number(b.dataset.gostage);S.f.skill='';location.hash='#all';return;}
+});
+function viewHomeTilesOnly(){
+  const tiles=document.querySelector('.tiles');if(!tiles)return;
+  tiles.innerHTML=Object.keys(SK).map(s=>{
+    const a=DATA.filter(e=>e.s===s),m=a.filter(e=>S.status[e.id]===2).length;
+    const top=a.slice().sort((x,y)=>pri(y)-pri(x))[0];
+    return `<a class="tile" href="#${SK[s].key}" style="--sk:var(--${s})"><b>${SK[s].name}<small>${SK[s].en}</small></b><span class="n">${a.length} 條痛點・已掌握 ${m}</span><div class="bar2"><i style="width:${a.length?Math.round(m/a.length*100):0}%"></i></div><span class="top">影響最大：${esc(top.t)}</span></a>`;
+  }).join('');
+}
+function syncFilters(){
+  document.querySelectorAll('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.stage)===S.f.stage)));
+  document.querySelectorAll('[data-skill]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.skill===S.f.skill)));
+  refreshList();
+}
+app.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.chk!==undefined){const st=STD();st.chk[t.dataset.chk]=t.checked;save();return;}
+  if(t.dataset&&t.dataset.vk!==undefined){if(t.checked)S.vk[t.dataset.vk]=1;else delete S.vk[t.dataset.vk];save();const c=t.closest('.vcard');if(c)c.classList.toggle('known',t.checked);const n=$('#vk-n');if(n)n.textContent=Object.keys(S.vk).length;return;}
+  if(t.id==='cover'){COVER=t.checked;const l=$('#list');if(l)l.classList.toggle('cover',COVER);}
+  else if(t.id==='fstatus'){S.f.status=t.value;refreshList();}
+  else if(t.id==='fsort'){S.f.sort=t.value;refreshList();}
+  else if(t.dataset&&t.dataset.sel){S.sel[t.dataset.sel]=t.checked;if(!t.checked)delete S.sel[t.dataset.sel];save();renderDiag();}
+  else if(t.id&&t.id.startsWith('c-'))calc();
+});
+let nt=null;
+app.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.note){
+    S.note[t.dataset.note]=t.value;clearTimeout(nt);nt=setTimeout(save,300);
+  }else if(t.id&&t.id.startsWith('c-')&&t.tagName==='INPUT')calc();
+});
+window.addEventListener('hashchange',route);
+const PROVERBS=["Where there is a will, there is a way.","Practice makes perfect.","Slow and steady wins the race.","A journey of a thousand miles begins with a single step.","Fall down seven times, stand up eight.","Rome was not built in a day.","It is never too late to learn.","Well begun is half done.","Little by little, one travels far.","Great things take time.","Every cloud has a silver lining.","Dripping water wears away stone.","Hard work pays off.","The sky is the limit.","Better late than never.","Where there is life, there is hope.","A smooth sea never made a skilled sailor.","When one door closes, another opens.","Nothing ventured, nothing gained.","The harder you work, the luckier you get.","Mighty oaks from little acorns grow.","Fortune favours the bold.","Every expert was once a beginner.","Strike while the iron is hot.","No pain, no gain.","After rain comes sunshine.","Persistence pays off.","Actions speak louder than words.","Patience is a virtue.","The best time to start is now."];
+function tickerInit(){try{const d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5),i=((n%PROVERBS.length)+PROVERBS.length)%PROVERBS.length,t=document.getElementById('tk');if(t)t.innerHTML=[0,1,2].map(()=>'<span>'+esc(PROVERBS[i])+'</span>').join('');}catch(e){}}
+tickerInit();
+load();
+$('#q').value=S.q;
+route();
+</script>
+<!-- 每日任務資料在 /*TASKS-START*/ 到 /*TASKS-END*/ 之間，最新的排最前面 -->
+</body>
+</html>
+
+</body></html>
+
+</body></html>
+
+</body></html>
+</body></html>
+</body></html>

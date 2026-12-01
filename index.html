@@ -221,6 +221,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 .bnav button[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .bnav svg { width: 22px; height: 22px; }
 .bnav .badge { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; }
+.ielts-frame { display: block; width: 100%; height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 420px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
 #toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; margin-top: 16px; }
 .cover { position: relative; border-radius: 14px; overflow: hidden; margin: 4px 0 18px; aspect-ratio: 800 / 1711; background: #0b1a33; color: #fff; }
@@ -25021,6 +25022,7 @@ function route() {
   if (h === "home" || h === "") return { v: "home" };
   if (h === "bank") return { v: "bank" };
   if (h === "daily") return { v: "daily" };
+  if (h === "ielts" || h.indexOf("ielts/") === 0) return { v: "ielts", tab: h.slice(6) };
   if ((m = h.match(/^s(\d+)$/))) { const id = +m[1]; if (STORIES[id - 1] && unlocked(id)) return { v: "read", id }; }
   if ((m = h.match(/^quiz-(\d+)$/))) { const id = +m[1]; if (STORIES[id - 1] && unlocked(id)) return { v: "quiz", id }; }
   return { v: "home" };
@@ -25128,16 +25130,21 @@ const NAVI = {
   bank: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
   review: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   notes: '<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  ielts: '<svg viewBox="0 0 24 24"><path d="M9 4h6M10 4v5l-4.5 8.5A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.8-2.5L14 9V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   progress: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
 function navHtml(r, dueN) {
   const cur = r.v === "read" || r.v === "quiz" ? "story" : r.v === "daily" ? "home" : r.v;
-  const items = [["home", "首頁", "home"], ["story", "故事", "s" + best()], ["bank", "詞庫", "bank"], ["review", "複習", "review"], ["notes", "生字本", "notes"], ["progress", "進度", "progress"]];
+  const items = [["home", "首頁", "home"], ["story", "故事", "s" + best()], ["bank", "詞庫", "bank"], ["review", "複習", "review"], ["notes", "生字本", "notes"], ["progress", "進度", "progress"], ["ielts", "雅思", "ielts"]];
   return '<nav class="bnav" aria-label="主選單">' + items.map(a => '<button type="button" data-go="' + a[2] + '"' + (cur === a[0] ? ' aria-current="page"' : "") + ">" + NAVI[a[0]] + "<span>" + a[1] + "</span>" + (a[0] === "review" && dueN ? '<span class="badge">' + dueN + "</span>" : "") + "</button>").join("") + "</nav>";
 }
 /* ---------- 每日一文（資料在 daily.json，最新的排最前面） ---------- */
 let DAILY = [];
 fetch("daily.json?v=" + Date.now()).then(r => r.json()).then(d => { if (Array.isArray(d)) { DAILY = d; const v = route().v; if (v === "daily" || v === "home") render(false); } }).catch(() => {});
+function ieltsHtml(r) {
+  const tab = /^[a-z]+$/.test(r.tab || "") ? r.tab : "tasks";
+  return '<iframe class="ielts-frame" src="ielts.html?v=1#' + tab + '" title="雅思痛點資料庫"></iframe>';
+}
 function dailyHtml() {
   if (!DAILY.length) return '<h3 class="sec">每日一文</h3><div class="card"><p>載入中，或目前離線沒有資料。</p></div>';
   return '<h3 class="sec">每日一文</h3><p class="brand-sub">每天一篇英文短文（約 250 字）。先自己讀，再點開對照中文翻譯與單字。</p>' + DAILY.map(d => {
@@ -25376,6 +25383,7 @@ function render(scroll) {
   else if (r.v === "bank") main = bankHtml();
   else if (r.v === "home") main = homeHtml();
   else if (r.v === "daily") main = dailyHtml();
+  else if (r.v === "ielts") main = ieltsHtml(r);
   else if (r.v === "notes") main = notesHtml();
   else if (r.v === "progress") main = progressHtml();
   else main = reviewHtml();
